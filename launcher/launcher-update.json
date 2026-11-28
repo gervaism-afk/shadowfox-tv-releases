@@ -1,9 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 66,
-  "versionName": "2.5.24",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.24/ShadowFoxTV-Launcher-Pro-2.5.24.apk",
-  "sha256": "0492db5f02bf8245a9efc89e90127399864f27bb3c3204d148fdceeef52fe1ae",
-  "notes": "Cobalt Chrome is now ShadowFox Exclusive and the default launcher theme. Previously saved themes and wallpaper selections are kept.",
-  "sizeBytes": 35518741
+  "versionCode": 67,
+  "versionName": "2.5.25",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.25/ShadowFoxTV-Launcher-Pro-2.5.25.apk",
+  "sha256": "1979f8243d9b6476cff614e133bb6db9df079232e5d4d074175a1da5743a644f",
+  "notes": "Redesigned launcher settings with a clear section rail, larger setting names, aligned values, crisp vector icons, calm navy surfaces and restrained remote focus highlights. Matching styling extends to option pickers, app selectors and updater submenus. Home layout, app assignments, wallpapers and saved settings are retained."
 }
