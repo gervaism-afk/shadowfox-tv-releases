@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 67,
-  "versionName": "2.5.25",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.25/ShadowFoxTV-Launcher-Pro-2.5.25.apk",
-  "sha256": "1979f8243d9b6476cff614e133bb6db9df079232e5d4d074175a1da5743a644f",
-  "notes": "Redesigned launcher settings with a clear section rail, larger setting names, aligned values, crisp vector icons, calm navy surfaces and restrained remote focus highlights. Matching styling extends to option pickers, app selectors and updater submenus. Home layout, app assignments, wallpapers and saved settings are retained."
+  "versionCode": 68,
+  "versionName": "2.5.26",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.26/ShadowFoxTV-Launcher-Pro-2.5.26.apk",
+  "sha256": "3ddd5daff90ab70944944b812b75bda557a8ca30596646aecdd6e3e0ba27c9e1",
+  "notes": "Easier row management: create a row and select apps, rename rows, choose a row position directly, sort row names A-Z, sort apps A-Z or Z-A, and move individual apps to a chosen position. Remove-row confirmation keeps apps installed. Existing Home layout and settings are retained."
 }
