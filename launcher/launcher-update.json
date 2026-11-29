@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 70,
-  "versionName": "2.5.28",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.28/ShadowFoxTV-Launcher-Pro-2.5.28.apk",
-  "sha256": "4c0db00ab08f3d80a9daab21027561f7e2339b965518999b81ccbfa3d7b3671f",
-  "notes": "Extended regression fixes: blank and duplicate row names remain editable with inline errors; downloaded updates show their readable version name; malformed saved update numbers no longer interrupt startup. Retains redesigned settings, row management, app assignments and Home layout."
+  "versionCode": 71,
+  "versionName": "2.5.29",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.29/ShadowFoxTV-Launcher-Pro-2.5.29.apk",
+  "sha256": "6eb2db8c52e4745cfb1855b54fd006416a84509559ba79e64f8870d9f729e1cd",
+  "notes": "Added Settings \u2192 Updates & about \u2192 About ShadowFox with the launcher version, App created and developed by Mandy Gervais, and \u00a9 2026 Mandy Gervais. Existing layout and settings are retained."
 }
