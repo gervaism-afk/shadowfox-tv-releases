@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 68,
-  "versionName": "2.5.26",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.26/ShadowFoxTV-Launcher-Pro-2.5.26.apk",
-  "sha256": "3ddd5daff90ab70944944b812b75bda557a8ca30596646aecdd6e3e0ba27c9e1",
-  "notes": "Easier row management: create a row and select apps, rename rows, choose a row position directly, sort row names A-Z, sort apps A-Z or Z-A, and move individual apps to a chosen position. Remove-row confirmation keeps apps installed. Existing Home layout and settings are retained."
+  "versionCode": 69,
+  "versionName": "2.5.27",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.27/ShadowFoxTV-Launcher-Pro-2.5.27.apk",
+  "sha256": "c88144fe8a7da4d2b845ec7e25adc8f532085f863881b58fd8147bce30a7f932",
+  "notes": "Regression fix: category management now returns focus to the correct row after renaming, sorting or reloading row data. Includes the redesigned settings and easier category tools. Home, app assignments and saved settings are retained."
 }
