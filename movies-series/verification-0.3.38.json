@@ -1,0 +1,101 @@
+{
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "versionName": "0.3.38",
+  "versionCode": 50,
+  "apk": "ShadowFoxTV-Movies-Series-0.3.38.apk",
+  "sizeBytes": 13648744,
+  "sha256": "9ba0eb03dfcf0e8e4d705adb1f611f0dfaa61ba7a628bc8c67d37cad95db14cd",
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.38-source.zip",
+  "sourceArchiveSha256": "7ce02e9a7d770d6fbba3d73663d9141b004cff42d3a5e5a38056ce88ad6c8d59",
+  "signingSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "certificateMatchesPreviousRelease": true,
+  "tests": 311,
+  "testFailures": 0,
+  "lintErrors": 0,
+  "lintWarnings": 187,
+  "modifiedExistingFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/data/db/ChannelDao.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/player/PlayerControlsOverlay.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/player/PlayerScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/home/HomeScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/home/HomeViewModel.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryLoading.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryPresentation.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibrarySearchField.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryTitleGrid.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryViewModel.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/seriesdetail/SeriesDetailScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/settings/SettingsLayout.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/settings/SettingsScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/theme/Focus.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/home/HomePresentationTest.kt"
+  ],
+  "addedFiles": [
+    "app/src/main/java/nl/vanvrouwerff/iptv/player/TrackPresentation.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/home/HomeViewportMemory.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/DiscoveryFilterDialog.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryDiscovery.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/seriesdetail/RecentEpisodes.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/player/TrackPresentationTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/CachedAdultVisibilityTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/DiscoveryQueryTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/DiscoveryUiTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/LibraryGridEntryFocusTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/LibraryLoadingPresentationTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/seriesdetail/RecentEpisodesTest.kt"
+  ],
+  "savedAccountStorageSchemaOriginalResourcesAndUpdaterUnchanged": true,
+  "nativeValidation": {
+    "complete": true,
+    "validationType": "Bounded app-only release QA",
+    "device": "Fire TV, Android API 30",
+    "installedApkSha256": "9ba0eb03dfcf0e8e4d705adb1f611f0dfaa61ba7a628bc8c67d37cad95db14cd",
+    "inPlaceInstallationSucceeded": true,
+    "savedLoginCatalogueOriginalLogoAndExistingThemeRetained": true,
+    "checksOnFinalApk": [
+      "Initial Home focus and direct Down navigation to Continue Watching",
+      "Combined search and media-type labels; 109 combined matches for the QA query",
+      "Series scope gives 33 matches and retains focus after result reload",
+      "Down after scope reload moves into library controls instead of resetting to Home",
+      "Search keyboard completion focuses the first result",
+      "Movie detail and resume load without logging in again",
+      "Video playback, pause, forward 10-second seek, backward 10-second seek and resume",
+      "Player timer is unobstructed while controls are visible",
+      "Readable audio/subtitle labels; remote scrolling reaches additional language tracks and subtitle delay",
+      "Settings section heading remains fixed while options scroll",
+      "About version/build and exact creator/copyright credit",
+      "Adult visibility setting retains its existing value; no Profiles section",
+      "Exit playback and return to Home with Home focused"
+    ],
+    "additionalNativeChecksBeforeGridOnlyFocusRepair": {
+      "yearDialogSourceUnchangedInFinalApk": true,
+      "yearDialogChecks": "Remote browsing passes the TV year row without opening the keyboard; OK opens its editor; keyboard completion commits a year and restores row focus; Apply filters correctly; recently-added sorting and reset work.",
+      "genreChecks": "Genre/category selection and All titles reset work.",
+      "browseChecks": "Continuous Movie and Series scrolling and exact focused-tile/scroll-position return from Details passed.",
+      "movieScopeCountForSameQaQuery": 76
+    },
+    "preferencesChangedByQa": "Temporary browsing filters, a QA search-history entry and normal playback progress; temporary filters were reset. No account, audio-track, subtitle-track or device preferences were changed.",
+    "endState": "Movies & Series Home, Home focused, no active playback, no queued input or monitor",
+    "limits": [
+      "Short playback checks do not certify audible output or long-duration stability.",
+      "Phone portrait interactions, cached Adult visibility transitions and recent-episode date rules were checked automatically; no physical phone or Adult-content playback was used.",
+      "The complete in-app download/install flow was not forced on an already-current installation. Original updater verification code is unchanged; public feed/artifact download checks are recorded separately.",
+      "Diagnostics are limited to the recent app log window, not a guarantee of absence of all future faults."
+    ],
+    "diagnostics": {
+      "observedAtUtc": "2026-11-30T21:35:36.111540+00:00",
+      "installedApkSha256": "9ba0eb03dfcf0e8e4d705adb1f611f0dfaa61ba7a628bc8c67d37cad95db14cd",
+      "recentAppLogLineLimit": 1500,
+      "recentAppLogCounts": {
+        "FATAL EXCEPTION": 0,
+        "OutOfMemoryError": 0,
+        "ANR in": 0,
+        "PlaybackException": 0
+      },
+      "noActivePlayback": true,
+      "targetAppForeground": true
+    }
+  }
+}

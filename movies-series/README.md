@@ -1,41 +1,17 @@
-# ShadowFoxTV Movies & Series 0.3.37
+# ShadowFoxTV Movies & Series 0.3.38
 
-[Signed repair APK](ShadowFoxTV-Movies-Series-0.3.37.apk) · [Complete source](ShadowFoxTV-Movies-Series-0.3.37-source.zip) · [Updater feed](update.json) · [Verification](verification-0.3.37.json)
+[Signed APK](ShadowFoxTV-Movies-Series-0.3.38.apk) · [Source](ShadowFoxTV-Movies-Series-0.3.38-source.zip) · [Updater](update.json) · [Verification](verification-0.3.38.json)
 
-Fixes a false “Update signing certificate mismatch” on the user's Android 9/API 28 Fire
-Stick. The installed 0.3.29 and the public update have the same original signing key.
-The device's PackageManager returns no archive SigningInfo when only the modern
-certificate flag is requested. This was reproduced against its own installed APK,
-and public 0.3.36 using a temporary shell-only reader.
-Requesting both modern and legacy flags returns the actual matching certificate.
+- Static poster placeholders cover initial catalogue loads; existing pages remain visible during refreshes.
+- Refined cinematic Home spacing, consistent posters, direct remote access to Continue Watching and remembered shelf positions during the session.
+- Separate browsing positions for Movies, Series, My List and Search within the current session, plus a clearer remote focus outline.
+- Fixed Settings section headings, shorter help text and independently scrolling options. No Profiles section.
+- Skip Intro no longer overlaps the timer or takes focus from open player panels. The track panel scrolls, with readable language and stereo/surround labels.
+- Unified movie/series search with All/Movies/Series scopes and media-type labels. Genre/category selection, release-year filter and provider/recently-added/title sorting.
+- NEW episode labels only for supplied air dates within 14 days, excluding future dates and already-started/watched episodes. Series details summarize recent episodes.
 
-**One-time repair:** affected old updater versions cannot install their own fix. Download
-this signed APK and install it as a normal update over the existing app, retaining
-its saved login/data. After this bootstrap, future updater checks use the compatible
-lookup. Installation is left to the user; no app was installed, uninstalled, opened
-or cleared during this repair task. No security check or Android protection is disabled.
+Year filtering uses the year supplied in catalogue titles, not guessed metadata. Genre filters use provider category labels. Recently added is when a title first entered this local library, preserved across refreshes. Recent air dates do not imply an episode was newly uploaded by the provider.
 
-The updater requests both flags on API 28+, and the supported legacy flag on API 25–27.
-It prefers the current signer set and uses actual legacy metadata only when modern
-data is absent. It never switches to legacy metadata to hide a mismatching modern
-signer. Empty/missing, different or additional signer sets still fail. SHA256/size,
-trusted URL, package and increasing-version guards are unchanged. Unreadable certificate
-metadata now has a separate message from a genuine certificate mismatch.
+311 automated tests passed, release lint has zero errors. Database query tests cover mixed types, live/adult exclusion, year/genre intersections, literal wildcard searches, sorting and counts. TV and portrait UI interactions were exercised; device checks are documented in the verification report with limits. Audio listening and long-duration stability are not certified by these short remote checks.
 
-287 tests passed with zero failures; release lint has zero errors.
-New regression cases cover flags for each API family, missing modern metadata,
-unreadable data, contradictory metadata, and wrong/extra signer sets. The final signed
-APK's package/API/ARMv7 compatibility and original certificate were verified. On the
-actual Fire Stick, the fixed flags read the installed 0.3.29 and public 0.3.36
-certificates; the old flags reproduce the failure. The device went offline before
-the final 0.3.37 archive recheck. Its original certificate was verified on the build
-host; final installation and native verification remain pending. Temporary APK/helper/ART files were removed. No app UI,
-audio/system/display/server/key settings or saved preferences were changed. Actual
-installation and a subsequent in-app update remain for the user to perform.
-
-Only the version and UpdateController change from the current 0.3.36 source, with a small
-UpdateCertificates helper and six regression tests added. Account storage/schema,
-database, resources/original logo, Cobalt/default/saved theme behavior, About credit,
-Home focus, player and orientation are byte-unchanged. Package `ca.shadowfoxtv.movieseries`,
-code 49, Android 7.1/API 25 or newer. Original signing identity retained. Complete source
-excludes private signing keys/local configuration and retains attribution/licences.
+Package ca.shadowfoxtv.movieseries, versionCode 50, Android 7.1/API 25+, ARMv7 supported, release APK not debuggable. Original signing certificate retained. In-place updates preserve app data. Older Fire OS installs still showing the false certificate error need one normal manual in-place APK installation without uninstalling. Original logo/resources, saved account storage/schema, themes, About credit, orientation/touch paths and the Fire OS signing-lookup repair remain intact. Source excludes private signing keys and local configuration, with original licences/attribution retained.

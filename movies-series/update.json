@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 49,
-  "versionName": "0.3.37",
-  "sha256": "9329eb21749eaa83a88af5c94c76a4e237b425ddf82c0c1378445664a154dedd",
-  "sizeBytes": 13599596,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.37.apk",
-  "notes": "Fixes the false signing-certificate mismatch on Fire OS/API 28. Existing affected installs need one manual in-place installation of this original-signed repair APK; future updater checks request the compatible certificate fields. Exact signer, checksum, package and version checks remain enforced. Saved accounts and existing themes/UI are retained."
+  "versionCode": 50,
+  "versionName": "0.3.38",
+  "sha256": "9ba0eb03dfcf0e8e4d705adb1f611f0dfaa61ba7a628bc8c67d37cad95db14cd",
+  "sizeBytes": 13648744,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.38.apk",
+  "notes": "A smoother cinema: loading poster placeholders, refined Home and direct Continue Watching navigation, remembered browsing positions, clearer Settings with pinned headings, cleaner player controls and readable tracks. Search movies and series together, use genre/year filters and recently-added/title sorting. Recent episode labels use supplied air dates. Saved accounts, themes, original branding and secure updates are retained."
 }

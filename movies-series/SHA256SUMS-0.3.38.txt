@@ -1,0 +1,2 @@
+9ba0eb03dfcf0e8e4d705adb1f611f0dfaa61ba7a628bc8c67d37cad95db14cd  ShadowFoxTV-Movies-Series-0.3.38.apk
+7ce02e9a7d770d6fbba3d73663d9141b004cff42d3a5e5a38056ce88ad6c8d59  ShadowFoxTV-Movies-Series-0.3.38-source.zip
