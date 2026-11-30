@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.shadowfox.setup" android:versionCode="1" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <queries>
+    <package android:name="com.shadowfox.tvlauncher.review"/>
+    <package android:name="com.shadowfoxtv"/>
+    <package android:name="ca.shadowfoxtv.movieseries"/>
+    <package android:name="ca.shadowfoxtv.taskkiller"/>
+    <intent><action android:name="android.intent.action.INSTALL_PACKAGE"/><data android:mimeType="application/vnd.android.package-archive"/></intent>
+  </queries>
+  <application android:label="ShadowFox Platinum Setup" android:icon="@drawable/brand" android:banner="@drawable/banner" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+    <activity android:name=".MainActivity" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
+    </activity>
+    <provider android:name=".ApkProvider" android:authorities="com.shadowfox.setup.apks" android:exported="false" android:grantUriPermissions="true"/>
+  </application>
+</manifest>

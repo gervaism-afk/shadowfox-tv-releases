@@ -1,0 +1,5 @@
+build/
+downloads/
+signing/
+*.apk
+__pycache__/

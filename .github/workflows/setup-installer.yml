@@ -1,8 +1,8 @@
-name: Setup installer build environment
+name: Setup installer build and test
 on:
   push:
     branches: [setup-installer]
-    paths: ['.github/workflows/setup-installer.yml']
+    paths: ['setup-installer/**', '.github/workflows/setup-installer.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,10 +10,21 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify Android SDK and Java
-        run: |
-          java -version
-          echo "$ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms"
-          ls "$ANDROID_HOME/build-tools"
-          gradle --version
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: setup-installer
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install pinned Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Test install policy and catalogue
+        run: python3 setup-installer/test.py
+      - name: Build APK with verified Android SDK
+        run: python3 setup-installer/build.py --unsigned
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platinum-setup-unsigned
+          path: setup-installer/build/aligned.apk

@@ -1,0 +1,226 @@
+package com.shadowfox.setup;
+
+import android.app.*;
+import android.content.*;
+import android.content.pm.*;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.*;
+import android.provider.Settings;
+import android.view.*;
+import android.widget.*;
+import org.json.*;
+import java.io.*;
+import java.net.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.concurrent.*;
+
+public final class MainActivity extends Activity {
+    private static final int INSTALL=42, ALLOW=43;
+    private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
+    private static final int WHITE=0xffedf4fb, MUTED=0xffaab9ca, CYAN=0xff58dcff;
+    private final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private final Handler handler=new Handler(Looper.getMainLooper());
+    private final ArrayList<JSONObject> apps=new ArrayList<>();
+    private final ArrayList<TextView> states=new ArrayList<>();
+    private final ArrayList<Button> appButtons=new ArrayList<>();
+    private TextView status,device;
+    private ProgressBar progress;
+    private Button primary,cancel,mode;
+    private LinearLayout content,actions;
+    private volatile boolean cancelled;
+    private volatile HttpURLConnection activeConnection;
+    private boolean busy, fire, tv, all, waiting, permissionPending, destroyed;
+    private int index=-1;
+    private File current;
+    private android.content.SharedPreferences prefs;
+
+    @Override public void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        prefs=getSharedPreferences("setup",MODE_PRIVATE);
+        tv=getPackageManager().hasSystemFeature("android.software.leanback") || ((UiModeManager)getSystemService(UI_MODE_SERVICE)).getCurrentModeType()==4;
+        fire=InstallPolicy.fireTv(Build.MANUFACTURER,Build.MODEL,getPackageManager().hasSystemFeature("amazon.hardware.fire_tv"));
+        fire=prefs.getBoolean("fire",fire);
+        if(tv) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        getWindow().setStatusBarColor(0xff080e18);getWindow().setNavigationBarColor(0xff080e18);
+        current=new File(getFilesDir(),"current.apk");
+        try(InputStream in=getAssets().open("apps.json")) {
+            JSONArray list=new JSONObject(read(in)).getJSONArray("apps");
+            for(int i=0;i<list.length();i++) apps.add(list.getJSONObject(i));
+        } catch(Exception e) { new AlertDialog.Builder(this).setMessage("Setup catalogue is unavailable. Reinstall Setup.").setPositiveButton("Close",(d,w)->finish()).show();return; }
+        draw();
+        int pending=prefs.getInt("pending",-1);
+        if(pending>=0 && pending<apps.size()) {
+            index=pending; all=false; waiting=false;
+            prefs.edit().remove("pending").apply();
+            status.setText(ready(index)?"Installation verified. Select Install remaining to continue.":"Previous installation did not finish. Select the app to retry.");
+            index=-1;
+        }
+        refresh();
+    }
+    private int dp(float n){return (int)(getResources().getDisplayMetrics().density*n+.5f);}
+    private GradientDrawable panel(int a,int b,int border){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{a,b});d.setCornerRadius(dp(15));d.setStroke(dp(1),border);return d;}
+    private TextView text(String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextColor(color);t.setTextSize(size);t.setFontFeatureSettings("kern");return t;}
+    private Button button(String s,Runnable action) {
+        Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextColor(WHITE);b.setTextSize(tv?15:14);b.setPadding(dp(18),dp(5),dp(18),dp(5));b.setMinHeight(dp(46));
+        b.setBackground(panel(0xff203249,0xff121f32,0xff3d536e));
+        b.setOnFocusChangeListener((v,focus)->{b.setTextColor(focus?0xff061421:WHITE);b.setBackground(panel(focus?CYAN:0xff203249,focus?0xffa6ecff:0xff121f32,focus?0xffd0f7ff:0xff3d536e));});
+        b.setOnClickListener(v->action.run());return b;
+    }
+    private LinearLayout row(){LinearLayout r=new LinearLayout(this);r.setGravity(Gravity.CENTER_VERTICAL);r.setOrientation(LinearLayout.HORIZONTAL);return r;}
+    private void space(LinearLayout parent,int h){View v=new View(this);parent.addView(v,new LinearLayout.LayoutParams(1,dp(h)));}
+    private void draw() {
+        ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackground(panel(0xff121e30,0xff050910,0xff121e30));
+        content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(tv?44:22),dp(tv?24:30),dp(tv?44:22),dp(28));scroll.addView(content);
+        LinearLayout header=row();ImageView brand=new ImageView(this);brand.setImageResource(R.drawable.brand);brand.setContentDescription("ShadowFox");header.addView(brand,new LinearLayout.LayoutParams(dp(78),dp(78)));
+        LinearLayout titles=new LinearLayout(this);titles.setOrientation(1);titles.setPadding(dp(16),0,0,0);header.addView(titles,new LinearLayout.LayoutParams(0,-2,1));
+        TextView eyebrow=text("S H A D O W F O X   T V",12,CYAN);titles.addView(eyebrow);
+        TextView title=text("Platinum Setup",tv?30:27,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
+        titles.addView(text("Your entertainment. Ready in four steps.",tv?15:13,MUTED));content.addView(header);space(content,16);
+        device=text("",13,CYAN);content.addView(device);space(content,12);
+        content.addView(text("Install your ShadowFox collection",tv?20:21,WHITE));space(content,5);
+        content.addView(text("Android confirms each install. Existing accounts and settings stay in place.",tv?14:13,MUTED));space(content,14);
+        for(int i=0;i<apps.size();i++) {
+            final int n=i;JSONObject a=apps.get(i);LinearLayout card=row();card.setPadding(dp(15),dp(8),dp(12),dp(8));card.setBackground(panel(0xff1c2b40,0xff101b2b,0xff2e415a));
+            TextView number=text(String.format(Locale.ROOT,"%02d",i+1),22,CYAN);number.setTypeface(Typeface.DEFAULT,Typeface.BOLD);card.addView(number,new LinearLayout.LayoutParams(dp(44),-2));
+            LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(a.optString("name"),tv?17:16,WHITE);name.setTypeface(Typeface.DEFAULT,Typeface.BOLD);labels.addView(name);
+            TextView detail=text("",12,MUTED);labels.addView(detail);states.add(detail);card.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
+            Button install=button("Install",()->begin(n,false));appButtons.add(install);card.addView(install,new LinearLayout.LayoutParams(dp(tv?122:95),dp(46)));
+            content.addView(card,new LinearLayout.LayoutParams(-1,-2));space(content,7);
+        }
+        space(content,6);progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(CYAN));content.addView(progress,new LinearLayout.LayoutParams(-1,dp(5)));progress.setVisibility(View.GONE);
+        status=text("Choose Install remaining, or install one app at a time.",14,MUTED);status.setPadding(0,dp(8),0,dp(9));status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(status);
+        actions=row();primary=button("Install remaining",()->begin(0,true));actions.addView(primary,new LinearLayout.LayoutParams(0,dp(48),1));
+        cancel=button("Cancel download",()->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();});cancel.setVisibility(View.GONE);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(48),1);cp.leftMargin=dp(8);actions.addView(cancel,cp);content.addView(actions);space(content,16);
+        TextView setup=text("Make it yours",20,WHITE);content.addView(setup);space(content,5);
+        content.addView(text("Fresh installs use each app's built-in defaults. Open an app to finish setup or sign in. Saved settings are never reset.",13,MUTED));space(content,10);
+        LinearLayout shortcuts=row();shortcuts.addView(button("Open collection",this::openCollection),new LinearLayout.LayoutParams(0,dp(48),1));
+        Button home=button(fire?"Fire TV home options":"Choose home app",()->{
+            if(fire)new AlertDialog.Builder(this).setTitle("Fire TV home").setMessage("Fire TV may keep Amazon Home as the default. Open ShadowFox Launcher from Apps. Home-button remapping requires separate device setup.").setPositiveButton("Open launcher",(d,w)->launch(apps.get(0))).setNegativeButton("Close",null).show();
+            else openSettings(new Intent(Settings.ACTION_HOME_SETTINGS));
+        });LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(0,dp(48),1);hp.leftMargin=dp(8);shortcuts.addView(home,hp);content.addView(shortcuts);space(content,8);
+        mode=button("Device options",()->new AlertDialog.Builder(this).setTitle("Launcher edition").setSingleChoiceItems(new String[]{"Android / Google TV / phone / tablet","Amazon Fire TV"},fire?1:0,(d,w)->{fire=w==1;prefs.edit().putBoolean("fire",fire).apply();d.dismiss();refresh();}).setNegativeButton("Close",null).show());content.addView(mode);space(content,12);
+        content.addView(text("PLATINUM SETUP  1.0.0   ·   Verified ShadowFox releases",11,MUTED));
+        scroll.setOnApplyWindowInsetsListener((v,insets)->{
+            int top=insets.getSystemWindowInsetTop(),bottom=insets.getSystemWindowInsetBottom();
+            content.setPadding(dp(tv?44:22),dp(tv?24:30)+top,dp(tv?44:22),dp(28)+bottom);
+            return insets;
+        });
+        setContentView(scroll);scroll.requestApplyInsets();primary.requestFocus();
+    }
+    private String signer(PackageInfo p)throws Exception {
+        android.content.pm.Signature[] signatures=Build.VERSION.SDK_INT>=28 && p.signingInfo!=null?p.signingInfo.getApkContentsSigners():p.signatures;
+        if(signatures==null || signatures.length!=1)throw new SecurityException("Cannot verify app signer.");
+        return hex(MessageDigest.getInstance("SHA-256").digest(signatures[0].toByteArray()));
+    }
+    private int flags(){return Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES;}
+    private long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
+    private PackageInfo installed(JSONObject a) {try{return getPackageManager().getPackageInfo(a.optString("packageName"),flags());}catch(Exception e){return null;}}
+    private boolean ready(int i){try{JSONObject a=apps.get(i);PackageInfo p=installed(a);return p!=null && InstallPolicy.satisfied(code(p),a.optLong("versionCode"),a.optString("certificateSha256").equals(signer(p)));}catch(Exception e){return false;}}
+    private void refresh(){
+        device.setText((fire?"FIRE TV EDITION":tv?"ANDROID / GOOGLE TV":"PHONE / TABLET")+"   ·   "+Build.MODEL+"   ·   Android "+Build.VERSION.RELEASE);
+        int complete=0;
+        for(int i=0;i<apps.size();i++) {
+            JSONObject a=apps.get(i);boolean ok=ready(i);if(ok)complete++;
+            PackageInfo p=installed(a);boolean supported=Build.VERSION.SDK_INT>=a.optInt("minSdk");
+            states.get(i).setText(ok?"Ready · installed "+p.versionName:!supported?"Requires Android "+(a.optInt("minSdk")==25?"7.1":"7.0"):"v"+a.optString("version")+" · "+(p==null?"Not installed":"Update available"));
+            appButtons.get(i).setText(ok?"Open":"Install");appButtons.get(i).setEnabled(!busy && supported);
+        }
+        primary.setText(complete==apps.size()?"All four apps ready":"Install remaining");primary.setEnabled(!busy && complete<apps.size());mode.setEnabled(!busy);
+    }
+    private void begin(int start,boolean sequence){
+        if(busy)return;
+        if(!sequence && ready(start)){launch(apps.get(start));return;}
+        index=start;all=sequence;cancelled=false;next();
+    }
+    private void next(){
+        if(destroyed)return;
+        if(all)while(index<apps.size() && ready(index))index++;
+        if(index>=apps.size()){finishWork("All four apps are ready. Open your collection to finish setup.");return;}
+        JSONObject a=apps.get(index);
+        if(Build.VERSION.SDK_INT<a.optInt("minSdk")){finishWork(a.optString("name")+" requires a newer Android version. Other supported apps can be installed individually.");return;}
+        PackageInfo existing=installed(a);
+        try{if(existing!=null && !a.optString("certificateSha256").equals(signer(existing)))throw new SecurityException("A different signed edition is installed. Keep it, or contact ShadowFox support; Setup will not replace or remove it.");}
+        catch(Exception e){finishWork(e.getMessage());return;}
+        if(Build.VERSION.SDK_INT>=26 && !getPackageManager().canRequestPackageInstalls()){
+            busy=true;permissionPending=true;refresh();
+            status.setText("Allow Platinum Setup to install apps, then return here.");
+            try{startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())),ALLOW);}catch(Exception e){permissionPending=false;finishWork("Open Settings > Install unknown apps and allow Platinum Setup, then retry.");}
+            return;
+        }
+        download(a);
+    }
+    private void download(JSONObject a){
+        busy=true;cancelled=false;refresh();cancel.setVisibility(View.VISIBLE);progress.setVisibility(View.VISIBLE);progress.setProgress(0);
+        status.setText("Downloading "+a.optString("name")+"…");
+        final boolean fireEdition=fire && index==0;
+        final String url=a.optString(fireEdition?"fireTvUrl":"url"),expected=a.optString(fireEdition?"fireTvSha256":"sha256");
+        final long size=a.optLong(fireEdition?"fireTvSize":"size");
+        worker.execute(()->{
+            File partial=new File(getFilesDir(),"download.part");
+            try{
+                if(current.exists())current.delete();
+                if(getFilesDir().getUsableSpace()<size+32L*1024*1024)throw new IOException("Not enough free space. Free some storage and retry.");
+                MessageDigest digest=MessageDigest.getInstance("SHA-256");long total=0;
+                HttpURLConnection connection=connect(url);activeConnection=connection;
+                try(InputStream in=connection.getInputStream();OutputStream out=new FileOutputStream(partial)){
+                    byte[] buffer=new byte[65536];int count,last=-1;
+                    while((count=in.read(buffer))!=-1){
+                        if(cancelled || Thread.currentThread().isInterrupted())throw new InterruptedIOException("Download cancelled.");
+                        total+=count;if(total>size)throw new SecurityException("Download is larger than the verified release.");
+                        digest.update(buffer,0,count);out.write(buffer,0,count);
+                        int percent=(int)(total*100/size);
+                        if(percent!=last){last=percent;final int value=percent;handler.post(()->{if(!destroyed){progress.setProgress(value);status.setText("Downloading "+a.optString("name")+" · "+value+"%");}});}
+                    }
+                }finally{connection.disconnect();activeConnection=null;}
+                if(cancelled)throw new InterruptedIOException("Download cancelled.");
+                if(total!=size || !hex(digest.digest()).equals(expected))throw new SecurityException("Download verification failed. Retry on a reliable connection.");
+                PackageInfo archive=getPackageManager().getPackageArchiveInfo(partial.getAbsolutePath(),flags());
+                if(archive==null)throw new SecurityException("Downloaded APK cannot be read.");
+                InstallPolicy.verify(a.optString("packageName"),archive.packageName,a.optLong("versionCode"),code(archive),a.optString("certificateSha256"),signer(archive));
+                if(!partial.renameTo(current))throw new IOException("Could not prepare installation.");
+                handler.post(()->{if(!destroyed){if(cancelled)finishWork("Download cancelled. Select Install remaining to retry.");else install(a);}});
+            }catch(Exception e){partial.delete();handler.post(()->{if(!destroyed)finishWork(cancelled?"Download cancelled. Select Install remaining to retry.":"Could not install "+a.optString("name")+". "+safeMessage(e));});}
+        });
+    }
+    static HttpURLConnection connect(String address)throws IOException {
+        URL url=new URL(address);
+        for(int redirects=0;redirects<8;redirects++){
+            if(!"https".equals(url.getProtocol()))throw new IOException("Secure download required.");
+            HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(20000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","ShadowFox-Platinum-Setup/1.0");
+            int status=c.getResponseCode();
+            if(status>=300 && status<400){String location=c.getHeaderField("Location");c.disconnect();if(location==null)throw new IOException("Invalid download redirect.");url=new URL(url,location);continue;}
+            if(status!=200){c.disconnect();throw new IOException("Server returned HTTP "+status+". Please retry later.");}
+            return c;
+        }throw new IOException("Too many download redirects.");
+    }
+    private void install(JSONObject a){
+        cancel.setVisibility(View.GONE);progress.setVisibility(View.GONE);status.setText("Confirm installation of "+a.optString("name")+", then choose Done to continue.");
+        prefs.edit().putInt("pending",index).commit();waiting=true;
+        Intent intent=new Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(APK,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).putExtra(Intent.EXTRA_RETURN_RESULT,true);
+        intent.setClipData(ClipData.newRawUri("Verified ShadowFox APK",APK));
+        try{startActivityForResult(intent,INSTALL);}catch(Exception e){waiting=false;prefs.edit().remove("pending").apply();finishWork("The Android package installer could not open. Check device installation restrictions and retry.");}
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(request==ALLOW && permissionPending){permissionPending=false;busy=false;if(Build.VERSION.SDK_INT<26 || getPackageManager().canRequestPackageInstalls())next();else finishWork("Installation permission was not enabled. Select Install remaining to try again.");}
+        if(request==INSTALL && waiting){waiting=false;prefs.edit().remove("pending").apply();
+            revokeUriPermission(APK,Intent.FLAG_GRANT_READ_URI_PERMISSION);current.delete();
+            if(ready(index)){if(all){index++;next();}else finishWork("Installation verified. "+apps.get(index).optString("name")+" is ready.");}
+            else finishWork("Installation was cancelled or did not finish. Your existing apps are unchanged. Select Install remaining to retry.");
+        }
+    }
+    private String safeMessage(Exception e){String m=e.getMessage();return m==null?"Check your connection and retry.":m.replaceAll("https?://\\S+","download server");}
+    private void finishWork(String message){busy=false;waiting=false;permissionPending=false;all=false;index=-1;progress.setVisibility(View.GONE);cancel.setVisibility(View.GONE);status.setText(message);refresh();primary.requestFocus();}
+    private void launch(JSONObject a){Intent i=getPackageManager().getLeanbackLaunchIntentForPackage(a.optString("packageName"));if(i==null)i=getPackageManager().getLaunchIntentForPackage(a.optString("packageName"));if(i==null){status.setText("Install "+a.optString("name")+" first.");return;}try{startActivity(i);}catch(Exception e){status.setText("Could not open this app. Try opening it from your device's Apps screen.");}}
+    private void openCollection(){String[] names=new String[apps.size()];for(int i=0;i<names.length;i++)names[i]=apps.get(i).optString("name");new AlertDialog.Builder(this).setTitle("Finish app setup").setItems(names,(d,w)->launch(apps.get(w))).setNegativeButton("Close",null).show();}
+    private void openSettings(Intent i){try{startActivity(i);}catch(Exception e){try{startActivity(new Intent(Settings.ACTION_SETTINGS));}catch(Exception ignored){status.setText("Open device Settings to choose your home app.");}}}
+    @Override protected void onResume(){super.onResume();if(primary!=null && !busy)refresh();}
+    @Override public void onBackPressed(){if(busy && !waiting && !permissionPending){new AlertDialog.Builder(this).setTitle("Cancel download?").setMessage("You can return and retry at any time.").setPositiveButton("Cancel download",(d,w)->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();}).setNegativeButton("Keep downloading",null).show();}else if(!busy)super.onBackPressed();}
+    @Override protected void onDestroy(){destroyed=true;cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();worker.shutdownNow();super.onDestroy();}
+    private static String read(InputStream in)throws IOException{ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}
+    private static String hex(byte[] bytes){StringBuilder b=new StringBuilder();for(byte v:bytes)b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();}
+}
