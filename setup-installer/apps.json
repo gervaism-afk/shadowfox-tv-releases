@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "installerVersion": "1.0.0",
+  "apps": [
+    {
+      "name": "ShadowFox Launcher Pro",
+      "version": "2.5.29",
+      "packageName": "com.shadowfox.tvlauncher.review",
+      "androidUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.29/ShadowFoxTV-Launcher-Pro-2.5.29.apk",
+      "androidSha256": "6eb2db8c52e4745cfb1855b54fd006416a84509559ba79e64f8870d9f729e1cd",
+      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.29/ShadowFoxTV-Launcher-Pro-2.5.29-FireTV.apk"
+    },
+    {
+      "name": "Platinum Player",
+      "version": "1.2.109",
+      "packageName": "com.shadowfoxtv",
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.109/ShadowFox-Platinum-Player-1.2.109.apk",
+      "sha256": "00a837ca6f25ebb21112cacdc35cef6b4652ab5b4e767b586c14946a2e3c3c31"
+    },
+    {
+      "name": "Movies & Series",
+      "version": "0.3.37",
+      "packageName": "ca.shadowfoxtv.movieseries",
+      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.37.apk",
+      "sha256": "9329eb21749eaa83a88af5c94c76a4e237b425ddf82c0c1378445664a154dedd"
+    },
+    {
+      "name": "Ultra Cleaner",
+      "version": "7.2.8",
+      "url": "https://github.com/gervaism-afk/ShadowFox-TV---Fast-Task-Killer/releases/download/v7.2.8/ShadowFox-TV-Cache-Cleaner-v7.2.8.apk"
+    }
+  ]
+}
