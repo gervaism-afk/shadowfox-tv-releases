@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 71,
-  "versionName": "2.5.29",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.29/ShadowFoxTV-Launcher-Pro-2.5.29.apk",
-  "sha256": "6eb2db8c52e4745cfb1855b54fd006416a84509559ba79e64f8870d9f729e1cd",
-  "notes": "Added Settings \u2192 Updates & about \u2192 About ShadowFox with the launcher version, App created and developed by Mandy Gervais, and \u00a9 2026 Mandy Gervais. Existing layout and settings are retained."
+  "versionCode": 72,
+  "versionName": "3.0.0",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.0.0/ShadowFoxTV-Launcher-Pro-3.0.0.apk",
+  "sha256": "2dd1a297bf2d41d6ac26cfb6db7cc1ae6f7419495665ad749aeb6c9e6f9a3f1a",
+  "notes": "Home Studio: visual row editing and Undo. Easier row controls and per-row appearance. Smoother focus and opening-row positioning. Setup backup/restore with preview and recovery. Wallpaper favourites and Home preview. First-run guide. Your existing setup is retained."
 }
