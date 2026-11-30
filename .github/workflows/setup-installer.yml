@@ -1,0 +1,19 @@
+name: Setup installer build environment
+on:
+  push:
+    branches: [setup-installer]
+    paths: ['.github/workflows/setup-installer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Android SDK and Java
+        run: |
+          java -version
+          echo "$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
+          gradle --version
