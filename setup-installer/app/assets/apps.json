@@ -66,6 +66,6 @@
       "certificateSha256": "363c888eba90a1bea0765298b3fd97bea27e91fe4e7943e4d71b2b08b64de2a6"
     }
   ],
-  "catalogueVersion": 1,
+  "catalogueVersion": 2,
   "minInstallerCode": 3
 }

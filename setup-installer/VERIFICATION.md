@@ -21,3 +21,6 @@ The original installer signing certificate is retained. Four-app versions, packa
 - Android TV D-pad Down focused the first Open button with visible cyan focus. Phone emulator, Android 17: signed Setup installed and opened in portrait; system-bar spacing corrected and final build checked. Additional screenshots are retained locally under qa/.
 
 Limits: no physical Fire TV or ARM device installation, playback, provider login, measured performance, or Home-button remapping was tested. Fire TV classification has JVM coverage and the Fire TV APK's hash/package/version/certificate were inspected. Default app settings come from the existing pinned applications; no shared configuration import API or configuration files were present on the saved setup-installer branch. Setup provides app-launch and system-home shortcuts without claiming to silently overwrite other apps' private settings.
+
+Physical Fire TV .89: Setup upgraded to 1.1.0/code 3 with its original signer. All 13 Android schema/future-app assertions passed, including a sixth catalogue row rendered through the production UI. Tests restored the actual five-app list afterward. The VPN app itself was not replaced, signed out, or connected. Catalogue signing uses canonical UTF-8/LF bytes to preserve verification across Windows and GitHub/Linux; catalogue revision 2 supersedes the initial staging revision.
+

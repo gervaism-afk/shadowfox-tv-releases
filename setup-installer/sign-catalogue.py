@@ -6,6 +6,8 @@ JAVA=Path(os.environ.get('JAVA_HOME','C:/Program Files/Android/Android Studio/jb
 EXE='.exe' if os.name=='nt' else ''
 BUILD=ROOT/'build/catalogue-tools';BUILD.mkdir(parents=True,exist_ok=True)
 data=json.loads((ROOT/'catalogue.json').read_text(encoding='utf-8'))
+# Sign canonical UTF-8/LF bytes so Windows edits survive GitHub/Linux transport.
+(ROOT/'catalogue.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 assert data['schemaVersion']==1 and 1<=len(data['apps'])<=60 and data['catalogueVersion']>=1
 assert len({a['id'] for a in data['apps']})==len(data['apps'])
 assert len({a['packageName'] for a in data['apps']})==len(data['apps'])
