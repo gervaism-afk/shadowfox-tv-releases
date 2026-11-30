@@ -1,5 +1,11 @@
 # Verification — 2026-11-29
 
+## VPN and extensible catalogue — 2026-11-30
+
+Setup 1.1.0 / code 3 adds the final branded ShadowFoxTV Ultimate VPN 1.2.15 APK as app five. Its package, code 33, 41,879,663-byte size, checksum and independent ShadowFoxTV VPN signing certificate were verified with Android SDK tools. The four original app pins and approved orange logo remain intact. The login-branding prototype is not included.
+
+The live app catalogue is authenticated with RSA/SHA-256 using the existing installer public certificate. Eleven JVM assertions cover authentic payloads, tampering, truncation, invalid signatures, wrong keys, bounded payload size, rollback rejection and equal-version content changes. The original 13 installation-policy assertions still pass. Catalogue checks also verify the five required entries and local APK hashes. Android schema tests exercise a sixth future entry plus malformed, duplicate, missing and unsupported metadata. The release notes record final emulator and live-feed outcomes.
+
 ## Branding correction — 2026-11-30
 
 1.0.1 / version code 2 replaces the Player artwork with the approved orange fox ShadowFox TV original selected by the user. The logo is proportionally fitted to a square 192px icon and 320x180 TV banner with transparency. No artwork was redesigned. The app icon and in-app header share the corrected resource; the manifest TV banner points to the matching export. Packaged PNG bytes are checked against the source exports during the build. `branding.json` records the original and export hashes.

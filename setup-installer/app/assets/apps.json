@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "installerVersion": "1.0.1",
+  "installerVersion": "1.1.0",
   "apps": [
     {
       "id": "launcher",
@@ -52,6 +52,20 @@
       "sha256": "97d5e36976afe79ff5fc4aa033b4193061beb755db08d98c98e7eca78d122505",
       "size": 10717539,
       "certificateSha256": "dbeaa730922e43d84ac91a7ae2c9f22ee317884b36527ca2a05c8972a6e6d84a"
+    },
+    {
+      "id": "vpn",
+      "name": "ShadowFoxTV Ultimate VPN",
+      "packageName": "app.vpnportal.client",
+      "versionCode": 33,
+      "version": "1.2.15",
+      "minSdk": 24,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/vpn-v1.2.15/ShadowFoxTV-Ultimate-VPN-1.2.15.apk",
+      "sha256": "72f9e69bae49babb206c5a99fd66cc620a7babce09c0991798a7ea5ff18e9177",
+      "size": 41879663,
+      "certificateSha256": "363c888eba90a1bea0765298b3fd97bea27e91fe4e7943e4d71b2b08b64de2a6"
     }
-  ]
+  ],
+  "catalogueVersion": 1,
+  "minInstallerCode": 3
 }

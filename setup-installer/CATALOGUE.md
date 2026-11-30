@@ -1,0 +1,18 @@
+# Adding or updating apps
+
+Setup 1.1.0 and later load the signed catalogue from the `setup-installer` branch:
+
+- `setup-installer/catalogue.json`
+- `setup-installer/catalogue.sig`
+
+The bundle includes a verified fallback list and the public certificate of the existing installer key. The private key and password remain outside source control in the private signing directory. Only someone holding that key can publish an accepted catalogue. Fetches use HTTPS; no installed-app inventory or account data is sent.
+
+To add an app, provide its final signed APK and approved name. Verify its package ID, Android version code/name, minimum SDK, byte size, SHA-256, and signing certificate. Publish the final APK at a stable HTTPS download URL, then add an entry using the same fields as the existing apps. Each app must have a unique `id` and `packageName`. Optional Fire TV variants use `fireTvUrl`, `fireTvSha256`, and `fireTvSize`, independent of the app's position in the list.
+
+Increment `catalogueVersion` for every content change. Keep `schemaVersion: 1` and `minInstallerCode: 3` while using this schema. Run `python sign-catalogue.py` with the private installer signing key available, then run `python test.py`. This updates the bundled source fallback and creates a detached RSA/SHA-256 signature. Commit `catalogue.json` and `catalogue.sig` together to the existing branch; include the source fallback if desired. No public APK rebuild is needed for users already running Setup 1.1.0 or later. The installer checks on launch and through Refresh app list.
+
+The publisher signs exact JSON bytes, so do not reformat or edit the JSON after signing. A revision may not be reused for different content. Runtime validation rejects unsigned/tampered payloads, rollback revisions, duplicate IDs/packages, invalid release metadata, non-HTTPS URLs, unsupported schemas and catalogues requiring newer Setup versions. Lists support up to 60 apps. Offline or failed verification retains the last good list. The installer checks each APK's byte size, hash, package, version and signer before Android asks for confirmation.
+
+The list is held fixed during an install sequence; verified updates are applied afterward. An interrupted install is tracked by package identity rather than row number. Package visibility covers launchable apps so future ordinary apps can be discovered without adding a package name to the APK manifest. Android still controls installation and VPN authorization.
+
+The fifth entry is the branded VPN release (SHA-256 `72f9e69bae49babb206c5a99fd66cc620a7babce09c0991798a7ea5ff18e9177`), not the experimental login-branding build. Existing VPN logins are preserved when its installed signing certificate matches. Vendor-signed copies are blocked from replacement; Setup never uninstalls them or clears their data.

@@ -1,8 +1,10 @@
-# ShadowFox TV Platinum Setup 1.0.1
+# ShadowFox TV Platinum Setup 1.1.0
 
-Downloader code: **7517046**. Version 1.0.1 corrects the app icon, TV banner, and installer header to the approved orange fox ShadowFox TV logo. It uses the original installer signing key and installs over 1.0.0.
+Downloader code: **7517046**. The approved orange fox ShadowFox TV logo and original installer signing key are retained. Installs over 1.0.0 or 1.0.1.
 
-Standalone, dependency-free Android installer for Launcher Pro 2.5.29, Platinum Player 1.2.109, Movies & Series 0.3.37, and Ultra Cleaner 7.2.8. Phantom Guard is excluded.
+Standalone, dependency-free Android installer for Launcher Pro 2.5.29, Platinum Player 1.2.109, Movies & Series 0.3.37, Ultra Cleaner 7.2.8, and the branded ShadowFoxTV Ultimate VPN 1.2.15 release. Phantom Guard is excluded.
+
+The app list checks for signed updates on launch and with Refresh app list. Future apps and release revisions can be published to the catalogue without rebuilding Setup. The bundled list and last verified saved list work offline. A list update cannot change an installation sequence in progress. See `CATALOGUE.md` for the maintenance workflow and validation rules.
 
 Automatic Fire TV detection selects the Fire TV launcher APK. Android / Google TV, phone, and tablet use the Android edition. Device options allow an explicit launcher-edition override. Minimum installer Android version is 7.0; Movies & Series requires 7.1. All controls support touch and D-pad focus.
 
