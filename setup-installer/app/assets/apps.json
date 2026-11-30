@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "installerVersion": "1.0.0",
+  "installerVersion": "1.0.1",
   "apps": [
     {
       "id": "launcher",

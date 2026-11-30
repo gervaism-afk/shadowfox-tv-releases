@@ -1,5 +1,11 @@
 # Verification — 2026-11-29
 
+## Branding correction — 2026-11-30
+
+1.0.1 / version code 2 replaces the Player artwork with the approved orange fox ShadowFox TV original selected by the user. The logo is proportionally fitted to a square 192px icon and 320x180 TV banner with transparency. No artwork was redesigned. The app icon and in-app header share the corrected resource; the manifest TV banner points to the matching export. Packaged PNG bytes are checked against the source exports during the build. `branding.json` records the original and export hashes.
+
+The original installer signing certificate is retained. Four-app versions, package IDs, release URLs, checksums, settings behavior, and Phantom Guard exclusion are unchanged. The policy/catalogue suite passes again. APK checksum and size below are superseded by the current `build-verification.json`.
+
 - Built from the new source using the existing installed JDK and Android SDK 35/build-tools 35.0.0. No Gradle or third-party Android dependencies.
 - 13 JVM assertions cover Fire TV detection, Android/phone classification, equal/newer installed-version preservation, untrusted installed signers, and rejected package/version/certificate mismatches.
 - Catalogue checks cover the four-app order, HTTPS URLs, hashes, certificate pins, sizes, and Phantom Guard exclusion. Independently downloaded all five release APK variants; verified package/version and signing certificates with Android SDK tools. The three originally supplied hashes match. Missing Cleaner and Fire TV pins were filled from those verified downloads.

@@ -103,7 +103,7 @@ public final class MainActivity extends Activity {
             else openSettings(new Intent(Settings.ACTION_HOME_SETTINGS));
         });LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(0,dp(48),1);hp.leftMargin=dp(8);shortcuts.addView(home,hp);content.addView(shortcuts);space(content,8);
         mode=button("Device options",()->new AlertDialog.Builder(this).setTitle("Launcher edition").setSingleChoiceItems(new String[]{"Android / Google TV / phone / tablet","Amazon Fire TV"},fire?1:0,(d,w)->{fire=w==1;prefs.edit().putBoolean("fire",fire).apply();d.dismiss();refresh();}).setNegativeButton("Close",null).show());content.addView(mode);space(content,12);
-        content.addView(text("PLATINUM SETUP  1.0.0   ·   Verified ShadowFox releases",11,MUTED));
+        content.addView(text("PLATINUM SETUP  1.0.1   ·   Verified ShadowFox releases",11,MUTED));
         scroll.setOnApplyWindowInsetsListener((v,insets)->{
             int top=insets.getSystemWindowInsetTop(),bottom=insets.getSystemWindowInsetBottom();
             content.setPadding(dp(tv?44:22),dp(tv?24:30)+top,dp(tv?44:22),dp(28)+bottom);
@@ -190,7 +190,7 @@ public final class MainActivity extends Activity {
         URL url=new URL(address);
         for(int redirects=0;redirects<8;redirects++){
             if(!"https".equals(url.getProtocol()))throw new IOException("Secure download required.");
-            HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(20000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","ShadowFox-Platinum-Setup/1.0");
+            HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(20000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","ShadowFox-Platinum-Setup/1.0.1");
             int status=c.getResponseCode();
             if(status>=300 && status<400){String location=c.getHeaderField("Location");c.disconnect();if(location==null)throw new IOException("Invalid download redirect.");url=new URL(url,location);continue;}
             if(status!=200){c.disconnect();throw new IOException("Server returned HTTP "+status+". Please retry later.");}

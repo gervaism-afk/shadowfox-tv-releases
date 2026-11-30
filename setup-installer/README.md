@@ -1,4 +1,6 @@
-# ShadowFox TV Platinum Setup 1.0.0
+# ShadowFox TV Platinum Setup 1.0.1
+
+Downloader code: **7517046**. Version 1.0.1 corrects the app icon, TV banner, and installer header to the approved orange fox ShadowFox TV logo. It uses the original installer signing key and installs over 1.0.0.
 
 Standalone, dependency-free Android installer for Launcher Pro 2.5.29, Platinum Player 1.2.109, Movies & Series 0.3.37, and Ultra Cleaner 7.2.8. Phantom Guard is excluded.
 
@@ -19,7 +21,7 @@ python build.py
 
 `build.py` creates a dedicated release signing key on its first local run. Back up the private `signing/` directory securely; future updates require this key. Never commit it. Set `SETUP_SIGNING_DIR` to restore/use another private signing directory. CI runs the same policy tests and unsigned SDK build; it does not generate or publish release keys.
 
-`app/assets/apps.json` is the bundled pinned release catalogue, including both launcher variants. `prepare.py` is a maintainer helper that reconstructs this catalogue from verified local downloads and the existing approved brand assets; it is not needed to build. Live app releases and updater feeds are not modified.
+`app/assets/apps.json` is the bundled pinned release catalogue, including both launcher variants. Pre-exported approved artwork is included in `app/res/drawable-nodpi`; its provenance and hashes are recorded in `branding.json`. Live app releases and updater feeds are not modified.
 
 ## Verification
 

@@ -1,6 +1,6 @@
 """Dependency-free Android SDK build. Keep signing/ private and backed up."""
 from pathlib import Path
-import os,subprocess,zipfile,hashlib,json,secrets,sys
+import os,subprocess,zipfile,hashlib,json,secrets,sys,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent
 APP=ROOT/'app';BUILD=ROOT/'build';BUILD.mkdir(exist_ok=True)
 SDK=Path(os.environ.get('ANDROID_HOME',str(Path.home()/'AppData/Local/Android/Sdk')))
@@ -27,12 +27,15 @@ if not key.exists():
     if password.exists():raise RuntimeError('Signing key is missing; restore it before building.')
     password.write_text(secrets.token_urlsafe(36),encoding='utf-8')
     run(JAVA/('keytool'+EXE),'-genkeypair','-keystore',key,'-storetype','PKCS12','-storepass:file',password,'-alias','platinum-setup','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=ShadowFox Platinum Setup, O=ShadowFox TV, C=CA')
-APK=ROOT/'ShadowFox-TV-Platinum-Setup-1.0.0.apk'
+appVersion=ET.parse(APP/'AndroidManifest.xml').getroot().get('{http://schemas.android.com/apk/res/android}versionName')
+APK=ROOT/f'ShadowFox-TV-Platinum-Setup-{appVersion}.apk'
 run(JAVA/('java'+EXE),'-jar',TOOLS/'lib/apksigner.jar','sign','--ks',key,'--ks-pass','file:'+str(password),'--out',APK,BUILD/'aligned.apk')
 run(JAVA/('java'+EXE),'-jar',TOOLS/'lib/apksigner.jar','verify','--verbose','--print-certs',APK)
 with zipfile.ZipFile(APK) as z:
     assert z.testzip() is None
     assert z.read('assets/apps.json')==(APP/'assets/apps.json').read_bytes()
+    for name in ('brand.png','banner.png'):
+        assert z.read('res/drawable-nodpi-v4/'+name)==(APP/'res/drawable-nodpi'/name).read_bytes()
 receipt=dict(file=APK.name,sha256=hashlib.sha256(APK.read_bytes()).hexdigest(),size=APK.stat().st_size)
 (ROOT/'build-verification.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print(json.dumps(receipt))
