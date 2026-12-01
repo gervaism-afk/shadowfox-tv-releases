@@ -1,17 +1,17 @@
-# ShadowFoxTV Movies & Series 0.3.38
+# ShadowFoxTV Movies & Series 0.3.39
 
-[Signed APK](ShadowFoxTV-Movies-Series-0.3.38.apk) · [Source](ShadowFoxTV-Movies-Series-0.3.38-source.zip) · [Updater](update.json) · [Verification](verification-0.3.38.json)
+[Signed APK](ShadowFoxTV-Movies-Series-0.3.39.apk) · [Source](ShadowFoxTV-Movies-Series-0.3.39-source.zip) · [Updater](update.json) · [Verification](verification-0.3.39.json)
 
-- Static poster placeholders cover initial catalogue loads; existing pages remain visible during refreshes.
-- Refined cinematic Home spacing, consistent posters, direct remote access to Continue Watching and remembered shelf positions during the session.
-- Separate browsing positions for Movies, Series, My List and Search within the current session, plus a clearer remote focus outline.
-- Fixed Settings section headings, shorter help text and independently scrolling options. No Profiles section.
-- Skip Intro no longer overlaps the timer or takes focus from open player panels. The track panel scrolls, with readable language and stereo/surround labels.
-- Unified movie/series search with All/Movies/Series scopes and media-type labels. Genre/category selection, release-year filter and provider/recently-added/title sorting.
-- NEW episode labels only for supplied air dates within 14 days, excluding future dates and already-started/watched episodes. Series details summarize recent episodes.
+TV search previously left the remote in a text editor or jumped past the scope/history controls after completing a query. Down could return to the top menu and reopen the keyboard.
 
-Year filtering uses the year supplied in catalogue titles, not guessed metadata. Genre filters use provider category labels. Recently added is when a title first entered this local library, preserved across refreshes. Recent air dates do not imply an episode was newly uploaded by the provider.
+- The TV search row is now a browsing control. Press OK to open its editor; arrow navigation alone does not open the keyboard.
+- Confirming a search returns focus to the selected All, Movies or Series scope.
+- Down follows search row → selected scope → first recent search, when present → filters → results. Up follows the controls back. Left/Right select scopes and recent searches.
+- Recalling a recent search keeps the scope controls accessible. Cancelling an edit keeps the previous query and returns focus to the search row.
+- Phone inline editing and touch behavior remain in place.
 
-311 automated tests passed, release lint has zero errors. Database query tests cover mixed types, live/adult exclusion, year/genre intersections, literal wildcard searches, sorting and counts. TV and portrait UI interactions were exercised; device checks are documented in the verification report with limits. Audio listening and long-duration stability are not certified by these short remote checks.
+Original signing certificate retained; normal in-place updates preserve saved app data. The original logo/resources, themes, account storage, database, player, orientation and updater verification remain unchanged from 0.3.38. No Profiles section.
 
-Package ca.shadowfoxtv.movieseries, versionCode 50, Android 7.1/API 25+, ARMv7 supported, release APK not debuggable. Original signing certificate retained. In-place updates preserve app data. Older Fire OS installs still showing the false certificate error need one normal manual in-place APK installation without uninstalling. Original logo/resources, saved account storage/schema, themes, About credit, orientation/touch paths and the Fire OS signing-lookup repair remain intact. Source excludes private signing keys and local configuration, with original licences/attribution retained.
+314 automated tests passed with zero failures; release lint has zero errors. Remote regression tests exercise actual search controls, confirmation/cancellation, scope/history/filter navigation and the empty-history path. Native checks and their limits are recorded in the verification report.
+
+Package ca.shadowfoxtv.movieseries, versionCode 51, Android 7.1/API 25+, ARMv7 supported. Older Fire OS installs still showing the previous false certificate error need one manual in-place installation without uninstalling. Source excludes signing keys and local configuration and retains original licences.

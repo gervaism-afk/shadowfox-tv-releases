@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 50,
-  "versionName": "0.3.38",
-  "sha256": "9ba0eb03dfcf0e8e4d705adb1f611f0dfaa61ba7a628bc8c67d37cad95db14cd",
-  "sizeBytes": 13648744,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.38.apk",
-  "notes": "A smoother cinema: loading poster placeholders, refined Home and direct Continue Watching navigation, remembered browsing positions, clearer Settings with pinned headings, cleaner player controls and readable tracks. Search movies and series together, use genre/year filters and recently-added/title sorting. Recent episode labels use supplied air dates. Saved accounts, themes, original branding and secure updates are retained."
+  "versionCode": 51,
+  "versionName": "0.3.39",
+  "sha256": "a4652f60601193c98eb9be4c709a4d6c4c84c6f95d0f0ace32d90e64ec5c07cd",
+  "sizeBytes": 13665132,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.39.apk",
+  "notes": "Fixes TV remote search navigation. OK deliberately opens the search editor; confirming returns to All/Movies/Series. Down reaches recent searches, filters and results; Up returns through those controls. Returning to the search row does not reopen the keyboard. Saved logins, original branding, themes, portrait/touch controls and secure updates are retained."
 }

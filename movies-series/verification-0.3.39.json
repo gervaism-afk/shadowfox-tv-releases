@@ -1,0 +1,67 @@
+{
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "versionName": "0.3.39",
+  "versionCode": 51,
+  "apk": "ShadowFoxTV-Movies-Series-0.3.39.apk",
+  "sizeBytes": 13665132,
+  "sha256": "a4652f60601193c98eb9be4c709a4d6c4c84c6f95d0f0ace32d90e64ec5c07cd",
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.39-source.zip",
+  "sourceArchiveSha256": "1e45d7fa383abedf641048aa8dfb453218081220209c178be4fdb082938a2660",
+  "signingSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "certificateMatchesPreviousRelease": true,
+  "tests": 314,
+  "testFailures": 0,
+  "lintErrors": 0,
+  "lintWarnings": 189,
+  "modifiedExistingFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibrarySearchField.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/ContinuousLibraryNavigationTest.kt"
+  ],
+  "addedFiles": [
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibrarySearchControls.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/SearchRemoteControlsTest.kt"
+  ],
+  "savedAccountStorageSchemaOriginalResourcesAndUpdaterUnchanged": true,
+  "nativeValidation": {
+    "complete": true,
+    "validationType": "Bounded app-only search remote navigation QA",
+    "device": "Fire TV, Android API 30",
+    "installedApkSha256": "a4652f60601193c98eb9be4c709a4d6c4c84c6f95d0f0ace32d90e64ec5c07cd",
+    "inPlaceInstallationSucceeded": true,
+    "savedLoginCatalogueOriginalLogoAndExistingThemeRetained": true,
+    "checksOnFinalApk": [
+      "Search browse row focuses without opening keyboard; OK deliberately opens editor",
+      "Confirming a query closes the keyboard and focuses All",
+      "Down reaches first recent search, filters, then first result; Up returns through controls",
+      "Right/OK selects Movies and Series; result reload retains selected scope focus",
+      "All, Movies and Series correctly show combined or scoped results",
+      "Series Down reaches recent searches; recalling a recent search returns focus to Series",
+      "Up from scope focuses search browse row without keyboard",
+      "Back hides keyboard, second Back cancels editor and preserves existing query; Down returns to selected scope",
+      "Return to Home with Home focused"
+    ],
+    "preferencesChangedByQa": "Normal query/scope browsing only; existing history retained. No saved account, playback, audio, device or system changes.",
+    "endState": "Movies & Series Home, Home focused, no active playback, no queued input or monitor",
+    "limits": [
+      "Text entry used ADB text and the observed Fire OS Next control was tapped; subsequent navigation checks used remote key events.",
+      "Empty-history navigation, cancelling a modified draft and phone inline editing were checked automatically. No physical phone check or playback was performed for this search-only fix.",
+      "The in-app download/install flow was not forced on an already-current installation; updater source is unchanged.",
+      "Diagnostics cover only a bounded recent app log window."
+    ],
+    "diagnostics": {
+      "observedAtUtc": "2026-12-01T01:35:53.523186+00:00",
+      "installedApkSha256": "a4652f60601193c98eb9be4c709a4d6c4c84c6f95d0f0ace32d90e64ec5c07cd",
+      "recentAppLogLineLimit": 1500,
+      "recentAppLogCounts": {
+        "FATAL EXCEPTION": 0,
+        "OutOfMemoryError": 0,
+        "ANR in": 0,
+        "PlaybackException": 0
+      },
+      "noActivePlayback": true,
+      "targetAppForeground": true
+    }
+  }
+}
