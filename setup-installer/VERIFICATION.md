@@ -1,5 +1,11 @@
 # Verification — 2026-11-29
 
+## Signer compatibility — 1.1.1
+
+The user reported “Cannot verify app signer” for Movies & Series. Setup previously requested only modern signing metadata on API 28+, and its temporary archive used a `.part` extension. 1.1.1 requests modern and legacy metadata, retries the legacy-only query when both signer fields are absent, and uses a private `.apk` temporary filename before archive verification. An available modern multi-signer identity is rejected rather than silently falling back to a different single legacy signer.
+
+Ten new JVM checks cover missing/empty modern metadata, populated legacy fallback, modern precedence, and rejection of missing, empty, null or multiple certificates. Native tests read the real signed Movies & Series 0.3.37 fixture, compare modern and legacy fingerprints to the pinned certificate, simulate legacy-only metadata and empty SigningInfo, verify the installed Setup certificate, and reject a package with no signer. The fixture is loaded only into the separate test APK; it is not bundled with the installer.
+
 ## VPN and extensible catalogue — 2026-11-30
 
 Setup 1.1.0 / code 3 adds the final branded ShadowFoxTV Ultimate VPN 1.2.15 APK as app five. Its package, code 33, 41,879,663-byte size, checksum and independent ShadowFoxTV VPN signing certificate were verified with Android SDK tools. The four original app pins and approved orange logo remain intact. The login-branding prototype is not included.

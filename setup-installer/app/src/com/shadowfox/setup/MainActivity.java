@@ -23,7 +23,7 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43;
-    private static final int INSTALLER_CODE=3;
+    private static final int INSTALLER_CODE=4;
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
     private static final int WHITE=0xffedf4fb, MUTED=0xffaab9ca, CYAN=0xff58dcff;
@@ -119,7 +119,7 @@ public final class MainActivity extends Activity {
             else openSettings(new Intent(Settings.ACTION_HOME_SETTINGS));
         });LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(0,dp(48),1);hp.leftMargin=dp(8);shortcuts.addView(home,hp);content.addView(shortcuts);space(content,8);
         mode=button("Device options",()->new AlertDialog.Builder(this).setTitle("Launcher edition").setSingleChoiceItems(new String[]{"Android / Google TV / phone / tablet","Amazon Fire TV"},fire?1:0,(d,w)->{fire=w==1;prefs.edit().putBoolean("fire",fire).apply();d.dismiss();refresh();}).setNegativeButton("Close",null).show());content.addView(mode);space(content,12);
-        content.addView(text("PLATINUM SETUP  1.1.0   ·   Verified ShadowFox releases",11,MUTED));
+        content.addView(text("PLATINUM SETUP  1.1.1   ·   Verified ShadowFox releases",11,MUTED));
         scroll.setOnApplyWindowInsetsListener((v,insets)->{
             int top=insets.getSystemWindowInsetTop(),bottom=insets.getSystemWindowInsetBottom();
             content.setPadding(dp(tv?44:22),dp(tv?24:30)+top,dp(tv?44:22),dp(28)+bottom);
@@ -177,13 +177,10 @@ public final class MainActivity extends Activity {
         }finally{c.disconnect();}
     }
     private String signer(PackageInfo p)throws Exception {
-        android.content.pm.Signature[] signatures=Build.VERSION.SDK_INT>=28 && p.signingInfo!=null?p.signingInfo.getApkContentsSigners():p.signatures;
-        if(signatures==null || signatures.length!=1)throw new SecurityException("Cannot verify app signer.");
-        return hex(MessageDigest.getInstance("SHA-256").digest(signatures[0].toByteArray()));
+        return AppSigners.digest(p);
     }
-    private int flags(){return Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES;}
     private long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
-    private PackageInfo installed(JSONObject a) {try{return getPackageManager().getPackageInfo(a.optString("packageName"),flags());}catch(Exception e){return null;}}
+    private PackageInfo installed(JSONObject a) {try{return AppSigners.installed(getPackageManager(),a.optString("packageName"));}catch(Exception e){return null;}}
     private boolean ready(int i){try{JSONObject a=apps.get(i);PackageInfo p=installed(a);return p!=null && InstallPolicy.satisfied(code(p),a.optLong("versionCode"),a.optString("certificateSha256").equals(signer(p)));}catch(Exception e){return false;}}
     private void refresh(){
         device.setText((fire?"FIRE TV EDITION":tv?"ANDROID / GOOGLE TV":"PHONE / TABLET")+"   ·   "+Build.MODEL+"   ·   Android "+Build.VERSION.RELEASE);
@@ -209,7 +206,7 @@ public final class MainActivity extends Activity {
         if(Build.VERSION.SDK_INT<a.optInt("minSdk")){finishWork(a.optString("name")+" requires a newer Android version. Other supported apps can be installed individually.");return;}
         PackageInfo existing=installed(a);
         try{if(existing!=null && !a.optString("certificateSha256").equals(signer(existing)))throw new SecurityException("A different signed edition is installed. Keep it, or contact ShadowFox support; Setup will not replace or remove it.");}
-        catch(Exception e){finishWork(e.getMessage());return;}
+        catch(Exception e){finishWork(a.optString("name")+": "+e.getMessage());return;}
         if(Build.VERSION.SDK_INT>=26 && !getPackageManager().canRequestPackageInstalls()){
             busy=true;permissionPending=true;refresh();
             status.setText("Allow Platinum Setup to install apps, then return here.");
@@ -225,7 +222,7 @@ public final class MainActivity extends Activity {
         final String url=a.optString(fireEdition?"fireTvUrl":"url"),expected=a.optString(fireEdition?"fireTvSha256":"sha256");
         final long size=a.optLong(fireEdition?"fireTvSize":"size");
         worker.execute(()->{
-            File partial=new File(getFilesDir(),"download.part");
+            File partial=new File(getFilesDir(),"download.apk");
             try{
                 if(current.exists())current.delete();
                 if(getFilesDir().getUsableSpace()<size+32L*1024*1024)throw new IOException("Not enough free space. Free some storage and retry.");
@@ -243,7 +240,7 @@ public final class MainActivity extends Activity {
                 }finally{connection.disconnect();activeConnection=null;}
                 if(cancelled)throw new InterruptedIOException("Download cancelled.");
                 if(total!=size || !hex(digest.digest()).equals(expected))throw new SecurityException("Download verification failed. Retry on a reliable connection.");
-                PackageInfo archive=getPackageManager().getPackageArchiveInfo(partial.getAbsolutePath(),flags());
+                PackageInfo archive=AppSigners.archive(getPackageManager(),partial);
                 if(archive==null)throw new SecurityException("Downloaded APK cannot be read.");
                 InstallPolicy.verify(a.optString("packageName"),archive.packageName,a.optLong("versionCode"),code(archive),a.optString("certificateSha256"),signer(archive));
                 if(!partial.renameTo(current))throw new IOException("Could not prepare installation.");
@@ -255,7 +252,7 @@ public final class MainActivity extends Activity {
         URL url=new URL(address);
         for(int redirects=0;redirects<8;redirects++){
             if(!"https".equals(url.getProtocol()))throw new IOException("Secure download required.");
-            HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(20000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","ShadowFox-Platinum-Setup/1.1.0");
+            HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(20000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","ShadowFox-Platinum-Setup/1.1.1");
             int status=c.getResponseCode();
             if(status>=300 && status<400){String location=c.getHeaderField("Location");c.disconnect();if(location==null)throw new IOException("Invalid download redirect.");url=new URL(url,location);continue;}
             if(status!=200){c.disconnect();throw new IOException("Server returned HTTP "+status+". Please retry later.");}

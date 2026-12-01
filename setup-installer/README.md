@@ -1,4 +1,6 @@
-# ShadowFox TV Platinum Setup 1.1.0
+# ShadowFox TV Platinum Setup 1.1.1
+
+1.1.1 adds legacy signing-metadata compatibility for older Android/Fire OS package managers and verifies downloaded archives using an `.apk` filename. Missing or ambiguous signers still block installation, and checksum/package/version/certificate pins remain required.
 
 Downloader code: **7517046**. The approved orange fox ShadowFox TV logo and original installer signing key are retained. Installs over 1.0.0 or 1.0.1.
 

@@ -1,12 +1,14 @@
 from pathlib import Path
-import os,subprocess,zipfile
+import os,subprocess,zipfile,shutil
 ROOT=Path(__file__).resolve().parent
 SDK=Path(os.environ.get('ANDROID_HOME',str(Path.home()/'AppData/Local/Android/Sdk')))
 JAVA=Path(os.environ.get('JAVA_HOME','C:/Program Files/Android/Android Studio/jbr'))/'bin'
 TOOLS=SDK/'build-tools/35.0.0';ANDROID=SDK/'platforms/android-35/android.jar'
 BUILD=ROOT/'build/android-tests';BUILD.mkdir(parents=True,exist_ok=True)
 def run(*args):subprocess.run([str(x) for x in args],check=True)
-run(TOOLS/'aapt2.exe','link','-o',BUILD/'unsigned.apk','--manifest',ROOT/'tests/android/AndroidManifest.xml','-I',ANDROID)
+assets=BUILD/'assets';assets.mkdir(exist_ok=True)
+shutil.copyfile(ROOT/'downloads/movies.apk',assets/'movies.apk')
+run(TOOLS/'aapt2.exe','link','-o',BUILD/'unsigned.apk','--manifest',ROOT/'tests/android/AndroidManifest.xml','-I',ANDROID,'-A',assets)
 classes=BUILD/'classes';classes.mkdir(exist_ok=True)
 run(JAVA/'javac.exe','-encoding','UTF-8','-source','8','-target','8','-classpath',str(ANDROID)+os.pathsep+str(ROOT/'build/classes'),'-d',classes,*list((ROOT/'tests/android/src').rglob('*.java')))
 run(JAVA/'java.exe','-cp',TOOLS/'lib/d8.jar','com.android.tools.r8.D8','--lib',ANDROID,'--min-api','24','--output',BUILD,*list(classes.rglob('*.class')))

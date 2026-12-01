@@ -8,6 +8,8 @@ subprocess.run([str(JAVA/('javac'+EXE)),'-d',str(dest),str(ROOT/'app/src/com/sha
 subprocess.run([str(JAVA/('java'+EXE)),'-cp',str(dest),'InstallPolicyTest'],check=True)
 subprocess.run([str(JAVA/('javac'+EXE)),'-d',str(dest),str(ROOT/'app/src/com/shadowfox/setup/CatalogSecurity.java'),str(ROOT/'tests/CatalogSecurityTest.java')],check=True)
 subprocess.run([str(JAVA/('java'+EXE)),'-cp',str(dest),'CatalogSecurityTest',str(ROOT)],check=True)
+subprocess.run([str(JAVA/('javac'+EXE)),'-d',str(dest),str(ROOT/'app/src/com/shadowfox/setup/SignerPolicy.java'),str(ROOT/'tests/SignerPolicyTest.java')],check=True)
+subprocess.run([str(JAVA/('java'+EXE)),'-cp',str(dest),'SignerPolicyTest'],check=True)
 data=json.loads((ROOT/'app/assets/apps.json').read_text())
 assert 5<=len(data['apps'])<=60
 assert {'launcher','player','movies','cleaner','vpn'} <= {a['id'] for a in data['apps']}
