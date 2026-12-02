@@ -1,17 +1,19 @@
-# ShadowFoxTV Movies & Series 0.3.39
+# ShadowFoxTV Movies & Series 0.3.40
 
-[Signed APK](ShadowFoxTV-Movies-Series-0.3.39.apk) · [Source](ShadowFoxTV-Movies-Series-0.3.39-source.zip) · [Updater](update.json) · [Verification](verification-0.3.39.json)
+[Signed APK](ShadowFoxTV-Movies-Series-0.3.40.apk) · [Source](ShadowFoxTV-Movies-Series-0.3.40-source.zip) · [Updater](update.json) · [Verification](verification-0.3.40.json)
 
-TV search previously left the remote in a text editor or jumped past the scope/history controls after completing a query. Down could return to the top menu and reopen the keyboard.
+Home shelves previously relied on geometric focus search, which could jump to View all instead of the next shelf. Returning from Details also scrolled a visible card to the start of its row.
 
-- The TV search row is now a browsing control. Press OK to open its editor; arrow navigation alone does not open the keyboard.
-- Confirming a search returns focus to the selected All, Movies or Series scope.
-- Down follows search row → selected scope → first recent search, when present → filters → results. Up follows the controls back. Left/Right select scopes and recent searches.
-- Recalling a recent search keeps the scope controls accessible. Cancelling an edit keeps the previous query and returns focus to the search row.
-- Phone inline editing and touch behavior remain in place.
+- Up/Down follows the same card position across Home shelves, clamping to shorter rows. The last shelf stops Down.
+- Play/View episodes, Details and New picks share a predictable route down to the first available shelf, including when Continue Watching is empty.
+- Back from Home content returns to the Home button. Back from the header keeps the existing app exit behavior.
+- Details return retains the exact selected card and shelf viewport; data updates do not replay focus requests.
+- View all remains available at the right edge of eligible shelves, with a direct route back to the cards.
+- Smaller portrait cards, readable two-line titles, media type/year labels, wider gaps and a refined hero gradient preserve the existing Apple TV style.
+- The 0.3.39 Search keyboard/focus repair is retained.
 
-Original signing certificate retained; normal in-place updates preserve saved app data. The original logo/resources, themes, account storage, database, player, orientation and updater verification remain unchanged from 0.3.38. No Profiles section.
+Original signing certificate retained. Normal in-place updates preserve saved app data. Original logo/resources, themes, account storage, database, player, orientation and updater verification are unchanged. No Profiles section.
 
-314 automated tests passed with zero failures; release lint has zero errors. Remote regression tests exercise actual search controls, confirmation/cancellation, scope/history/filter navigation and the empty-history path. Native checks and their limits are recorded in the verification report.
+318 automated tests passed with zero failures; release lint has zero errors. Actual Home UI tests cover remote shelf paths, View all, Back-to-Home, exact tile/viewport return, late data updates and phone touch/layout. TV previews in both existing themes were visually inspected. Physical-device check status and practical limits are recorded in the verification report.
 
-Package ca.shadowfoxtv.movieseries, versionCode 51, Android 7.1/API 25+, ARMv7 supported. Older Fire OS installs still showing the previous false certificate error need one manual in-place installation without uninstalling. Source excludes signing keys and local configuration and retains original licences.
+Package ca.shadowfoxtv.movieseries, versionCode 52, Android 7.1/API 25+, ARMv7 supported. Source excludes signing keys/local configuration and retains original licences.

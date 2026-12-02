@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 51,
-  "versionName": "0.3.39",
-  "sha256": "a4652f60601193c98eb9be4c709a4d6c4c84c6f95d0f0ace32d90e64ec5c07cd",
+  "versionCode": 52,
+  "versionName": "0.3.40",
+  "sha256": "8341b78fefe7e5c02793d0e25f493e633831d03089991594e0a65d8d85c32874",
   "sizeBytes": 13665132,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.39.apk",
-  "notes": "Fixes TV remote search navigation. OK deliberately opens the search editor; confirming returns to All/Movies/Series. Down reaches recent searches, filters and results; Up returns through those controls. Returning to the search row does not reopen the keyboard. Saved logins, original branding, themes, portrait/touch controls and secure updates are retained."
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.40.apk",
+  "notes": "Home polish and predictable TV remote browsing. Up/Down moves between shelves by card position; all hero actions lead down to the first available shelf. Back from Home content returns to the Home button. Details return retains the selected card and shelf position. Smaller posters, two-line titles, year labels and balanced hero spacing. Search fixes, saved logins, original logo, themes, portrait/touch and secure updates retained."
 }
