@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 72,
-  "versionName": "3.0.0",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.0.0/ShadowFoxTV-Launcher-Pro-3.0.0.apk",
-  "sha256": "2dd1a297bf2d41d6ac26cfb6db7cc1ae6f7419495665ad749aeb6c9e6f9a3f1a",
-  "notes": "Home Studio: visual row editing and Undo. Easier row controls and per-row appearance. Smoother focus and opening-row positioning. Setup backup/restore with preview and recovery. Wallpaper favourites and Home preview. First-run guide. Your existing setup is retained."
+  "versionCode": 73,
+  "versionName": "3.1.0",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.0/ShadowFoxTV-Launcher-Pro-3.1.0.apk",
+  "sha256": "d6111eae45102158e5a84403128d899afba1e6369d24b476e7cd2cb543ed1cf2",
+  "notes": "Cleaner visuals and remote focus. Hold OK to edit apps with move previews. Multi-select and duplicate rows. Three layout presets with previews. Faster Apps search, favourites, sorting and New filter. Optional independent layout profiles. Clearer loading, recovery and return focus. Your setup is retained."
 }
