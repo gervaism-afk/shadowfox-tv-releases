@@ -3,4 +3,5 @@
   <application android:label="Setup catalogue tests"/>
   <instrumentation android:name="com.shadowfox.setup.tests.CatalogTests" android:targetPackage="com.shadowfox.setup"/>
   <instrumentation android:name="com.shadowfox.setup.tests.SignerTests" android:targetPackage="com.shadowfox.setup"/>
+  <instrumentation android:name="com.shadowfox.setup.tests.SetupUpdateTests" android:targetPackage="com.shadowfox.setup"/>
 </manifest>

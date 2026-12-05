@@ -1,0 +1,4 @@
+# Signatures cover the exact UTF-8/LF bytes of these files on every platform.
+setup-installer/*.json text eol=lf
+setup-installer/*.sig text eol=lf
+setup-installer/app/assets/*.json text eol=lf

@@ -1,0 +1,9 @@
+ShadowFox Platinum Setup 1.2.0
+
+Matching metallic ShadowFox artwork across the app icon, adaptive/themed icons, TV banner, Fire TV tile, in-app header and collection cards.
+
+Setup now checks for its own signed updates at launch and includes Check for Setup updates and Update Setup. The existing app catalogue refresh is separate. Downloads verify release signature, SHA-256, size, package, version and the installed Setup signing certificate, then use Android confirmation to update in place.
+
+Original installer signing key retained. Install once over an older Setup version to enable its self-updater. App accounts and settings are retained.
+
+Downloader code: 7517046.

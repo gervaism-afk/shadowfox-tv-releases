@@ -1,8 +1,10 @@
-# ShadowFox TV Platinum Setup 1.1.1
+# ShadowFox TV Platinum Setup 1.2.0
+
+1.2.0 extends the metallic ShadowFox collection artwork to Setup's legacy/adaptive/themed icons, Android TV banner, Fire TV tile, and app cards. Setup now checks its own signed update feed at launch and offers **Check for Setup updates** and **Update Setup**. Downloads are verified against the signed release's size, hash, package, version, and the currently installed Setup signing certificate before opening Android's installer. Updating Setup preserves its settings and the other apps. The existing app catalogue refresh remains independent.
 
 1.1.1 adds legacy signing-metadata compatibility for older Android/Fire OS package managers and verifies downloaded archives using an `.apk` filename. Missing or ambiguous signers still block installation, and checksum/package/version/certificate pins remain required.
 
-Downloader code: **7517046**. The approved orange fox ShadowFox TV logo and original installer signing key are retained. Installs over 1.0.0 or 1.0.1.
+Downloader code: **7517046**. The original installer signing key is retained. Install 1.2.0 once over older Setup versions to get the new self-updater; older versions only update the app list.
 
 Standalone, dependency-free Android installer for Launcher Pro 2.5.29, Platinum Player 1.2.109, Movies & Series 0.3.37, Ultra Cleaner 7.2.8, and the branded ShadowFoxTV Ultimate VPN 1.2.15 release. Phantom Guard is excluded.
 
@@ -25,7 +27,13 @@ python build.py
 
 `build.py` creates a dedicated release signing key on its first local run. Back up the private `signing/` directory securely; future updates require this key. Never commit it. Set `SETUP_SIGNING_DIR` to restore/use another private signing directory. CI runs the same policy tests and unsigned SDK build; it does not generate or publish release keys.
 
-`app/assets/apps.json` is the bundled pinned release catalogue, including both launcher variants. Pre-exported approved artwork is included in `app/res/drawable-nodpi`; its provenance and hashes are recorded in `branding.json`. Live app releases and updater feeds are not modified.
+`app/assets/apps.json` is the bundled pinned release catalogue, including both launcher variants. Pre-rendered artwork and its hashes are recorded in `branding.json`; the original metallic fox and optional vector-based generator are under `tools/`. Regenerating artwork requires Pillow, fontTools, resvg-py, and the existing Bahnschrift font. Android SDK builds use the checked-in PNGs and require none of these graphics packages.
+
+## Releasing Setup updates
+
+Build with the original private signing directory, then run `python release-setup.py`. Upload the resulting versioned APK to its `setup-vVERSION` release before publishing `setup-update.json` and `setup-update.sig` on this branch. Keep signed JSON and signatures as UTF-8/LF; `.gitattributes` enforces this on Windows. Each release needs a higher manifest version code. Copy the verified APK to the tracked `ShadowFox-TV-Platinum-Setup.apk` alias and update the original Downloader release asset so existing download links stay current. Do not change another app's updater feed to publish Setup.
+
+Setup's own release feed is separate from `catalogue.json`. No background installation is performed: the user chooses to download the update and confirms Android's package installer. Offline or invalid checks leave the installed Setup and saved app list usable.
 
 ## Verification
 

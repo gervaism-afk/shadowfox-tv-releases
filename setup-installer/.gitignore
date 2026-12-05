@@ -2,4 +2,5 @@ build/
 downloads/
 signing/
 *.apk
+*.apk.idsig
 __pycache__/

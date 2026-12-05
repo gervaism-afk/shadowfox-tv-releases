@@ -13,7 +13,7 @@ def run(*args):
     if result.returncode:raise RuntimeError(result.stdout+'\n'+result.stderr)
     if result.stdout.strip(): print(result.stdout.strip())
 def tool(name):return TOOLS/(name+EXE)
-run(tool('aapt2'),'compile','--dir',APP/'res','-o',BUILD/'resources.zip')
+run(tool('aapt2'),'compile','--no-crunch','--dir',APP/'res','-o',BUILD/'resources.zip')
 run(tool('aapt2'),'link','-o',BUILD/'unsigned.apk','--manifest',APP/'AndroidManifest.xml','-I',ANDROID,'--java',BUILD/'generated','-A',APP/'assets',BUILD/'resources.zip')
 classes=BUILD/'classes';classes.mkdir(exist_ok=True)
 run(JAVA/('javac'+EXE),'-encoding','UTF-8','-source','8','-target','8','-classpath',ANDROID,'-d',classes,*list((APP/'src').rglob('*.java')),*list((BUILD/'generated').rglob('*.java')))

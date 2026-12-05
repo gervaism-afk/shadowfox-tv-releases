@@ -14,4 +14,5 @@ run(JAVA/'javac.exe','-encoding','UTF-8','-source','8','-target','8','-classpath
 run(JAVA/'java.exe','-cp',TOOLS/'lib/d8.jar','com.android.tools.r8.D8','--lib',ANDROID,'--min-api','24','--output',BUILD,*list(classes.rglob('*.class')))
 with zipfile.ZipFile(BUILD/'unsigned.apk','a') as z:z.write(BUILD/'classes.dex','classes.dex')
 run(TOOLS/'zipalign.exe','-f','4',BUILD/'unsigned.apk',BUILD/'aligned.apk')
-run(JAVA/'java.exe','-jar',TOOLS/'lib/apksigner.jar','sign','--ks',ROOT/'signing/platinum-setup.p12','--ks-pass','file:'+str(ROOT/'signing/password.txt'),'--out',BUILD/'tests.apk',BUILD/'aligned.apk')
+sign=Path(os.environ.get('SETUP_SIGNING_DIR',str(ROOT/'signing')))
+run(JAVA/'java.exe','-jar',TOOLS/'lib/apksigner.jar','sign','--ks',sign/'platinum-setup.p12','--ks-pass','file:'+str(sign/'password.txt'),'--out',BUILD/'tests.apk',BUILD/'aligned.apk')
