@@ -30,3 +30,12 @@ Limits: no physical Fire TV or ARM device installation, playback, provider login
 
 Physical Fire TV .89: Setup upgraded to 1.1.0/code 3 with its original signer. All 13 Android schema/future-app assertions passed, including a sixth catalogue row rendered through the production UI. Tests restored the actual five-app list afterward. The VPN app itself was not replaced, signed out, or connected. Catalogue signing uses canonical UTF-8/LF bytes to preserve verification across Windows and GitHub/Linux; catalogue revision 2 supersedes the initial staging revision.
 
+# Setup 1.2.0 verification — 2026-12-04
+
+- Built with Android SDK 35 and the original Setup release signing certificate.
+- Existing JVM checks: 13 installation policy, 11 catalogue signature/revision and 10 signer fallback assertions passed; bundled signed catalogue matches the current release catalogue.
+- On H96 MAX RK3518TS / Android 14: 26 Setup-update policy, 13 catalogue and 8 native APK/signer instrumentation assertions passed.
+- Actual in-app upgrade from a same-key code-5 preview to public 1.2.0 / code 6 completed. Setup verified the signed public release feed, offered the new version, downloaded the release APK and opened Android's package installer. Package manager confirmed code 6 afterward. Reopening displayed “Platinum Setup updated successfully” and “Platinum Setup 1.2.0 is up to date.”
+- Existing installed collection apps remained present at their installed versions. Verified the updated header, collection-card artwork and update section on the H96 display. No firmware, bootloader, launcher defaults or other-app settings were changed by this app update.
+- GitHub CI passed for source and signed-feed commits. Phone/tablet and Fire TV execution were not repeated for 1.2.0; corresponding artwork is included and the SDK build validates its resources.
+
