@@ -21,12 +21,12 @@
       "id": "player",
       "name": "Platinum Player",
       "packageName": "com.shadowfoxtv",
-      "versionCode": 225,
-      "version": "1.2.123",
+      "versionCode": 226,
+      "version": "1.2.124",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.123/ShadowFox-Platinum-Player-1.2.123.apk",
-      "sha256": "2669c124a6eed3161840c58d6fdf7110796bff14ca636a3fd68f51f0ceecc36a",
-      "size": 88528639,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.124/ShadowFox-Platinum-Player-1.2.124.apk",
+      "sha256": "d14332f37cb2312dcf6c3f1bf1ac69dbfe6309bd874e26c87b7c518b4eb52447",
+      "size": 88528987,
       "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
     },
     {
@@ -66,6 +66,6 @@
       "certificateSha256": "363c888eba90a1bea0765298b3fd97bea27e91fe4e7943e4d71b2b08b64de2a6"
     }
   ],
-  "catalogueVersion": 7,
+  "catalogueVersion": 8,
   "minInstallerCode": 3
 }
