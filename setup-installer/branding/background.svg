@@ -9,10 +9,10 @@
       </defs>
       <rect width="1024" height="1024" fill="url(#base)"/>
       <rect width="1024" height="1024" fill="url(#light)"/>
-      
+
         <path d="M0 0H805L315 1024H0Z" fill="#9A651D" opacity=".21"/>
         <path d="M0 0H660L170 1024H0Z" fill="#9A651D" opacity=".14"/>
         <path d="M230 1024L721 0M248 1024L739 0M822 1024L1024 603" fill="none" stroke="#FFD18A" stroke-width="3" stroke-opacity=".19"/>
         <path d="M0 480L230 0M907 1024L1024 780" fill="none" stroke="#FFD18A" stroke-width="5" stroke-opacity=".38"/>
-        
+
     </svg>

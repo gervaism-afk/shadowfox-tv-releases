@@ -13,7 +13,7 @@ VPN = ('Ultimate VPN', 'ShadowFoxTV', ('Ultimate', 'VPN'), '#92C3FF', '#2766AF',
 
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding='utf-8', newline='\n')
+    path.write_text('\n'.join(line.rstrip() for line in text.splitlines())+'\n', encoding='utf-8', newline='\n')
 
 square, banner, fire = style.square(SETUP), style.wide(SETUP), style.wide(SETUP, fire=True)
 layers = style.adaptive_layers(SETUP)
