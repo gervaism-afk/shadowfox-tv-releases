@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 73,
-  "versionName": "3.1.0",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.0/ShadowFoxTV-Launcher-Pro-3.1.0.apk",
-  "sha256": "d6111eae45102158e5a84403128d899afba1e6369d24b476e7cd2cb543ed1cf2",
-  "notes": "Cleaner visuals and remote focus. Hold OK to edit apps with move previews. Multi-select and duplicate rows. Three layout presets with previews. Faster Apps search, favourites, sorting and New filter. Optional independent layout profiles. Clearer loading, recovery and return focus. Your setup is retained."
+  "versionCode": 74,
+  "versionName": "3.1.1",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.1/ShadowFoxTV-Launcher-Pro-3.1.1.apk",
+  "sha256": "cb90ecf38f018f9405c470afdd9253e8c96dfae937a1bdba7cc3f708914d997c",
+  "notes": "Adds 12 new ShadowFox Signature Collection wallpapers to the built-in Exclusive Wallpapers picker, bringing the collection to 51. Includes 4K artwork and fast browsing thumbnails. Preview, favourites and Apply use the existing controls. Existing wallpapers and launcher settings are retained. Android TV and Fire TV APKs are signed with the existing launcher certificate. Both APK variants passed 114 emulator checks."
 }
