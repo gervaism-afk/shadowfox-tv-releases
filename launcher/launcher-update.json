@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 74,
-  "versionName": "3.1.1",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.1/ShadowFoxTV-Launcher-Pro-3.1.1.apk",
-  "sha256": "cb90ecf38f018f9405c470afdd9253e8c96dfae937a1bdba7cc3f708914d997c",
-  "notes": "Adds 12 new ShadowFox Signature Collection wallpapers to the built-in Exclusive Wallpapers picker, bringing the collection to 51. Includes 4K artwork and fast browsing thumbnails. Preview, favourites and Apply use the existing controls. Existing wallpapers and launcher settings are retained. Android TV and Fire TV APKs are signed with the existing launcher certificate. Both APK variants passed 114 emulator checks."
+  "versionCode": 75,
+  "versionName": "3.1.2",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.2/ShadowFoxTV-Launcher-Pro-3.1.2.apk",
+  "sha256": "9e3a6d5c864d6670dbf924448cb0c8fb75fa115112856f904de1ca17664bac25",
+  "notes": "Cleaner rows: no counts or visible Edit row links. Hold OK on an app \u2192 Edit row. Smaller, softer row titles. At 100% transparency, header, navigation and weather boxes disappear while idle; selected controls still highlight."
 }
