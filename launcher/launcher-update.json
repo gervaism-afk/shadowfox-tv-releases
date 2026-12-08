@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 75,
-  "versionName": "3.1.2",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.2/ShadowFoxTV-Launcher-Pro-3.1.2.apk",
-  "sha256": "9e3a6d5c864d6670dbf924448cb0c8fb75fa115112856f904de1ca17664bac25",
-  "notes": "Cleaner rows: no counts or visible Edit row links. Hold OK on an app \u2192 Edit row. Smaller, softer row titles. At 100% transparency, header, navigation and weather boxes disappear while idle; selected controls still highlight."
+  "versionCode": 76,
+  "versionName": "3.1.3",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.3/ShadowFoxTV-Launcher-Pro-3.1.3.apk",
+  "sha256": "f42e9fb43528c90d7c79f033c09700b30ce47e8e1b54d50bc82908401366dbd9",
+  "notes": "Home ad preview: small, visible ShineDawg logo centered beneath weather, with an Ad label. Hidden in Apps; remote navigation is unchanged. Existing layouts and 51 wallpapers retained."
 }
