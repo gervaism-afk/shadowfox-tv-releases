@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 76,
-  "versionName": "3.1.3",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.3/ShadowFoxTV-Launcher-Pro-3.1.3.apk",
-  "sha256": "f42e9fb43528c90d7c79f033c09700b30ce47e8e1b54d50bc82908401366dbd9",
-  "notes": "Home ad preview: small, visible ShineDawg logo centered beneath weather, with an Ad label. Hidden in Apps; remote navigation is unchanged. Existing layouts and 51 wallpapers retained."
+  "versionCode": 77,
+  "versionName": "3.1.4",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.4/ShadowFoxTV-Launcher-Pro-3.1.4.apk",
+  "sha256": "7a62dbf2a6035a9eb6bcef1f1c91145a866d34d42493d983dae8920a8d1d7281",
+  "notes": "Removed the advertisement and restored the previous Home screen. Your settings, rows, profiles and 51 wallpapers are retained."
 }
