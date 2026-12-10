@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 52,
-  "versionName": "0.3.40",
-  "sha256": "8341b78fefe7e5c02793d0e25f493e633831d03089991594e0a65d8d85c32874",
-  "sizeBytes": 13665132,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.40.apk",
-  "notes": "Home polish and predictable TV remote browsing. Up/Down moves between shelves by card position; all hero actions lead down to the first available shelf. Back from Home content returns to the Home button. Details return retains the selected card and shelf position. Smaller posters, two-line titles, year labels and balanced hero spacing. Search fixes, saved logins, original logo, themes, portrait/touch and secure updates retained."
+  "versionCode": 53,
+  "versionName": "0.3.41",
+  "sha256": "ebd97d6d1a33d5dd20e13c2b8a36e83ad849dd7718b11c70bcdb235094fe79af",
+  "sizeBytes": 13666068,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.41.apk",
+  "notes": "Auto Volume test: Settings > Playback > Auto Volume. Optional and off by default. Helps quiet movies and episodes play closer to louder ones without changing TV volume. With Auto Volume on, audio is decoded in-app instead of using passthrough."
 }
