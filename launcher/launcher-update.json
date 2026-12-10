@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 77,
-  "versionName": "3.1.4",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.4/ShadowFoxTV-Launcher-Pro-3.1.4.apk",
-  "sha256": "7a62dbf2a6035a9eb6bcef1f1c91145a866d34d42493d983dae8920a8d1d7281",
-  "notes": "Removed the advertisement and restored the previous Home screen. Your settings, rows, profiles and 51 wallpapers are retained."
+  "versionCode": 78,
+  "versionName": "3.1.5",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.5/ShadowFoxTV-Launcher-Pro-3.1.5.apk",
+  "sha256": "2ea3ec5c68f605aa20a71ad3c96ecfeb3cd943917b666802a727178e0d50edf5",
+  "notes": "Focused app tiles now glow soft blue around their rounded square edges instead of showing a circle. The glow follows the remote focus before you press OK. Existing launcher rows and settings stay in place."
 }
