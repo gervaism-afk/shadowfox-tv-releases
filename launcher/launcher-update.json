@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 78,
-  "versionName": "3.1.5",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.5/ShadowFoxTV-Launcher-Pro-3.1.5.apk",
-  "sha256": "2ea3ec5c68f605aa20a71ad3c96ecfeb3cd943917b666802a727178e0d50edf5",
-  "notes": "Focused app tiles now glow soft blue around their rounded square edges instead of showing a circle. The glow follows the remote focus before you press OK. Existing launcher rows and settings stay in place."
+  "versionCode": 79,
+  "versionName": "3.1.6",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.6/ShadowFoxTV-Launcher-Pro-3.1.6.apk",
+  "sha256": "4a28dbdfca3d4cf82967f2fb4262fa3f149bd8821af3801e6e3db1a80254f326",
+  "notes": "Transparent logos for your ShadowFox apps. Change the style in Settings > Home screen > ShadowFox icons. Other apps, layouts and wallpapers stay as saved."
 }
