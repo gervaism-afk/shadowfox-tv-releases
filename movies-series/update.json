@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 56,
-  "versionName": "0.3.44",
-  "sha256": "7d2faa8c00f27960955c38395ecb46bbe963c6f2a0d445f9cc7ec8df929dca7a",
-  "sizeBytes": 13715428,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.44.apk",
-  "notes": "Redesigned Downloads with the app theme, larger video cards, clear focus borders, storage and progress indicators, and a selected-video action panel. TV: Up/Down browse videos, Right or OK opens actions, Left or Back returns to the list. Only relevant actions appear. Focus is retained through progress updates, completion and removal. Phone touch layout, download queue, offline playback, USB export and Auto Volume are retained."
+  "versionCode": 57,
+  "versionName": "0.3.45",
+  "sha256": "953df4e7ed67ab45a74bf4a25b24fb790e1b8be773c156d6eea587a9cd9db0c1",
+  "sizeBytes": 13731816,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.45.apk",
+  "notes": "Browsing polish: predictable section-tab navigation, TV Back returns to section tabs before leaving the library, and filter controls no longer skip sideways. Re-entering a visible title keeps the grid position. Movie Play/Resume comes first, and long detail action rows scroll into view on TV. Empty collections offer clear recovery actions. Downloads, playback, saved accounts and Auto Volume are retained."
 }

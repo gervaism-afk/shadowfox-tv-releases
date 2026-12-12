@@ -1,0 +1,49 @@
+{
+  "versionName": "0.3.45",
+  "versionCode": 57,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.45.apk",
+  "sha256": "953df4e7ed67ab45a74bf4a25b24fb790e1b8be773c156d6eea587a9cd9db0c1",
+  "sizeBytes": 13731816,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.45-source.zip",
+  "sourceArchiveSha256": "a4d4ddcc073524eb5a9ce56a9bf171ef8fe6805a81d3b58d3b7c9f049649d27e",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": {
+    "tests": 354,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 168
+  },
+  "preservedRelease": "0.3.44 redesigned Downloads, in-app transfer queue, playback, USB export and Auto Volume",
+  "automatedChecks": [
+    "section tabs and Settings D-pad traversal and boundaries",
+    "library Back returns to tabs before leaving",
+    "same-title grid reentry and viewport retention",
+    "toolbar left/right traversal and busy-state focus retention",
+    "incomplete final grid row boundaries and reachable Retry",
+    "phone touch recovery and Back behavior",
+    "overflowing TV detail actions scroll into view",
+    "existing home return, episode navigation, playback and download regression suite"
+  ],
+  "physicalDeviceTested": false,
+  "physicalUsbTested": false,
+  "installedOnDevice": false,
+  "changedSourceFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/detail/DetailScaffold.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/detail/MovieDetailScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/home/HomeScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryNavigation.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryTitleGrid.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/theme/CinemaComponents.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/detail/DetailNavigationTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/home/HomeReturnNavigationTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/BrowsePolishTest.kt"
+  ],
+  "downloadEnginePlayerAccountStorageResourcesAndUpdaterPreserved": true
+}
