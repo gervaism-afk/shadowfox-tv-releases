@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 53,
-  "versionName": "0.3.41",
-  "sha256": "ebd97d6d1a33d5dd20e13c2b8a36e83ad849dd7718b11c70bcdb235094fe79af",
-  "sizeBytes": 13666068,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.41.apk",
-  "notes": "Auto Volume test: Settings > Playback > Auto Volume. Optional and off by default. Helps quiet movies and episodes play closer to louder ones without changing TV volume. With Auto Volume on, audio is decoded in-app instead of using passthrough."
+  "versionCode": 54,
+  "versionName": "0.3.42",
+  "sha256": "44950914fbd9223dc0f1da78c9ffb25cde21301534586247c8ab87035d78dd3c",
+  "sizeBytes": 13682496,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.42.apk",
+  "notes": "Download movies, whole series, seasons or individual episodes. Open Downloads to play offline, share a video, or save a copy to USB. Supports direct, unprotected video files. Auto Volume from 0.3.41 is retained, optional and off by default. Saved logins, themes and existing updater verification are retained."
 }

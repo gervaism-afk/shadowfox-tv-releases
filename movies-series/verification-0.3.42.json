@@ -1,0 +1,35 @@
+{
+  "versionName": "0.3.42",
+  "versionCode": 54,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.42.apk",
+  "sha256": "44950914fbd9223dc0f1da78c9ffb25cde21301534586247c8ab87035d78dd3c",
+  "sizeBytes": 13682496,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.42-source.zip",
+  "sourceArchiveSha256": "ef8a018dd1cd023a296e092ef6a00b9d0dc1c29cdb3cf4e667fb80cd2cbec285",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": {
+    "tests": 330,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 177
+  },
+  "preservedRelease": "0.3.41 Auto Volume",
+  "automatedChecks": [
+    "persistent download IDs",
+    "profile separation",
+    "duplicate prevention",
+    "unsupported source rejection",
+    "batch confirmation",
+    "offline player content URI",
+    "complete 700000-byte document copy",
+    "phone and wide layout renders"
+  ],
+  "physicalDeviceTested": false,
+  "physicalUsbTested": false,
+  "installedOnDevice": false
+}
