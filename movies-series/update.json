@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 54,
-  "versionName": "0.3.42",
-  "sha256": "44950914fbd9223dc0f1da78c9ffb25cde21301534586247c8ab87035d78dd3c",
-  "sizeBytes": 13682496,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.42.apk",
-  "notes": "Download movies, whole series, seasons or individual episodes. Open Downloads to play offline, share a video, or save a copy to USB. Supports direct, unprotected video files. Auto Volume from 0.3.41 is retained, optional and off by default. Saved logins, themes and existing updater verification are retained."
+  "versionCode": 55,
+  "versionName": "0.3.43",
+  "sha256": "97b8f908cb382b10d8d6c19958aa8d27c74a9e2972ce699c2905096ed83614a4",
+  "sizeBytes": 13682664,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.43.apk",
+  "notes": "Fixes remote selection of individual episode Download buttons. Replaces Android system downloads with the app playback network client and a persistent foreground queue, one video at a time. Supports redirects, unknown-size video files and fresh retries after interruptions. Existing failed downloads can be restarted with Retry download. Offline playback, USB export and Auto Volume are retained."
 }
