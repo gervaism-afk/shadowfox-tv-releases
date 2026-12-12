@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 55,
-  "versionName": "0.3.43",
-  "sha256": "97b8f908cb382b10d8d6c19958aa8d27c74a9e2972ce699c2905096ed83614a4",
-  "sizeBytes": 13682664,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.43.apk",
-  "notes": "Fixes remote selection of individual episode Download buttons. Replaces Android system downloads with the app playback network client and a persistent foreground queue, one video at a time. Supports redirects, unknown-size video files and fresh retries after interruptions. Existing failed downloads can be restarted with Retry download. Offline playback, USB export and Auto Volume are retained."
+  "versionCode": 56,
+  "versionName": "0.3.44",
+  "sha256": "7d2faa8c00f27960955c38395ecb46bbe963c6f2a0d445f9cc7ec8df929dca7a",
+  "sizeBytes": 13715428,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.44.apk",
+  "notes": "Redesigned Downloads with the app theme, larger video cards, clear focus borders, storage and progress indicators, and a selected-video action panel. TV: Up/Down browse videos, Right or OK opens actions, Left or Back returns to the list. Only relevant actions appear. Focus is retained through progress updates, completion and removal. Phone touch layout, download queue, offline playback, USB export and Auto Volume are retained."
 }

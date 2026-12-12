@@ -1,0 +1,46 @@
+{
+  "versionName": "0.3.44",
+  "versionCode": 56,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.44.apk",
+  "sha256": "7d2faa8c00f27960955c38395ecb46bbe963c6f2a0d445f9cc7ec8df929dca7a",
+  "sizeBytes": 13715428,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.44-source.zip",
+  "sourceArchiveSha256": "1ac2184355e1399adb2038fe5620bc3339728e0938d4a2cec4acaca8af9c3706",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": {
+    "tests": 347,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 168
+  },
+  "preservedRelease": "0.3.43 in-app transfer queue, offline playback, USB export and Auto Volume",
+  "automatedChecks": [
+    "TV header/list/action D-pad paths",
+    "long-list scrolling in both directions",
+    "progress updates preserve focused action",
+    "completion replaces unavailable actions safely",
+    "removal retains a reachable selection",
+    "Back returns from actions to the selected video",
+    "phone inline actions and touch selection",
+    "batch/delete confirmation choices",
+    "local player intent and complete 700000-byte USB/document copy",
+    "TV and phone render inspection"
+  ],
+  "physicalDeviceTested": false,
+  "physicalUsbTested": false,
+  "installedOnDevice": false,
+  "changedSourceFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/downloads/Downloads.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/downloads/DownloadsActivity.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/downloads/DownloadsScreen.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/downloads/DownloadsActivityTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/downloads/DownloadsScreenTest.kt"
+  ],
+  "transferQueuePlayerStorageResourcesAndUpdaterPreserved": true
+}
