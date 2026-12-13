@@ -6,16 +6,16 @@
       "id": "launcher",
       "name": "ShadowFox Launcher Pro",
       "packageName": "com.shadowfox.tvlauncher.review",
-      "versionCode": 71,
-      "version": "2.5.29",
+      "versionCode": 79,
+      "version": "3.1.6",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.29/ShadowFoxTV-Launcher-Pro-2.5.29.apk",
-      "sha256": "6eb2db8c52e4745cfb1855b54fd006416a84509559ba79e64f8870d9f729e1cd",
-      "size": 35522837,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.6/ShadowFoxTV-Launcher-Pro-3.1.6.apk",
+      "sha256": "4a28dbdfca3d4cf82967f2fb4262fa3f149bd8821af3801e6e3db1a80254f326",
+      "size": 47453215,
       "certificateSha256": "a754e56cca79c2cd5831628a02e15328c83b8c58c9f807fcfb6e84d152c43dbe",
-      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v2.5.29/ShadowFoxTV-Launcher-Pro-2.5.29-FireTV.apk",
-      "fireTvSha256": "36434b9737c864cbc05d0e6455223412d6a50241ae6ad08a7e2ef170cdde9120",
-      "fireTvSize": 35522837
+      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.6/ShadowFoxTV-Launcher-Pro-3.1.6-FireTV.apk",
+      "fireTvSha256": "530a6ed0b94e62601545145d8fe8b6efbaa6bf8ad27fb92cef5a0510faf07c42",
+      "fireTvSize": 47453215
     },
     {
       "id": "player",
@@ -33,12 +33,12 @@
       "id": "movies",
       "name": "Movies & Series",
       "packageName": "ca.shadowfoxtv.movieseries",
-      "versionCode": 49,
-      "version": "0.3.37",
+      "versionCode": 57,
+      "version": "0.3.45",
       "minSdk": 25,
-      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.37.apk",
-      "sha256": "9329eb21749eaa83a88af5c94c76a4e237b425ddf82c0c1378445664a154dedd",
-      "size": 13599596,
+      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.45.apk",
+      "sha256": "953df4e7ed67ab45a74bf4a25b24fb790e1b8be773c156d6eea587a9cd9db0c1",
+      "size": 13731816,
       "certificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90"
     },
     {
@@ -66,6 +66,6 @@
       "certificateSha256": "363c888eba90a1bea0765298b3fd97bea27e91fe4e7943e4d71b2b08b64de2a6"
     }
   ],
-  "catalogueVersion": 13,
+  "catalogueVersion": 14,
   "minInstallerCode": 3
 }

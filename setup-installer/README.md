@@ -6,7 +6,7 @@
 
 Downloader code: **7517046**. The original installer signing key is retained. Install 1.2.0 once over older Setup versions to get the new self-updater; older versions only update the app list.
 
-Standalone, dependency-free Android installer for Launcher Pro 2.5.29, Platinum Player 1.2.109, Movies & Series 0.3.37, Ultra Cleaner 7.2.8, and the branded ShadowFoxTV Ultimate VPN 1.2.15 release. Phantom Guard is excluded.
+Standalone, dependency-free Android installer for the approved stable Launcher Pro, Platinum Player, Movies & Series, Ultra Cleaner and branded ShadowFoxTV Ultimate VPN releases. The signed catalogue supplies their current versions. Phantom Guard is excluded.
 
 The app list checks for signed updates on launch and with Refresh app list. Future apps and release revisions can be published to the catalogue without rebuilding Setup. The bundled list and last verified saved list work offline. A list update cannot change an installation sequence in progress. See `CATALOGUE.md` for the maintenance workflow and validation rules.
 

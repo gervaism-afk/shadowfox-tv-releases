@@ -20,7 +20,9 @@ jobs:
       - name: Install pinned Android SDK
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
       - name: Test install policy and catalogue
-        run: python3 setup-installer/test.py
+        run: |
+          python3 setup-installer/test.py
+          python3 setup-installer/tests/test_catalogue_sync.py
       - name: Build APK with verified Android SDK
         run: python3 setup-installer/build.py --unsigned
       - uses: actions/upload-artifact@v4

@@ -16,3 +16,11 @@ The publisher signs exact JSON bytes, so do not reformat or edit the JSON after 
 The list is held fixed during an install sequence; verified updates are applied afterward. An interrupted install is tracked by package identity rather than row number. Package visibility covers launchable apps so future ordinary apps can be discovered without adding a package name to the APK manifest. Android still controls installation and VPN authorization.
 
 The fifth entry is the branded VPN release (SHA-256 `72f9e69bae49babb206c5a99fd66cc620a7babce09c0991798a7ea5ff18e9177`), not the experimental login-branding build. Existing VPN logins are preserved when its installed signing certificate matches. Vendor-signed copies are blocked from replacement; Setup never uninstalls them or clears their data.
+
+## Keeping published versions current
+
+`python sync-catalogue.py` audits the five approved entries against their official published releases. Launcher and Movies use their canonical updater feeds; Player, Cleaner and the branded VPN use matching stable release assets. Drafts, prereleases and unrelated apps are excluded. Run with `--apply` to download and verify newer APKs, advance the revision and sign locally. Run with `--publish` in a clean checkout to fast-forward the catalogue branch, perform the same checks, run policy tests, commit and push only the signed list and bundled fallback.
+
+Use the original private Setup key through `SETUP_SIGNING_DIR`; `GH_EXE`, `ANDROID_HOME` and `JAVA_HOME` may configure local tools. The private key is never uploaded. Every changed APK must match the approved package and certificate pin and advance its Android version code. Feed hashes are checked, and both Launcher variants must agree on identity/version. Existing entries are never downgraded; same-version hash changes stop the run. A failed check is not published.
+
+An hourly local Codex maintenance check runs the publisher from the dedicated Setup worktree. It runs when the computer and Codex scheduling are available; this is not a server-side real-time guarantee. Existing Setup users receive the signed catalogue at launch or through **Refresh app list**, without reinstalling Setup or changing other apps' settings. No automatic APK installation occurs.
