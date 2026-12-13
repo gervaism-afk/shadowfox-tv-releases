@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 58,
-  "versionName": "0.3.46",
-  "sha256": "5911f831cb88454f1d0360dece2f7756650cf8b25e1b49b27fbbb85c95a0327c",
-  "sizeBytes": 13731816,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.46.apk",
-  "notes": "Compact movie and series information pages: smaller headers and typography, three-line descriptions with a full-text reader, slimmer episode rows with separate Download controls, and a shorter adaptive episode list. Series, season and individual episode downloads remain available. Remote navigation, phone touch, playback, existing Downloads and saved accounts are retained."
+  "versionCode": 59,
+  "versionName": "0.3.47",
+  "sha256": "8c526153c6804bef42f73b578e6dc463e3da2e5ee32b1a532e778c1aad2af14a",
+  "sizeBytes": 14318153,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.47.apk",
+  "notes": "Adds Ginette Gervais, Scentsy Consultant, with a scannable shop QR. The transparent advertisement appears on the right of the TV browsing header. Saved accounts, library, downloads and playback settings are retained."
 }

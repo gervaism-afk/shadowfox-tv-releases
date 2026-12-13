@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 79,
-  "versionName": "3.1.6",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.6/ShadowFoxTV-Launcher-Pro-3.1.6.apk",
-  "sha256": "4a28dbdfca3d4cf82967f2fb4262fa3f149bd8821af3801e6e3db1a80254f326",
-  "notes": "Transparent logos for your ShadowFox apps. Change the style in Settings > Home screen > ShadowFox icons. Other apps, layouts and wallpapers stay as saved."
+  "versionCode": 81,
+  "versionName": "3.1.8",
+  "sha256": "28b7e498204d3807b956b5e918de1b4987e28b83f8b2e27baebd49fb8ad5c455",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.8/ShadowFoxTV-Launcher-Pro-3.1.8.apk",
+  "notes": "Adds Ginette Gervais Scentsy advertisement and shop QR on Home. Weather is centered beneath the website, the header is fully transparent, and vertical spacing is smaller. Saved rows and wallpaper are retained."
 }
