@@ -32,3 +32,7 @@ Downloader code **4133425** resolves to the maintainer-hosted `RainmanAppArmory.
 ## Projectivy Icon Pack 1.1.9
 
 The requested icon pack is linked directly to the developer's GitHub release: `https://github.com/SicMundus86/ProjectivyIconPack/releases/download/1.1.9/Projectivy_Icon_Pack_1.1.9.apk`. Package `dev.projectivy.blueprint.app`, Android version code 119, minimum Android API 21. Its published SHA-256, downloaded size and APK signature were verified before signing the catalogue entry. The APK is not re-hosted or re-signed. It is the icon-pack app, not the Projectivy launcher, and installation does not change the default Home app or automatically switch ShadowFox's selected icon style.
+
+## ShadowFox Mail — Android APK only
+
+The requested Mail entry links only to `ShadowFox-Mail-Android-26.0-beta6.apk` from its published `shadowfox-mail-android-26.0-beta6` release. The card is explicitly labelled **Android Beta** (26.0-shadowfox-beta.6, code 39053), matching the canonical `main/mail/mail-update.json` feed at addition. Package `ca.shadowfoxtv.mail`, minimum Android API 24, with ARM32/ARM64/x86/x86_64 binaries. APK size/hash/package/version/signature were verified before signing this catalogue revision. No Windows/desktop Mail installer is included. This explicitly requested beta is pinned; the stable-release catalogue synchroniser does not automatically promote later Mail beta builds.
