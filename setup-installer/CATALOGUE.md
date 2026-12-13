@@ -19,8 +19,12 @@ The fifth entry is the branded VPN release (SHA-256 `72f9e69bae49babb206c5a99fd6
 
 ## Keeping published versions current
 
-`python sync-catalogue.py` audits the five approved entries against their official published releases. Launcher and Movies use their canonical updater feeds; Player, Cleaner and the branded VPN use matching stable release assets. Drafts, prereleases and unrelated apps are excluded. Run with `--apply` to download and verify newer APKs, advance the revision and sign locally. Run with `--publish` in a clean checkout to fast-forward the catalogue branch, perform the same checks, run policy tests, commit and push only the signed list and bundled fallback.
+`python sync-catalogue.py` audits the approved entries against their official published releases. Launcher and Movies use their canonical updater feeds; Player, Cleaner and the branded VPN use matching stable release assets. Drafts, prereleases and unrelated apps are excluded. Run with `--apply` to download and verify newer APKs, advance the revision and sign locally. Run with `--publish` in a clean checkout to fast-forward the catalogue branch, perform the same checks, run policy tests, commit and push only the signed list and bundled fallback.
 
 Use the original private Setup key through `SETUP_SIGNING_DIR`; `GH_EXE`, `ANDROID_HOME` and `JAVA_HOME` may configure local tools. The private key is never uploaded. Every changed APK must match the approved package and certificate pin and advance its Android version code. Feed hashes are checked, and both Launcher variants must agree on identity/version. Existing entries are never downgraded; same-version hash changes stop the run. A failed check is not published.
 
 An hourly local Codex maintenance check runs the publisher from the dedicated Setup worktree. It runs when the computer and Codex scheduling are available; this is not a server-side real-time guarantee. Existing Setup users receive the signed catalogue at launch or through **Refresh app list**, without reinstalling Setup or changing other apps' settings. No automatic APK installation occurs.
+
+## Rainman's App Armoury
+
+Downloader code **4133425** resolves to the maintainer-hosted `RainmanAppArmory.apk` URL pinned in the signed catalogue. App identity is `ca.rainman.store`. Setup retains its byte-size, hash and signing-certificate checks, including for this third-party entry. The hourly synchroniser checks that exact source and only accepts a higher Android version code with the pinned signer; a changed APK reusing the same version code is blocked for review. This does not rebuild or re-sign Rainman's APK. Setup users receive the new entry through Refresh app list; existing bundled cards work without an installer rebuild.

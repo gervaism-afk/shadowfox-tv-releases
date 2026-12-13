@@ -64,8 +64,21 @@
       "sha256": "72f9e69bae49babb206c5a99fd66cc620a7babce09c0991798a7ea5ff18e9177",
       "size": 41879663,
       "certificateSha256": "363c888eba90a1bea0765298b3fd97bea27e91fe4e7943e4d71b2b08b64de2a6"
+    },
+    {
+      "id": "armoury",
+      "name": "Rainman's App Armoury",
+      "packageName": "ca.rainman.store",
+      "versionCode": 15,
+      "version": "1.9.5",
+      "minSdk": 21,
+      "url": "https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk",
+      "sha256": "782670d955d11f10b87abec21306180867d43e6fecc76a84dd2be3cb7c47c6fe",
+      "size": 3327644,
+      "certificateSha256": "9b4cd13b3426ffb7003358994e01db2cffa15d224800893c9d14ee2ce7122df7",
+      "downloaderCode": "4133425"
     }
   ],
-  "catalogueVersion": 14,
+  "catalogueVersion": 15,
   "minInstallerCode": 3
 }

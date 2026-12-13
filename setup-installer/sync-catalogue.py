@@ -9,6 +9,7 @@ GH=os.environ.get('GH_EXE') or shutil.which('gh')
 SDK=Path(os.environ.get('ANDROID_HOME',str(Path(os.environ.get('LOCALAPPDATA',''))/'Android/Sdk')))
 JAVA=Path(os.environ.get('JAVA_HOME','C:/Program Files/Android/Android Studio/jbr'))/'bin'
 EXE='.exe' if os.name=='nt' else '';TOOLS=SDK/'build-tools/35.0.0'
+ARMOURY_URL='https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk'
 TRACKED=['catalogue.json','catalogue.sig','app/assets/apps.json']
 def run(args,cwd=ROOT):
  p=subprocess.run(list(map(str,args)),cwd=cwd,text=True,encoding='utf-8',capture_output=True)
@@ -31,10 +32,10 @@ def stable(releases,pattern):
    if match:found.append((version(match[1]),asset,match[1]))
  return max(found,key=lambda x:x[0]) if found else None
 
-def download(url,destination,expected=None):
- if not url.startswith('https://github.com/gervaism-afk/') and not url.startswith('https://raw.githubusercontent.com/gervaism-afk/'):raise RuntimeError('Unexpected release host/path')
+def download(url,destination,expected=None,trusted_url=None):
+ if url!=trusted_url and not url.startswith('https://github.com/gervaism-afk/') and not url.startswith('https://raw.githubusercontent.com/gervaism-afk/'):raise RuntimeError('Unexpected release host/path')
  h=hashlib.sha256();size=0
- with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'ShadowFox-Setup-Catalogue-Sync'}),timeout=60) as reply,destination.open('wb') as out:
+ with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'ShadowFox-Platinum-Setup/1.2.0'}),timeout=60) as reply,destination.open('wb') as out:
   while True:
    chunk=reply.read(1024*1024)
    if not chunk:break
@@ -73,11 +74,17 @@ def main():
  for ident,rs,pattern in [('player',releases,r'ShadowFox-Platinum-Player-(\d+\.\d+\.\d+)\.apk'),('vpn',releases,r'ShadowFoxTV-Ultimate-VPN-(\d+\.\d+\.\d+)\.apk'),('cleaner',cleaner,r'ShadowFox-TV-Cache-Cleaner-v(\d+\.\d+\.\d+)\.apk')]:
   candidate=stable(rs,pattern)
   if candidate and candidate[0]>version(items[ident]['version']):candidates[ident]=(candidate[2],candidate[1]['browser_download_url'],None,None)
+ if 'armoury' in items:
+  if items['armoury']['packageName']!='ca.rainman.store' or items['armoury']['url']!=ARMOURY_URL:raise RuntimeError('Armoury source identity changed')
+  candidates['armoury']=(None,ARMOURY_URL,None,None)
  changes=[]
  with tempfile.TemporaryDirectory(prefix='shadowfox-catalogue-') as temp:
   for ident,(name,url,expected,expectedCode) in candidates.items():
-   a=items[ident];path=Path(temp)/(ident+'.apk');sha,size=download(url,path,expected);code,actual,minimum=verify(path,a)
-   if actual!=name or code<=a['versionCode'] or expectedCode is not None and code!=expectedCode:raise RuntimeError('Release version is not a matching forward upgrade')
+   a=items[ident];path=Path(temp)/(ident+'.apk');sha,size=download(url,path,expected,ARMOURY_URL if ident=='armoury' else None);code,actual,minimum=verify(path,a)
+   if ident=='armoury' and code==a['versionCode']:
+    if sha!=a['sha256']:raise RuntimeError('Armoury has a changed APK without a higher version code')
+    continue
+   if name is not None and actual!=name or code<=a['versionCode'] or expectedCode is not None and code!=expectedCode:raise RuntimeError('Release version is not a matching forward upgrade')
    a.update(versionCode=code,version=actual,minSdk=minimum,url=url,sha256=sha,size=size)
    if ident=='launcher':
     tag=url.split('/releases/download/')[1].split('/')[0];release=api('repos/'+REPO+'/releases/tags/'+tag)
