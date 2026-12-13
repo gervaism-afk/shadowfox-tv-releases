@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packageName": "com.shadowfox.setup",
-  "version": "1.2.1",
-  "versionCode": 7,
+  "version": "1.2.2",
+  "versionCode": 8,
   "minSdk": 24,
-  "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/setup-v1.2.1/ShadowFox-TV-Platinum-Setup-1.2.1.apk",
-  "sha256": "1a64f8e0962edcbda5c0117a5501b8b75f5626fd5809169e89ed9697c6f70478",
-  "size": 1523496,
+  "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/setup-v1.2.2/ShadowFox-TV-Platinum-Setup-1.2.2.apk",
+  "sha256": "0f11203e7b951ee22c92c710cb388e5b8453952e439290e5bcd1fbd2e5b73803",
+  "size": 1527592,
   "certificateSha256": "8e07a86501b08c7539a575377162184cb54b63db38c108c2ab74943f4e624859"
 }

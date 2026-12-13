@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43;
-    private static final int INSTALLER_CODE=7;
-    private static final String SETUP_VERSION="1.2.1";
+    private static final int INSTALLER_CODE=8;
+    private static final String SETUP_VERSION="1.2.2";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -44,7 +44,8 @@ public final class MainActivity extends Activity {
     private Catalog catalogue,deferredCatalogue;
     private String catalogueBody,catalogueMessage="Saved app list";
     private PublicKey catalogueKey;
-    private boolean checkingCatalogue;
+    private boolean checkingCatalogue,beginQueued,pendingBeginSequence;
+    private String pendingBeginPackage;
     private volatile boolean cancelled;
     private volatile HttpURLConnection activeConnection;
     private boolean busy, fire, tv, all, waiting, permissionPending, destroyed;
@@ -171,16 +172,17 @@ public final class MainActivity extends Activity {
                 String json=new String(body,"UTF-8");Catalog next=new Catalog(json,INSTALLER_CODE);
                 handler.post(()->{
                     if(destroyed)return;
-                    checkingCatalogue=false;
+                    checkingCatalogue=false;boolean verified=false;
                     try {
                         CatalogSecurity.revision(next.revision,catalogue.revision,json.equals(catalogueBody));
                         if(!prefs.edit().putString("catalogueBody",json).putString("catalogueSignature",signature).commit())throw new IOException("Cannot save app list");
                         if(busy){deferredCatalogue=next;catalogueMessage="Updated app list ready after installation";}
                         else applyCatalogue(next);
+                        verified=true;
                     }catch(Exception e){catalogueMessage="Keeping saved app list · update could not be verified";}
-                    catalogueStatus.setText(catalogueMessage);checkApps.setEnabled(!busy);
+                    catalogueStatus.setText(catalogueMessage);checkApps.setEnabled(!busy);finishPendingBegin(verified);
                 });
-            }catch(Exception e){handler.post(()->{if(!destroyed){checkingCatalogue=false;catalogueMessage="Using saved app list · refresh unavailable";catalogueStatus.setText(catalogueMessage);checkApps.setEnabled(!busy);}});}
+            }catch(Exception e){handler.post(()->{if(!destroyed){checkingCatalogue=false;catalogueMessage="Using saved app list · refresh unavailable";catalogueStatus.setText(catalogueMessage);checkApps.setEnabled(!busy);finishPendingBegin(false);}});}
         });
     }
     private void applyCatalogue(Catalog next){
@@ -249,20 +251,43 @@ public final class MainActivity extends Activity {
     private boolean ready(int i){try{JSONObject a=apps.get(i);PackageInfo p=installed(a);return p!=null && InstallPolicy.satisfied(code(p),a.optLong("versionCode"),a.optString("certificateSha256").equals(signer(p)));}catch(Exception e){return false;}}
     private void refresh(){
         device.setText((fire?"FIRE TV EDITION":tv?"ANDROID / GOOGLE TV":"PHONE / TABLET")+"   ·   "+Build.MODEL+"   ·   Android "+Build.VERSION.RELEASE);
-        int complete=0;
+        boolean locked=busy||beginQueued;int complete=0;
         for(int i=0;i<apps.size();i++) {
             JSONObject a=apps.get(i);boolean ok=ready(i);if(ok)complete++;
             PackageInfo p=installed(a);boolean supported=Build.VERSION.SDK_INT>=a.optInt("minSdk");
             states.get(i).setText(ok?"Ready · installed "+p.versionName:!supported?"Requires Android "+(a.optInt("minSdk")==25?"7.1":"7.0"):"v"+a.optString("version")+" · "+(p==null?"Not installed":"Update available"));
-            appButtons.get(i).setText(ok?"Open":"Install");appButtons.get(i).setEnabled(!busy && supported);
+            appButtons.get(i).setText(ok?"Open":"Install");appButtons.get(i).setEnabled(!locked && supported);
         }
-        primary.setText(complete==apps.size()?"All apps ready":"Install remaining");primary.setEnabled(!busy && complete<apps.size());mode.setEnabled(!busy);checkApps.setEnabled(!busy && !checkingCatalogue);
-        checkSetup.setEnabled(!busy && !checkingSetup);updateSetup.setEnabled(!busy && !checkingSetup);
+        primary.setText(complete==apps.size()?"All apps ready":"Install remaining");primary.setEnabled(!locked && complete<apps.size());mode.setEnabled(!locked);checkApps.setEnabled(!locked && !checkingCatalogue);
+        checkSetup.setEnabled(!locked && !checkingSetup);updateSetup.setEnabled(!locked && !checkingSetup);
     }
     private void begin(int start,boolean sequence){
-        if(busy)return;
+        if(busy||beginQueued)return;
         if(!sequence && ready(start)){launch(apps.get(start));return;}
-        index=start;all=sequence;cancelled=false;next();
+        queueBegin(sequence?null:apps.get(start).optString("packageName"),sequence);
+    }
+    private void queueBegin(String packageName,boolean sequence){
+        if(busy||beginQueued)return;
+        pendingBeginPackage=packageName;pendingBeginSequence=sequence;beginQueued=true;
+        status.setText("Checking the latest verified app list before downloading…");refresh();refreshCatalogue(true);
+    }
+    private void finishPendingBegin(boolean verified){
+        if(!beginQueued)return;
+        String packageName=pendingBeginPackage;boolean sequence=pendingBeginSequence;
+        beginQueued=false;pendingBeginPackage=null;refresh();
+        if(verified){continueBegin(packageName,sequence);return;}
+        new AlertDialog.Builder(this).setTitle("Couldn’t refresh app list")
+            .setMessage("The latest app list could not be verified. Retry to check for current releases, or explicitly use your saved verified list, which may contain older versions.")
+            .setPositiveButton("Retry",(d,w)->queueBegin(packageName,sequence))
+            .setNeutralButton("Use saved list",(d,w)->continueBegin(packageName,sequence))
+            .setNegativeButton("Cancel",(d,w)->{status.setText("Download cancelled. Your apps are unchanged.");primary.requestFocus();})
+            .setOnCancelListener(d->{status.setText("Download cancelled. Your apps are unchanged.");primary.requestFocus();}).show();
+    }
+    private void continueBegin(String packageName,boolean sequence){
+        if(destroyed||busy)return;
+        index=0;if(!sequence){index=-1;for(int i=0;i<apps.size();i++)if(packageName.equals(apps.get(i).optString("packageName"))){index=i;break;}}
+        if(index<0){status.setText("This app is no longer in the current app list. Choose another app.");primary.requestFocus();return;}
+        all=sequence;cancelled=false;next();
     }
     private void next(){
         if(destroyed)return;
@@ -349,7 +374,7 @@ public final class MainActivity extends Activity {
     private void openCollection(){String[] names=new String[apps.size()];for(int i=0;i<names.length;i++)names[i]=apps.get(i).optString("name");new AlertDialog.Builder(this).setTitle("Finish app setup").setItems(names,(d,w)->launch(apps.get(w))).setNegativeButton("Close",null).show();}
     private void openSettings(Intent i){try{startActivity(i);}catch(Exception e){try{startActivity(new Intent(Settings.ACTION_SETTINGS));}catch(Exception ignored){status.setText("Open device Settings to choose your home app.");}}}
     @Override protected void onResume(){super.onResume();if(primary!=null && !busy)refresh();}
-    @Override public void onBackPressed(){if(busy && !waiting && !permissionPending){new AlertDialog.Builder(this).setTitle("Cancel download?").setMessage("You can return and retry at any time.").setPositiveButton("Cancel download",(d,w)->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();}).setNegativeButton("Keep downloading",null).show();}else if(!busy)super.onBackPressed();}
+    @Override public void onBackPressed(){if(beginQueued){beginQueued=false;pendingBeginPackage=null;status.setText("Download cancelled. Your apps are unchanged.");refresh();return;}if(busy && !waiting && !permissionPending){new AlertDialog.Builder(this).setTitle("Cancel download?").setMessage("You can return and retry at any time.").setPositiveButton("Cancel download",(d,w)->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();}).setNegativeButton("Keep downloading",null).show();}else if(!busy)super.onBackPressed();}
     @Override protected void onDestroy(){destroyed=true;cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();worker.shutdownNow();catalogueWorker.shutdownNow();super.onDestroy();}
     private static String read(InputStream in)throws IOException{ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}
     private static String hex(byte[] bytes){StringBuilder b=new StringBuilder();for(byte v:bytes)b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();}

@@ -104,7 +104,7 @@
     },
     {
       "id": "shadowfox-mail",
-      "name": "ShadowFox Mail (Android Beta)",
+      "name": "ShadowFox Mail",
       "packageName": "ca.shadowfoxtv.mail",
       "versionCode": 39053,
       "version": "26.0-shadowfox-beta.6",
@@ -115,6 +115,6 @@
       "certificateSha256": "81ac0c7a6c557447a0123fa8d1b68fe5dcd1daa3ef7ca390f2c221bc819dddfd"
     }
   ],
-  "catalogueVersion": 18,
+  "catalogueVersion": 19,
   "minInstallerCode": 3
 }

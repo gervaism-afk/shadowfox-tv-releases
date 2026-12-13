@@ -1,4 +1,6 @@
-# ShadowFox TV Platinum Setup 1.2.1
+# ShadowFox TV Platinum Setup 1.2.2
+
+1.2.2 checks the latest signed app list before beginning downloads and keeps the selected package across list changes. Failed refreshes offer Retry, explicit saved-list use or Cancel. The Mail card title is ShadowFox Mail. The catalogue synchroniser covers all nine approved apps, including the official Mail feed and third-party TV/icon-pack releases.
 
 1.2.1 adds bundled original app icons for Rainman's App Armoury, Projectivy Icon Pack and Ultimate File Manager Pro. Hyphenated catalogue IDs now resolve their corresponding icon resources. The installer continues to use the signed live app list, and existing settings/download verification are retained.
 
