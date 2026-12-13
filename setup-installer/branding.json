@@ -37,6 +37,24 @@
     "mipmap-xxxhdpi\\setup_banner.png": "88c66065e83acd405ccb974a5e1142ea2ed7bcd4e896d738d678a7b00e8467a5",
     "mipmap-xxxhdpi\\setup_foreground.png": "829072b515396425e1bc69d6b368f0e1fe7fa02aa9840276305ba2ac638876d7",
     "mipmap-xxxhdpi\\setup_icon.png": "b73f8d466fa317db1491571fddfd49961714ee3744624430eb4ca06e46db319c",
-    "mipmap-xxxhdpi\\setup_monochrome.png": "2521869c66bc3838386f442082f0dab9d30482ef5d3b38debff2aef3d555c2d3"
+    "mipmap-xxxhdpi\\setup_monochrome.png": "2521869c66bc3838386f442082f0dab9d30482ef5d3b38debff2aef3d555c2d3",
+    "drawable-nodpi\\collection_armoury.png": "c3a78dd42306195bf11c89d8d553a473fc1521f773a613be051d928e250f80d0",
+    "drawable-nodpi\\collection_projectivy_icons.png": "8a631e5d186263b4da34af47e4b78841610a8e610abc2f97046f262c2b6d86e8",
+    "drawable-nodpi\\collection_ultimate_file_manager.png": "159c1c30a74a3726af9bb2222307723aeee9a7ef7982b67a7e8f1abba3c0e7bc"
+  },
+  "thirdPartySources": {
+    "collection_armoury.png": {
+      "source": "RainmanAppArmory.apk 1.9.5",
+      "apkSha256": "782670d955d11f10b87abec21306180867d43e6fecc76a84dd2be3cb7c47c6fe",
+      "entry": "res/P6.png"
+    },
+    "collection_projectivy_icons.png": {
+      "source": "https://github.com/SicMundus86/ProjectivyIconPack/releases/download/1.1.9/Projectivy_Icon_Pack_1.1.9.apk",
+      "apkSha256": "c3343564f6ff7a5ab51542a086f52820997fadbf26d947c1d30c3ef7bdad2d83",
+      "entry": "res/o-.png"
+    },
+    "collection_ultimate_file_manager.png": {
+      "source": "https://raw.githubusercontent.com/Kilowatch/ultimate-file-manager-pro/v2.3.1/app/src/tv/res/mipmap-xxxhdpi/ic_launcher_tv.png"
+    }
   }
 }

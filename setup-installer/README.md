@@ -1,4 +1,6 @@
-# ShadowFox TV Platinum Setup 1.2.0
+# ShadowFox TV Platinum Setup 1.2.1
+
+1.2.1 adds bundled original app icons for Rainman's App Armoury, Projectivy Icon Pack and Ultimate File Manager Pro. Hyphenated catalogue IDs now resolve their corresponding icon resources. The installer continues to use the signed live app list, and existing settings/download verification are retained.
 
 1.2.0 extends the metallic ShadowFox collection artwork to Setup's legacy/adaptive/themed icons, Android TV banner, Fire TV tile, and app cards. Setup now checks its own signed update feed at launch and offers **Check for Setup updates** and **Update Setup**. Downloads are verified against the signed release's size, hash, package, version, and the currently installed Setup signing certificate before opening Android's installer. Updating Setup preserves its settings and the other apps. The existing app catalogue refresh remains independent.
 

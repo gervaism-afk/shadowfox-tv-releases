@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43;
-    private static final int INSTALLER_CODE=6;
-    private static final String SETUP_VERSION="1.2.0";
+    private static final int INSTALLER_CODE=7;
+    private static final String SETUP_VERSION="1.2.1";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -149,8 +149,8 @@ public final class MainActivity extends Activity {
         cards.removeAllViews();states.clear();appButtons.clear();
         for(int i=0;i<apps.size();i++) {
             final int n=i;JSONObject a=apps.get(i);LinearLayout card=row();card.setPadding(dp(15),dp(8),dp(12),dp(8));card.setBackground(panel(0xff1c2b40,0xff101b2b,0xff2e415a));
-            int iconId=getResources().getIdentifier("collection_"+a.optString("id"),"drawable",getPackageName());
-            if(iconId!=0){ImageView icon=new ImageView(this);icon.setImageResource(iconId);icon.setContentDescription(a.optString("name"));LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(46),dp(46));ip.rightMargin=dp(13);card.addView(icon,ip);}
+            int iconId=getResources().getIdentifier("collection_"+a.optString("id").replace('-','_'),"drawable",getPackageName());
+            if(iconId!=0){ImageView icon=new ImageView(this);icon.setImageResource(iconId);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);icon.setTag("app-icon:"+a.optString("id"));icon.setContentDescription(a.optString("name"));LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(46),dp(46));ip.rightMargin=dp(13);card.addView(icon,ip);}
             else {TextView number=text(String.format(Locale.ROOT,"%02d",i+1),22,CYAN);number.setTypeface(Typeface.DEFAULT,Typeface.BOLD);card.addView(number,new LinearLayout.LayoutParams(dp(44),-2));}
             LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(a.optString("name"),tv?17:16,WHITE);name.setTypeface(Typeface.DEFAULT,Typeface.BOLD);labels.addView(name);
             TextView detail=text("",12,MUTED);labels.addView(detail);states.add(detail);card.addView(labels,new LinearLayout.LayoutParams(0,-2,1));

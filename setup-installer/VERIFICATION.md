@@ -39,3 +39,10 @@ Physical Fire TV .89: Setup upgraded to 1.1.0/code 3 with its original signer. A
 - Existing installed collection apps remained present at their installed versions. Verified the updated header, collection-card artwork and update section on the H96 display. No firmware, bootloader, launcher defaults or other-app settings were changed by this app update.
 - GitHub CI passed for source and signed-feed commits. Phone/tablet and Fire TV execution were not repeated for 1.2.0; corresponding artwork is included and the SDK build validates its resources.
 
+
+# Setup 1.2.1 verification — 2026-12-13
+
+- Original Setup certificate retained; version code 7. Existing install/catalogue/signer policy checks passed (34 assertions); synchroniser selection tests passed (5 tests).
+- In an isolated Android TV emulator, the original-signed 1.2.0 upgraded normally in place to 1.2.1 and retained a saved preference marker. Native view inspection confirmed all eight app cards have non-null artwork and matching app descriptions, including Armoury, File Manager and Projectivy. Screenshot inspected.
+- Original third-party artwork copied without redrawing/re-signing their APKs: Armoury and Projectivy from verified APK resources, File Manager from its developer's v2.3.1 TV icon resource. Provenance and asset hashes recorded in branding.json. Hyphenated catalogue IDs map to underscore resource names.
+- Emulator package verification initially stalled in the pre-existing 1.2.0 installation; the disposable emulator's ADB verification settings were disabled for these local tests. This does not verify Play Protect acceptance on every physical device. No physical devices or other app settings were changed. Installer authorization, APK hash/package/version/signature checks in production Setup are unchanged.
