@@ -89,8 +89,20 @@
       "sha256": "f210dc4342b74fb8287531a9252193850dba16ee935d021dcd9fb4559303af6d",
       "size": 347130567,
       "certificateSha256": "5d3b2554cafe814592f39196dd36e7e36313e6fa0f54019c89ac401665f4e53f"
+    },
+    {
+      "id": "projectivy-icons",
+      "name": "Projectivy Icon Pack",
+      "packageName": "dev.projectivy.blueprint.app",
+      "versionCode": 119,
+      "version": "1.1.9",
+      "minSdk": 21,
+      "url": "https://github.com/SicMundus86/ProjectivyIconPack/releases/download/1.1.9/Projectivy_Icon_Pack_1.1.9.apk",
+      "sha256": "c3343564f6ff7a5ab51542a086f52820997fadbf26d947c1d30c3ef7bdad2d83",
+      "size": 17139097,
+      "certificateSha256": "6344d0c81081067b11bc64a37a0df56f0c8055645be279547f0484e50e57383f"
     }
   ],
-  "catalogueVersion": 16,
+  "catalogueVersion": 17,
   "minInstallerCode": 3
 }

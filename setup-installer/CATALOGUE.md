@@ -28,3 +28,7 @@ An hourly local Codex maintenance check runs the publisher from the dedicated Se
 ## Rainman's App Armoury
 
 Downloader code **4133425** resolves to the maintainer-hosted `RainmanAppArmory.apk` URL pinned in the signed catalogue. App identity is `ca.rainman.store`. Setup retains its byte-size, hash and signing-certificate checks, including for this third-party entry. The hourly synchroniser checks that exact source and only accepts a higher Android version code with the pinned signer; a changed APK reusing the same version code is blocked for review. This does not rebuild or re-sign Rainman's APK. Setup users receive the new entry through Refresh app list; existing bundled cards work without an installer rebuild.
+
+## Projectivy Icon Pack 1.1.9
+
+The requested icon pack is linked directly to the developer's GitHub release: `https://github.com/SicMundus86/ProjectivyIconPack/releases/download/1.1.9/Projectivy_Icon_Pack_1.1.9.apk`. Package `dev.projectivy.blueprint.app`, Android version code 119, minimum Android API 21. Its published SHA-256, downloaded size and APK signature were verified before signing the catalogue entry. The APK is not re-hosted or re-signed. It is the icon-pack app, not the Projectivy launcher, and installation does not change the default Home app or automatically switch ShadowFox's selected icon style.
