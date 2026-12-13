@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.mail",
-  "versionCode": 39051,
-  "versionName": "26.0-shadowfox-beta.4",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta4/ShadowFox-Mail-Android-26.0-beta4.apk",
-  "sha256": "71d74265471cf98a7ab66e34e265a10fdc926f8c553abe7d33fd773e037b03ba",
-  "sizeBytes": 37278444,
-  "notes": "Makes the inbox easier to scan, with a labeled Compose button, clearer unread indicators, and a tidier toolbar. Account and mail settings are unchanged."
+  "versionCode": 39052,
+  "versionName": "26.0-shadowfox-beta.5",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta5/ShadowFox-Mail-Android-26.0-beta5.apk",
+  "sha256": "8a2fa884d671a7b1476dcc0b40de9127926d1501617090a5c873299f8111f515",
+  "sizeBytes": 37294828,
+  "notes": "Removes the dark background around the original ShadowFox logo in the inbox, welcome, account setup, and About screens. No changes to your mail setup or home-screen app icon."
 }
