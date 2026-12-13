@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.mail",
-  "versionCode": 39050,
-  "versionName": "26.0-shadowfox-beta.3",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta3/ShadowFox-Mail-Android-26.0-beta3.apk",
-  "sha256": "2f67109fbe5c84debbe79ff7bb432c521dfabc5a08d407c8547c7611e2d39705",
-  "sizeBytes": 37274292,
-  "notes": "Adds Software update in Settings, with optional automatic checks and Android-approved installation. Existing inbox setup is unchanged."
+  "versionCode": 39051,
+  "versionName": "26.0-shadowfox-beta.4",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta4/ShadowFox-Mail-Android-26.0-beta4.apk",
+  "sha256": "71d74265471cf98a7ab66e34e265a10fdc926f8c553abe7d33fd773e037b03ba",
+  "sizeBytes": 37278444,
+  "notes": "Makes the inbox easier to scan, with a labeled Compose button, clearer unread indicators, and a tidier toolbar. Account and mail settings are unchanged."
 }
