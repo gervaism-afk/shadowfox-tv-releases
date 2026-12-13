@@ -1,0 +1,42 @@
+{
+  "versionName": "0.3.46",
+  "versionCode": 58,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.46.apk",
+  "sha256": "5911f831cb88454f1d0360dece2f7756650cf8b25e1b49b27fbbb85c95a0327c",
+  "sizeBytes": 13731816,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.46-source.zip",
+  "sourceArchiveSha256": "75368540a882bcd793ff68f4922fb2b2e9c83f45f724dfc6489031385d6c68fa",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": {
+    "tests": 357,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 171
+  },
+  "preservedRelease": "0.3.45 browsing navigation, Downloads, transfer engine, playback and Auto Volume",
+  "automatedChecks": [
+    "compact TV header and description bounds",
+    "full-description reader D-pad scrolling and Close focus",
+    "description focus restoration after closing",
+    "compact episode rows with separate side-by-side Download controls",
+    "phone description reader and independent Download touch actions",
+    "ten consecutive episode Play/Download remote routes with lazy scrolling",
+    "existing browsing, playback, download and document-copy regression suite"
+  ],
+  "physicalDeviceTested": false,
+  "physicalUsbTested": false,
+  "installedOnDevice": false,
+  "changedSourceFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/detail/DetailScaffold.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/detail/MovieDetailScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/seriesdetail/SeriesDetailScreen.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/detail/DetailNavigationTest.kt"
+  ],
+  "downloadsPlayerAccountStorageResourcesAndUpdaterPreserved": true
+}

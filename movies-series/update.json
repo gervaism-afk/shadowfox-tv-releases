@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 57,
-  "versionName": "0.3.45",
-  "sha256": "953df4e7ed67ab45a74bf4a25b24fb790e1b8be773c156d6eea587a9cd9db0c1",
+  "versionCode": 58,
+  "versionName": "0.3.46",
+  "sha256": "5911f831cb88454f1d0360dece2f7756650cf8b25e1b49b27fbbb85c95a0327c",
   "sizeBytes": 13731816,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.45.apk",
-  "notes": "Browsing polish: predictable section-tab navigation, TV Back returns to section tabs before leaving the library, and filter controls no longer skip sideways. Re-entering a visible title keeps the grid position. Movie Play/Resume comes first, and long detail action rows scroll into view on TV. Empty collections offer clear recovery actions. Downloads, playback, saved accounts and Auto Volume are retained."
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.46.apk",
+  "notes": "Compact movie and series information pages: smaller headers and typography, three-line descriptions with a full-text reader, slimmer episode rows with separate Download controls, and a shorter adaptive episode list. Series, season and individual episode downloads remain available. Remote navigation, phone touch, playback, existing Downloads and saved accounts are retained."
 }
