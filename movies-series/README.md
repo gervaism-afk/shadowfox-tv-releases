@@ -1,5 +1,5 @@
-# Movies & Series 0.3.47
+# Movies & Series 0.3.48
 
-Adds Ginette Gervais, Scentsy Consultant, with a scannable shop QR. The transparent advertisement appears on the right of the TV browsing header. Saved accounts, library, downloads and playback settings are retained.
+Matching slim Scentsy advertisement on Home, Movies and Series. The logo and QR background are transparent, the text sits close to the QR, and ad height is reduced to 56dp. Existing browsing, downloads, saved accounts and playback settings retained.
 
-15 targeted Home, TV return navigation, phone navigation and browsing tests passed. Signed with the original certificate. Installed on the TV; ad and QR verified on Home, Movies and Series.
+15 targeted navigation and phone-layout tests passed. Signed with the original certificate; installed and checked on the TV, including transparent QR scanning.
