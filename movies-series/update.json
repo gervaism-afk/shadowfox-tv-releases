@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 61,
-  "versionName": "0.3.49",
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.49.apk",
-  "sha256": "cdfbb459ce277da751c48519063ffd1307131f218ede25ab784d126a94db9160",
+  "versionCode": 62,
+  "versionName": "0.3.50",
+  "sha256": "4a3cf43d79173fc6ac54d716da2fcfb597688e564ca90e463c8b89dbff2925fc",
   "sizeBytes": 14399726,
-  "notes": "Uses the newly supplied Scentsy Fragrance Consultant logo on Home, Movies and Series. Wider wordmark layout, matching title, transparent QR and background, and compact 56dp height. Existing browsing, downloads, saved accounts and playback settings retained."
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.50.apk",
+  "notes": "On TV, the Scentsy banner sits lower, aligned with the main navigation. Settings is now a labeled tab immediately after Downloads, instead of a gear. The existing account data, playback, and updater settings are unchanged."
 }

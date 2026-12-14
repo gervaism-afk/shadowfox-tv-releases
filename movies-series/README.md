@@ -1,5 +1,5 @@
-# Movies & Series 0.3.49
+# Movies & Series 0.3.50
 
-Uses the newly supplied Scentsy Fragrance Consultant logo on Home, Movies and Series. Wider wordmark layout, matching title, transparent QR and background, and compact 56dp height. Existing browsing, downloads, saved accounts and playback settings retained.
+On TV, the Scentsy banner sits lower, aligned with the main navigation. Settings is now a labeled tab immediately after Downloads, instead of a gear. The existing account data, playback, and updater settings are unchanged.
 
-15 targeted navigation and phone-layout tests passed. Signed with the original certificate; visually checked in the TV emulator, including transparent QR scanning.
+16 targeted checks passed. Verified an in-place upgrade, the alignment and QR on Home, Movies and Series, and the new Settings tab with a TV remote on the emulator.
