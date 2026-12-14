@@ -1,5 +1,5 @@
-# Movies & Series 0.3.48
+# Movies & Series 0.3.49
 
-Matching slim Scentsy advertisement on Home, Movies and Series. The logo and QR background are transparent, the text sits close to the QR, and ad height is reduced to 56dp. Existing browsing, downloads, saved accounts and playback settings retained.
+Uses the newly supplied Scentsy Fragrance Consultant logo on Home, Movies and Series. Wider wordmark layout, matching title, transparent QR and background, and compact 56dp height. Existing browsing, downloads, saved accounts and playback settings retained.
 
-15 targeted navigation and phone-layout tests passed. Signed with the original certificate; installed and checked on the TV, including transparent QR scanning.
+15 targeted navigation and phone-layout tests passed. Signed with the original certificate; visually checked in the TV emulator, including transparent QR scanning.
