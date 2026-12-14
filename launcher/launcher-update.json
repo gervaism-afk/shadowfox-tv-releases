@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 82,
-  "versionName": "3.1.9",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.9/ShadowFoxTV-Launcher-Pro-3.1.9.apk",
-  "sha256": "9a7ccf99ef958d5cbc39dbe112db367c628d306185132699e8acf4809a84e391",
-  "notes": "Matching slim Scentsy advertisement with the original transparent logo, transparent QR background and tighter text-to-QR spacing. Ad height reduced to 56dp. Centered weather, fully transparent header, saved layout and wallpaper retained."
+  "versionCode": 83,
+  "versionName": "3.1.10",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.10/ShadowFoxTV-Launcher-Pro-3.1.10.apk",
+  "sha256": "5680ff6764198b6c5c53c8c07449640070c3cc22d2c9a3fe5fa7340a83ffa51f",
+  "notes": "Uses the newly supplied Scentsy Fragrance Consultant wordmark, with a wider logo layout and matching native text. Transparent background and QR, compact 56dp height and tight spacing retained. Centered weather, saved layout and wallpaper retained."
 }
