@@ -1,5 +1,5 @@
-# Launcher 3.1.8
+# Launcher 3.1.9
 
-Adds Ginette Gervais Scentsy advertisement and shop QR on Home. Weather is centered beneath the website, the header is fully transparent, and vertical spacing is smaller. Saved rows and wallpaper are retained.
+Matching slim Scentsy advertisement with the original transparent logo, transparent QR background and tighter text-to-QR spacing. Ad height reduced to 56dp. Centered weather, fully transparent header, saved layout and wallpaper retained.
 
-Signed TV and Fire TV packages verified. Installed and visually checked on the TV; QR decoded from its screen capture.
+Signed TV/Fire TV builds verified. Installed on TV; transparent QR decoded from actual screen capture.
