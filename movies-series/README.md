@@ -1,5 +1,5 @@
-# Movies & Series 0.3.50
+# Movies & Series 0.3.51
 
-On TV, the Scentsy banner sits lower, aligned with the main navigation. Settings is now a labeled tab immediately after Downloads, instead of a gear. The existing account data, playback, and updater settings are unchanged.
+Automatic VOD sign-in with Platinum Setup 1.2.3 for new accounts. Existing sign-ins are preserved. If verification fails, use manual sign-in.
 
-16 targeted checks passed. Verified an in-place upgrade, the alignment and QR on Home, Movies and Series, and the new Settings tab with a TV remote on the emulator.
+Update Platinum Setup first. Select Automatic setup, sign in and approve the assigned apps. Open Movies & Series. This update uses the separate Shadow Streams VOD login. It does not import the IPTV or VPN credentials.

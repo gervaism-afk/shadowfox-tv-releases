@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 62,
-  "versionName": "0.3.50",
-  "sha256": "4a3cf43d79173fc6ac54d716da2fcfb597688e564ca90e463c8b89dbff2925fc",
-  "sizeBytes": 14399726,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.50.apk",
-  "notes": "On TV, the Scentsy banner sits lower, aligned with the main navigation. Settings is now a labeled tab immediately after Downloads, instead of a gear. The existing account data, playback, and updater settings are unchanged."
+  "versionCode": 63,
+  "versionName": "0.3.51",
+  "sha256": "be08f048070f14ef8881f9b64034d2d2c167bb38778d7ccccdab2536f1618be0",
+  "sizeBytes": 14399778,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.51.apk",
+  "notes": "Automatic VOD sign-in with Platinum Setup 1.2.3 for new accounts. Existing sign-ins are preserved. If verification fails, use manual sign-in."
 }
