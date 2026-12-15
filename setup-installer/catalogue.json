@@ -33,12 +33,12 @@
       "id": "movies",
       "name": "Movies & Series",
       "packageName": "ca.shadowfoxtv.movieseries",
-      "versionCode": 62,
-      "version": "0.3.50",
+      "versionCode": 63,
+      "version": "0.3.51",
       "minSdk": 25,
-      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.50.apk",
-      "sha256": "4a3cf43d79173fc6ac54d716da2fcfb597688e564ca90e463c8b89dbff2925fc",
-      "size": 14399726,
+      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.51.apk",
+      "sha256": "be08f048070f14ef8881f9b64034d2d2c167bb38778d7ccccdab2536f1618be0",
+      "size": 14399778,
       "certificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90"
     },
     {
@@ -115,6 +115,6 @@
       "certificateSha256": "81ac0c7a6c557447a0123fa8d1b68fe5dcd1daa3ef7ca390f2c221bc819dddfd"
     }
   ],
-  "catalogueVersion": 29,
+  "catalogueVersion": 30,
   "minInstallerCode": 3
 }

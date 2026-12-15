@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43;
-    private static final int INSTALLER_CODE=8;
-    private static final String SETUP_VERSION="1.2.2";
+    private static final int INSTALLER_CODE=9;
+    private static final String SETUP_VERSION="1.2.3";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -56,6 +56,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs=getSharedPreferences("setup",MODE_PRIVATE);
+        try{autoClient.restore(new DeviceVault(this).read());signedIn=autoClient.session()!=null;}catch(Exception ignored){signedIn=false;}
         tv=getPackageManager().hasSystemFeature("android.software.leanback") || ((UiModeManager)getSystemService(UI_MODE_SERVICE)).getCurrentModeType()==4;
         fire=InstallPolicy.fireTv(Build.MANUFACTURER,Build.MODEL,getPackageManager().hasSystemFeature("amazon.hardware.fire_tv"));
         fire=prefs.getBoolean("fire",fire);
@@ -114,8 +115,8 @@ public final class MainActivity extends Activity {
         TextView eyebrow=text("S H A D O W F O X   T V",12,CYAN);titles.addView(eyebrow);
         TextView title=text("Platinum Setup",tv?30:27,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
         titles.addView(text("Your ShadowFox collection. One place.",tv?15:13,MUTED));content.addView(header);space(content,16);
-        device=text("",13,CYAN);content.addView(device);space(content,12);
-        content.addView(text("Install your ShadowFox collection",tv?20:21,WHITE));space(content,5);
+        Button automatic=button("Automatic setup",this::showAuto);content.addView(automatic);space(content,12);device=text("",13,CYAN);content.addView(device);space(content,12);
+        content.addView(text("Manual setup",tv?20:21,WHITE));space(content,5);
         content.addView(text("Android confirms each install. Existing accounts and settings stay in place.",tv?14:13,MUTED));space(content,14);
         cards=new LinearLayout(this);cards.setOrientation(1);content.addView(cards);drawCards();
         space(content,6);progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(CYAN));content.addView(progress,new LinearLayout.LayoutParams(-1,dp(5)));progress.setVisibility(View.GONE);
@@ -143,7 +144,7 @@ public final class MainActivity extends Activity {
             content.setPadding(dp(tv?44:22),dp(tv?24:30)+top,dp(tv?44:22),dp(28)+bottom);
             return insets;
         });
-        setContentView(scroll);scroll.requestApplyInsets();primary.requestFocus();
+        setContentView(scroll);scroll.requestApplyInsets();automatic.requestFocus();
     }
     private void drawCards(){
         String focused=null;for(Button b:appButtons)if(b.hasFocus())focused=(String)b.getTag();
@@ -261,6 +262,78 @@ public final class MainActivity extends Activity {
         primary.setText(complete==apps.size()?"All apps ready":"Install remaining");primary.setEnabled(!locked && complete<apps.size());mode.setEnabled(!locked);checkApps.setEnabled(!locked && !checkingCatalogue);
         checkSetup.setEnabled(!locked && !checkingSetup);updateSetup.setEnabled(!locked && !checkingSetup);
     }
+    private final AutoClient autoClient=ProvisionProvider.client;
+    private boolean signedIn;
+    private AssignedBatch assigned;
+    private void startAssigned(List<String> plan){
+        if(busy||beginQueued||destroyed)return;
+        assigned=new AssignedBatch(plan);
+        queueBegin(null,true);
+    }
+    private void showAuto(){
+        if(busy||beginQueued)return;
+        LinearLayout fields=new LinearLayout(this);
+        fields.setOrientation(1);
+        fields.setPadding(dp(22),dp(8),dp(22),dp(8));
+        EditText user=new EditText(this),pass=new EditText(this);
+        user.setHint("Setup username");pass.setHint("Setup password");
+        pass.setInputType(129);user.setInputType(1|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        user.setSaveEnabled(false);pass.setSaveEnabled(false);
+        fields.addView(user);fields.addView(pass);if(signedIn){user.setVisibility(View.GONE);pass.setVisibility(View.GONE);}
+        TextView msg=text("Sign in with your Setup account. Review assigned apps before installing. A new Movies & Series installation can sign in automatically.",15,MUTED);
+        fields.addView(msg);
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Automatic setup").setView(fields)
+            .setNegativeButton("Close",null).setPositiveButton(signedIn?"Refresh plan":"Sign in",null).create();
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.show();
+        Button submit=dialog.getButton(-1);
+        submit.setOnClickListener(v->{
+            String name=user.getText().toString().trim(),secret=pass.getText().toString();
+            if(!signedIn&&(name.isEmpty()||secret.isEmpty())){msg.setText("Enter both fields.");return;}
+            pass.setText("");submit.setEnabled(false);dialog.setCancelable(false);dialog.getButton(-2).setEnabled(false);
+            msg.setText("Checking your setup…");
+            final Map<String,String> titles=new HashMap<>();
+            for(JSONObject app:apps)titles.put(app.optString("id"),app.optString("name"));
+            new Thread(()->{
+                List<String> selection=null;
+                String result;boolean logged=signedIn;
+                try{
+                    DeviceVault vault=new DeviceVault(getApplicationContext());
+                    if(!logged){
+                        ProvisionProvider.enable(null);autoClient.login(name,secret);
+                        vault.save(autoClient.session());logged=true;
+                    }
+                    List<String> ids=autoClient.plan();
+                    StringBuilder summary=new StringBuilder("Assigned apps");
+                    for(String id:ids){
+                        String title=titles.get(id);
+                        if(title==null)throw new SecurityException();
+                        summary.append("\n• ").append(title);
+                    }
+                    result=summary.toString()+"\n\nAndroid will ask before installing. Movies & Series will try your assigned VOD login if no account is saved. Other apps may require manual sign-in."; selection=ids;
+                }catch(Exception e){
+                    result=e.getClass()==IOException.class&&e.getMessage()!=null?e.getMessage():"Could not load the app list. Check the internet connection and retry.";
+                    if(result.startsWith("Check the sign-in")){logged=false;new DeviceVault(getApplicationContext()).clear();autoClient.restore(null);ProvisionProvider.enable(null);}
+                }
+                final List<String> plan=selection;final boolean ok=logged;final String message=result;
+                runOnUiThread(()->{
+                    if(destroyed||!dialog.isShowing())return;
+                    signedIn=ok;
+                    if(plan!=null){
+                        dialog.dismiss();
+                        new AlertDialog.Builder(this).setTitle("Review installation").setMessage(message)
+                            .setPositiveButton("Install assigned apps",(d,w)->startAssigned(plan))
+                            .setNegativeButton("Cancel",null).show();
+                        return;
+                    }
+                    msg.setText(message);
+                    user.setVisibility(ok?View.GONE:View.VISIBLE);pass.setVisibility(ok?View.GONE:View.VISIBLE);
+                    submit.setText(ok?"Refresh plan":"Sign in");submit.setEnabled(true);
+                    dialog.setCancelable(true);dialog.getButton(-2).setEnabled(true);dialog.getButton(-2).requestFocus();
+                });
+            }).start();
+        });
+    }
     private void begin(int start,boolean sequence){
         if(busy||beginQueued)return;
         if(!sequence && ready(start)){launch(apps.get(start));return;}
@@ -275,6 +348,9 @@ public final class MainActivity extends Activity {
         if(!beginQueued)return;
         String packageName=pendingBeginPackage;boolean sequence=pendingBeginSequence;
         beginQueued=false;pendingBeginPackage=null;refresh();
+        if(assigned!=null&&!verified){
+            assigned=null;status.setText("Could not verify the app list. Retry Automatic setup.");return;
+        }
         if(verified){continueBegin(packageName,sequence);return;}
         new AlertDialog.Builder(this).setTitle("Couldn’t refresh app list")
             .setMessage("The latest app list could not be verified. Retry to check for current releases, or explicitly use your saved verified list, which may contain older versions.")
@@ -287,12 +363,33 @@ public final class MainActivity extends Activity {
         if(destroyed||busy)return;
         index=0;if(!sequence){index=-1;for(int i=0;i<apps.size();i++)if(packageName.equals(apps.get(i).optString("packageName"))){index=i;break;}}
         if(index<0){status.setText("This app is no longer in the current app list. Choose another app.");primary.requestFocus();return;}
+        if(assigned!=null){
+            List<String> available=new ArrayList<>();
+            for(JSONObject a:apps)available.add(a.optString("id"));
+            if(!assigned.covered(available)){assigned=null;status.setText("An assigned app is unavailable. Nothing installed.");return;}
+        }
         all=sequence;cancelled=false;next();
     }
     private void next(){
         if(destroyed)return;
-        if(all)while(index<apps.size() && ready(index))index++;
-        if(index>=apps.size()){finishWork("All apps are ready. Open your collection to finish setup.");return;}
+        if(all)while(index<apps.size() && ((assigned!=null&&!assigned.includes(apps.get(index).optString("id")))||ready(index)))index++;
+        if(index>=apps.size()){
+            boolean movies=assigned!=null&&assigned.includes("movies");
+            if(assigned!=null){
+                new DeviceVault(this).approve(assigned);
+                ProvisionProvider.enable(assigned);
+            }
+            finishWork(movies?"Assigned apps ready. Open Movies & Series to sign in.":assigned!=null?"Assigned apps are ready.":"All apps are ready. Open your collection to finish setup.");
+            if(movies && !isFinishing() && !destroyed){
+                for(JSONObject a:apps)if("movies".equals(a.optString("id"))){
+                    new AlertDialog.Builder(this).setTitle("Movies & Series is ready")
+                        .setMessage("Open it to use the assigned VOD login. Existing accounts stay unchanged.")
+                        .setPositiveButton("Open",(d,w)->launch(a)).setNegativeButton("Later",null).show();
+                    break;
+                }
+            }
+            return;
+        }
         JSONObject a=apps.get(index);
         if(Build.VERSION.SDK_INT<a.optInt("minSdk")){finishWork(a.optString("name")+" requires a newer Android version. Other supported apps can be installed individually.");return;}
         PackageInfo existing=installed(a);
@@ -335,7 +432,7 @@ public final class MainActivity extends Activity {
                 if(archive==null)throw new SecurityException("Downloaded APK cannot be read.");
                 InstallPolicy.verify(a.optString("packageName"),archive.packageName,a.optLong("versionCode"),code(archive),a.optString("certificateSha256"),signer(archive));
                 if(!partial.renameTo(current))throw new IOException("Could not prepare installation.");
-                handler.post(()->{if(!destroyed){if(cancelled)finishWork("Download cancelled. Select Install remaining to retry.");else install(a);}});
+                handler.post(()->{if(!destroyed){if(cancelled)finishWork("Download cancelled. Retry the same setup option.");else install(a);}});
             }catch(Exception e){partial.delete();handler.post(()->{if(!destroyed)finishWork(cancelled?"Download cancelled. Select Install remaining to retry.":"Could not install "+a.optString("name")+". "+safeMessage(e));});}
         });
     }
@@ -369,12 +466,12 @@ public final class MainActivity extends Activity {
         }
     }
     private String safeMessage(Exception e){String m=e.getMessage();return m==null?"Check your connection and retry.":m.replaceAll("https?://\\S+","download server");}
-    private void finishWork(String message){boolean wasSetup=updatingSetup;busy=false;waiting=false;permissionPending=false;all=false;updatingSetup=false;index=-1;progress.setVisibility(View.GONE);cancel.setVisibility(View.GONE);status.setText(message);if(deferredCatalogue!=null){applyCatalogue(deferredCatalogue);deferredCatalogue=null;catalogueStatus.setText(catalogueMessage);}refresh();if(wasSetup && updateSetup.getVisibility()==View.VISIBLE)updateSetup.requestFocus();else primary.requestFocus();}
+    private void finishWork(String message){assigned=null;boolean wasSetup=updatingSetup;busy=false;waiting=false;permissionPending=false;all=false;updatingSetup=false;index=-1;progress.setVisibility(View.GONE);cancel.setVisibility(View.GONE);status.setText(message);if(deferredCatalogue!=null){applyCatalogue(deferredCatalogue);deferredCatalogue=null;catalogueStatus.setText(catalogueMessage);}refresh();if(wasSetup && updateSetup.getVisibility()==View.VISIBLE)updateSetup.requestFocus();else primary.requestFocus();}
     private void launch(JSONObject a){Intent i=getPackageManager().getLeanbackLaunchIntentForPackage(a.optString("packageName"));if(i==null)i=getPackageManager().getLaunchIntentForPackage(a.optString("packageName"));if(i==null){status.setText("Install "+a.optString("name")+" first.");return;}try{startActivity(i);}catch(Exception e){status.setText("Could not open this app. Try opening it from your device's Apps screen.");}}
     private void openCollection(){String[] names=new String[apps.size()];for(int i=0;i<names.length;i++)names[i]=apps.get(i).optString("name");new AlertDialog.Builder(this).setTitle("Finish app setup").setItems(names,(d,w)->launch(apps.get(w))).setNegativeButton("Close",null).show();}
     private void openSettings(Intent i){try{startActivity(i);}catch(Exception e){try{startActivity(new Intent(Settings.ACTION_SETTINGS));}catch(Exception ignored){status.setText("Open device Settings to choose your home app.");}}}
     @Override protected void onResume(){super.onResume();if(primary!=null && !busy)refresh();}
-    @Override public void onBackPressed(){if(beginQueued){beginQueued=false;pendingBeginPackage=null;status.setText("Download cancelled. Your apps are unchanged.");refresh();return;}if(busy && !waiting && !permissionPending){new AlertDialog.Builder(this).setTitle("Cancel download?").setMessage("You can return and retry at any time.").setPositiveButton("Cancel download",(d,w)->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();}).setNegativeButton("Keep downloading",null).show();}else if(!busy)super.onBackPressed();}
+    @Override public void onBackPressed(){if(beginQueued){assigned=null;beginQueued=false;pendingBeginPackage=null;status.setText("Download cancelled. Your apps are unchanged.");refresh();return;}if(busy && !waiting && !permissionPending){new AlertDialog.Builder(this).setTitle("Cancel download?").setMessage("You can return and retry at any time.").setPositiveButton("Cancel download",(d,w)->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();}).setNegativeButton("Keep downloading",null).show();}else if(!busy)super.onBackPressed();}
     @Override protected void onDestroy(){destroyed=true;cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();worker.shutdownNow();catalogueWorker.shutdownNow();super.onDestroy();}
     private static String read(InputStream in)throws IOException{ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}
     private static String hex(byte[] bytes){StringBuilder b=new StringBuilder();for(byte v:bytes)b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();}
