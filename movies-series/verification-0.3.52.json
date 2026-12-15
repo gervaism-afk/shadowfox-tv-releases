@@ -1,0 +1,35 @@
+{
+  "versionName": "0.3.52",
+  "versionCode": 64,
+  "base": "0.3.51/code63",
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "certificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "sha256": "bd99fc30dc1284f0119fd0c616f986f93414961f37221821a4de6866530411f7",
+  "sizeBytes": 14399778,
+  "tests": {
+    "tests": 369,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintErrors": 0,
+  "changedBaselineFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/data/db/ChannelDao.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/settings/SettingsScreen.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/settings/SettingsViewModel.kt"
+  ],
+  "newTests": [
+    "app/src/test/java/nl/vanvrouwerff/iptv/data/db/ClearContinueWatchingTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/settings/ClearContinueWatchingControlTest.kt"
+  ],
+  "source": "C:\\Users\\mandy\\Documents\\Codex\\2026-11-17\\whe\\work\\movies-clear-continue-preview",
+  "published": false,
+  "installed": false,
+  "physicalDeviceTested": false,
+  "setupRefreshPreviewIncluded": false,
+  "apk": "ShadowFoxTV-Movies-Series-0.3.52.apk",
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.52-source.zip",
+  "sourceArchiveSha256": "4a4a805dd1c5ddc32dd9b50ea77ca9663e92837db6b2799954f7823166ec2de5",
+  "sourceAuditPassed": true
+}

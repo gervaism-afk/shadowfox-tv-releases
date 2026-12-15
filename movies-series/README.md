@@ -1,5 +1,5 @@
-# Movies & Series 0.3.51
+# Movies & Series 0.3.52
 
-Automatic VOD sign-in with Platinum Setup 1.2.3 for new accounts. Existing sign-ins are preserved. If verification fails, use manual sign-in.
+Adds Settings > Library > Clear Continue Watching with explicit confirmation. Clears only the confirmed profile's unfinished movie and episode resume points. Completed marks, other profiles, saved logins, downloads and watchlist are preserved. Separate Setup refresh preview is not included.
 
-Update Platinum Setup first. Select Automatic setup, sign in and approve the assigned apps. Open Movies & Series. This update uses the separate Shadow Streams VOD login. It does not import the IPTV or VPN credentials.
+369 tests passed with zero failures, errors or skips. Release lint has zero errors. TV D-pad tests cover opening, cancellation and explicit confirmation; profile-switch UI and synthetic database isolation tests pass. Original package and signing certificate verified for an in-place upgrade. No buyer-device operation, physical Tanix test or installation was performed.
