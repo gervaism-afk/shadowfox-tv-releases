@@ -82,12 +82,12 @@
       "id": "ultimate-file-manager",
       "name": "Ultimate File Manager Pro",
       "packageName": "za.kilowatch.ultimatefilemanager.foss",
-      "versionCode": 325,
-      "version": "2.3.1-FOSS",
+      "versionCode": 327,
+      "version": "2.3.2-FOSS",
       "minSdk": 26,
-      "url": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.1/tv-foss-release.apk",
-      "sha256": "f210dc4342b74fb8287531a9252193850dba16ee935d021dcd9fb4559303af6d",
-      "size": 347130567,
+      "url": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.2/tv-foss-release.apk",
+      "sha256": "9893c4760813cbcd755b5403e5e4e0de7197e4feeb599900757d7ecdf740659d",
+      "size": 347556390,
       "certificateSha256": "5d3b2554cafe814592f39196dd36e7e36313e6fa0f54019c89ac401665f4e53f"
     },
     {
@@ -115,6 +115,6 @@
       "certificateSha256": "81ac0c7a6c557447a0123fa8d1b68fe5dcd1daa3ef7ca390f2c221bc819dddfd"
     }
   ],
-  "catalogueVersion": 28,
+  "catalogueVersion": 29,
   "minInstallerCode": 3
 }
