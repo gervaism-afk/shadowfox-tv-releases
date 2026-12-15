@@ -1,0 +1,19 @@
+{
+  "file": "ShadowFox-TV-Platinum-Setup-1.2.4.apk",
+  "sha256": "2d48cd24444e3c1972e9b790089b8dac2e90669ea60c21b4f4d36512a66046e2",
+  "size": 1539880,
+  "version": "1.2.4",
+  "versionCode": 10,
+  "packageName": "com.shadowfox.setup",
+  "certificateSha256": "8e07a86501b08c7539a575377162184cb54b63db38c108c2ab74943f4e624859",
+  "catalogueRevision": 31,
+  "jvmAssertions": 38,
+  "nativeAssertions": 57,
+  "preferencesPreservedOnUpgrade": true,
+  "realBatchCancelledAndRetried": true,
+  "liveCatalogueSelectionVerified": true,
+  "finishSetupLaunchVerified": true,
+  "onlyDisposableEmulatorUsed": true,
+  "physicalDeviceTested": false,
+  "clientHandoffPreviewIncluded": false
+}

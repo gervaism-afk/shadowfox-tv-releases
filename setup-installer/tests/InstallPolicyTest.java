@@ -17,6 +17,10 @@ public class InstallPolicyTest {
         reject(()->InstallPolicy.verify("app","other",1,1,"abc","abc"));
         reject(()->InstallPolicy.verify("app","app",1,2,"abc","abc"));
         reject(()->InstallPolicy.verify("app","app",1,1,"abc","wrong"));
+        check(InstallPolicy.supported(24,24));
+        check(!InstallPolicy.supported(24,25));
+        check(InstallPolicy.supported(36,25));
+        check(!InstallPolicy.supported(36,0));
         System.out.println(count+" policy assertions passed");
     }
 }

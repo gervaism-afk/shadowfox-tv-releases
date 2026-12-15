@@ -1,3 +1,14 @@
+# ShadowFox Platinum Setup 1.2.4
+
+Install remaining, download status and Cancel now appear above the app cards. The batch button shows how many compatible apps remain. Manual batches skip apps requiring a newer Android version; explicit assigned plans reject unsupported apps before installing anything. Returning from Android installation or permission screens now recovers when the device omits its normal callback, using installed-package verification to distinguish completion from cancellation. Existing accounts, settings and installed compatible apps are preserved.
+
+The signed catalogue is revision 31 and includes Movies & Series 0.3.52. All nine approved sources were checked. The separate buyer-login handoff preview is excluded.
+
+Verification: 38 JVM policy/signature assertions; native Android catalogue (13), signer (8), Setup-update identity (26) and install-flow (10) assertions passed. A fresh Android TV emulator preserved synthetic Setup preferences across the 1.2.3 upgrade, fetched the live signed catalogue, retained the selected app through pre-install refresh, recovered from the real denied-permission screen, downloaded/verified/installed Movies & Series, stopped when Cleaner installation was cancelled, skipped the ready Movies app on retry, and completed Cleaner. Finish setup opened the installed Movies app. Final layout and recovery checks passed after moving batch controls above the cards; one D-pad Down reaches the visible batch action.
+
+Package com.shadowfox.setup, code 10, Android API 24+. Original certificate SHA-256: 8e07a86501b08c7539a575377162184cb54b63db38c108c2ab74943f4e624859. Android still asks the user to confirm each installation. Only the disposable emulator was used; no Tanix or buyer account was changed. Physical Fire TV behavior was not verified in this run.
+
+
 # ShadowFox TV Platinum Setup 1.2.2
 
 1.2.2 checks the latest signed app list before beginning downloads and keeps the selected package across list changes. Failed refreshes offer Retry, explicit saved-list use or Cancel. The Mail card title is ShadowFox Mail. The catalogue synchroniser covers all nine approved apps, including the official Mail feed and third-party TV/icon-pack releases.

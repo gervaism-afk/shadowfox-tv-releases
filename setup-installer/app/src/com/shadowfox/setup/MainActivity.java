@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43;
-    private static final int INSTALLER_CODE=9;
-    private static final String SETUP_VERSION="1.2.3";
+    private static final int INSTALLER_CODE=10;
+    private static final String SETUP_VERSION="1.2.4";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -40,6 +40,12 @@ public final class MainActivity extends Activity {
     private Button primary,cancel,mode,checkApps,checkSetup,updateSetup;
     private JSONObject availableSetup;
     private boolean checkingSetup,updatingSetup;
+    private boolean externalPaused;
+    private final Runnable recoverExternalReturn=()->{
+        if(this.destroyed || isFinishing())return;
+        if(this.waiting)onActivityResult(INSTALL,RESULT_CANCELED,null);
+        else if(this.permissionPending)onActivityResult(ALLOW,RESULT_CANCELED,null);
+    };
     private LinearLayout content,actions,cards;
     private Catalog catalogue,deferredCatalogue;
     private String catalogueBody,catalogueMessage="Saved app list";
@@ -118,11 +124,12 @@ public final class MainActivity extends Activity {
         Button automatic=button("Automatic setup",this::showAuto);content.addView(automatic);space(content,12);device=text("",13,CYAN);content.addView(device);space(content,12);
         content.addView(text("Manual setup",tv?20:21,WHITE));space(content,5);
         content.addView(text("Android confirms each install. Existing accounts and settings stay in place.",tv?14:13,MUTED));space(content,14);
-        cards=new LinearLayout(this);cards.setOrientation(1);content.addView(cards);drawCards();
         space(content,6);progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(CYAN));content.addView(progress,new LinearLayout.LayoutParams(-1,dp(5)));progress.setVisibility(View.GONE);
         status=text("Choose Install remaining, or install one app at a time.",14,MUTED);status.setPadding(0,dp(8),0,dp(9));status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(status);
         actions=row();primary=button("Install remaining",()->begin(0,true));actions.addView(primary,new LinearLayout.LayoutParams(0,dp(48),1));
         cancel=button("Cancel download",()->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();});cancel.setVisibility(View.GONE);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(48),1);cp.leftMargin=dp(8);actions.addView(cancel,cp);content.addView(actions);space(content,16);
+        cards=new LinearLayout(this);cards.setOrientation(1);content.addView(cards);drawCards();
+
         catalogueStatus=text(catalogueMessage,12,MUTED);content.addView(catalogueStatus);space(content,7);
         checkApps=button("Refresh app list",()->refreshCatalogue(true));content.addView(checkApps);space(content,16);
         content.addView(text("Setup updates",20,WHITE));space(content,5);
@@ -249,17 +256,18 @@ public final class MainActivity extends Activity {
     }
     private long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
     private PackageInfo installed(JSONObject a) {try{return AppSigners.installed(getPackageManager(),a.optString("packageName"));}catch(Exception e){return null;}}
+    private boolean supported(int i){return InstallPolicy.supported(Build.VERSION.SDK_INT,apps.get(i).optInt("minSdk"));}
     private boolean ready(int i){try{JSONObject a=apps.get(i);PackageInfo p=installed(a);return p!=null && InstallPolicy.satisfied(code(p),a.optLong("versionCode"),a.optString("certificateSha256").equals(signer(p)));}catch(Exception e){return false;}}
     private void refresh(){
         device.setText((fire?"FIRE TV EDITION":tv?"ANDROID / GOOGLE TV":"PHONE / TABLET")+"   ·   "+Build.MODEL+"   ·   Android "+Build.VERSION.RELEASE);
-        boolean locked=busy||beginQueued;int complete=0;
+        boolean locked=busy||beginQueued;int complete=0,eligible=0;
         for(int i=0;i<apps.size();i++) {
-            JSONObject a=apps.get(i);boolean ok=ready(i);if(ok)complete++;
+            JSONObject a=apps.get(i);boolean ok=ready(i);if(supported(i)){eligible++;if(ok)complete++;}
             PackageInfo p=installed(a);boolean supported=Build.VERSION.SDK_INT>=a.optInt("minSdk");
             states.get(i).setText(ok?"Ready · installed "+p.versionName:!supported?"Requires Android "+(a.optInt("minSdk")==25?"7.1":"7.0"):"v"+a.optString("version")+" · "+(p==null?"Not installed":"Update available"));
             appButtons.get(i).setText(ok?"Open":"Install");appButtons.get(i).setEnabled(!locked && supported);
         }
-        primary.setText(complete==apps.size()?"All apps ready":"Install remaining");primary.setEnabled(!locked && complete<apps.size());mode.setEnabled(!locked);checkApps.setEnabled(!locked && !checkingCatalogue);
+        primary.setText(complete==eligible?(eligible==apps.size()?"All apps ready":"Compatible apps ready"):"Install remaining ("+(eligible-complete)+")");primary.setEnabled(!locked && complete<eligible);mode.setEnabled(!locked);checkApps.setEnabled(!locked && !checkingCatalogue);
         checkSetup.setEnabled(!locked && !checkingSetup);updateSetup.setEnabled(!locked && !checkingSetup);
     }
     private final AutoClient autoClient=ProvisionProvider.client;
@@ -367,19 +375,21 @@ public final class MainActivity extends Activity {
             List<String> available=new ArrayList<>();
             for(JSONObject a:apps)available.add(a.optString("id"));
             if(!assigned.covered(available)){assigned=null;status.setText("An assigned app is unavailable. Nothing installed.");return;}
+            for(JSONObject a:apps)if(assigned.includes(a.optString("id")) && !InstallPolicy.supported(Build.VERSION.SDK_INT,a.optInt("minSdk"))){assigned=null;status.setText("An assigned app requires a newer Android version. Nothing installed. Contact support or install compatible apps individually.");return;}
         }
         all=sequence;cancelled=false;next();
     }
+    private boolean hasUnsupportedApps(){for(int n=0;n<apps.size();n++)if(!supported(n))return true;return false;}
     private void next(){
         if(destroyed)return;
-        if(all)while(index<apps.size() && ((assigned!=null&&!assigned.includes(apps.get(index).optString("id")))||ready(index)))index++;
+        if(all)while(index<apps.size() && ((assigned==null&&!supported(index))||(assigned!=null&&!assigned.includes(apps.get(index).optString("id")))||ready(index)))index++;
         if(index>=apps.size()){
             boolean movies=assigned!=null&&assigned.includes("movies");
             if(assigned!=null){
                 new DeviceVault(this).approve(assigned);
                 ProvisionProvider.enable(assigned);
             }
-            finishWork(movies?"Assigned apps ready. Open Movies & Series to sign in.":assigned!=null?"Assigned apps are ready.":"All apps are ready. Open your collection to finish setup.");
+            finishWork(movies?"Assigned apps ready. Open Movies & Series to sign in.":assigned!=null?"Assigned apps are ready.":(hasUnsupportedApps()?"Compatible apps are ready. Apps needing a newer Android version were skipped. Open your collection to finish setup.":"All apps are ready. Open your collection to finish setup."));
             if(movies && !isFinishing() && !destroyed){
                 for(JSONObject a:apps)if("movies".equals(a.optString("id"))){
                     new AlertDialog.Builder(this).setTitle("Movies & Series is ready")
@@ -470,9 +480,21 @@ public final class MainActivity extends Activity {
     private void launch(JSONObject a){Intent i=getPackageManager().getLeanbackLaunchIntentForPackage(a.optString("packageName"));if(i==null)i=getPackageManager().getLaunchIntentForPackage(a.optString("packageName"));if(i==null){status.setText("Install "+a.optString("name")+" first.");return;}try{startActivity(i);}catch(Exception e){status.setText("Could not open this app. Try opening it from your device's Apps screen.");}}
     private void openCollection(){String[] names=new String[apps.size()];for(int i=0;i<names.length;i++)names[i]=apps.get(i).optString("name");new AlertDialog.Builder(this).setTitle("Finish app setup").setItems(names,(d,w)->launch(apps.get(w))).setNegativeButton("Close",null).show();}
     private void openSettings(Intent i){try{startActivity(i);}catch(Exception e){try{startActivity(new Intent(Settings.ACTION_SETTINGS));}catch(Exception ignored){status.setText("Open device Settings to choose your home app.");}}}
-    @Override protected void onResume(){super.onResume();if(primary!=null && !busy)refresh();}
+    @Override protected void onPause(){
+        if(waiting || permissionPending)externalPaused=true;
+        super.onPause();
+    }
+    @Override protected void onResume(){
+        super.onResume();
+        if(primary!=null && !busy)refresh();
+        if(externalPaused){
+            externalPaused=false;
+            handler.removeCallbacks(recoverExternalReturn);
+            if(waiting || permissionPending)handler.postDelayed(recoverExternalReturn,500);
+        }
+    }
     @Override public void onBackPressed(){if(beginQueued){assigned=null;beginQueued=false;pendingBeginPackage=null;status.setText("Download cancelled. Your apps are unchanged.");refresh();return;}if(busy && !waiting && !permissionPending){new AlertDialog.Builder(this).setTitle("Cancel download?").setMessage("You can return and retry at any time.").setPositiveButton("Cancel download",(d,w)->{cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();}).setNegativeButton("Keep downloading",null).show();}else if(!busy)super.onBackPressed();}
-    @Override protected void onDestroy(){destroyed=true;cancelled=true;HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();worker.shutdownNow();catalogueWorker.shutdownNow();super.onDestroy();}
+    @Override protected void onDestroy(){destroyed=true;cancelled=true;handler.removeCallbacks(recoverExternalReturn);HttpURLConnection c=activeConnection;if(c!=null)c.disconnect();worker.shutdownNow();catalogueWorker.shutdownNow();super.onDestroy();}
     private static String read(InputStream in)throws IOException{ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}
     private static String hex(byte[] bytes){StringBuilder b=new StringBuilder();for(byte v:bytes)b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();}
 }
