@@ -1,4 +1,4 @@
-"""Synchronise only approved ShadowFox catalogue entries from their official published releases. Mail follows its official feed, including current beta releases.
+"""Synchronise only approved ShadowFox catalogue entries from their official published releases.
 Use --apply for a reviewed local update; --publish also fast-forwards and pushes the signed list.
 Requires gh, Android build tools, the ORIGINAL private Setup key via SETUP_SIGNING_DIR.
 """
@@ -10,7 +10,7 @@ SDK=Path(os.environ.get('ANDROID_HOME',str(Path(os.environ.get('LOCALAPPDATA',''
 JAVA=Path(os.environ.get('JAVA_HOME','C:/Program Files/Android/Android Studio/jbr'))/'bin'
 EXE='.exe' if os.name=='nt' else '';TOOLS=SDK/'build-tools/35.0.0'
 ARMOURY_URL='https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk'
-APP_IDS={'launcher','player','movies','cleaner','vpn','armoury','projectivy-icons','ultimate-file-manager','shadowfox-mail'}
+APP_IDS={'launcher','player','movies','cleaner','vpn','armoury','projectivy-icons','ultimate-file-manager'}
 EXTERNAL_RELEASES={'projectivy-icons':('SicMundus86/ProjectivyIconPack',r'Projectivy_Icon_Pack_(\d+\.\d+\.\d+)\.apk'),'ultimate-file-manager':('Kilowatch/ultimate-file-manager-pro','tv-foss-release.apk')}
 TRACKED=['catalogue.json','catalogue.sig','app/assets/apps.json']
 def run(args,cwd=ROOT):
@@ -81,7 +81,7 @@ def main():
  ensure_coverage(items)
  releases=api('repos/'+REPO+'/releases?per_page=100');cleaner=api('repos/gervaism-afk/ShadowFox-TV---Fast-Task-Killer/releases?per_page=100')
  candidates={}
- for ident,path in [('launcher','launcher/launcher-update.json'),('movies','movies-series/update.json'),('shadowfox-mail','mail/mail-update.json')]:
+ for ident,path in [('launcher','launcher/launcher-update.json'),('movies','movies-series/update.json')]:
   f=feed(path);a=items[ident]
   if f['packageName']!=a['packageName'] or int(f['versionCode'])<a['versionCode']:raise RuntimeError('Official feed identity changed or version regressed')
   if int(f['versionCode'])==a['versionCode']:
