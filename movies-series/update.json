@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 64,
-  "versionName": "0.3.52",
-  "sha256": "bd99fc30dc1284f0119fd0c616f986f93414961f37221821a4de6866530411f7",
-  "sizeBytes": 14399778,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.52.apk",
-  "notes": "Adds Settings > Library > Clear Continue Watching with explicit confirmation. Clears only the confirmed profile's unfinished movie and episode resume points. Completed marks, other profiles, saved logins, downloads and watchlist are preserved. Separate Setup refresh preview is not included."
+  "versionCode": 66,
+  "versionName": "0.3.54",
+  "sha256": "d85d40f2d7bced2a42dfe7c35652e5f20cc1cd8ceb56ffbb0a821f6141695e13",
+  "sizeBytes": 14399774,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.54.apk",
+  "notes": "Add multiple providers under Settings > Account > Add provider. Movies and series from all saved sources share one library and play from their own provider. Your existing account and watch progress are preserved."
 }

@@ -1,0 +1,25 @@
+{
+  "versionName": "0.3.54",
+  "versionCode": 66,
+  "tests": {
+    "tests": 375,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "lintErrors": 0,
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "apkSha256": "d85d40f2d7bced2a42dfe7c35652e5f20cc1cd8ceb56ffbb0a821f6141695e13",
+  "sourceArchiveSha256": "c8f6ccc22db025daf216a5ab436f843a5a94552a948c6cd49a741091b206a955",
+  "baselineApkSha256": "bd99fc30dc1284f0119fd0c616f986f93414961f37221821a4de6866530411f7",
+  "physicalDeviceTested": false,
+  "checked": [
+    "five providers in one combined library",
+    "same ID on multiple providers",
+    "title resolves to the correct provider",
+    "original watch progress retained",
+    "invalid or empty source leaves library intact",
+    "removing one source retains others",
+    "Platinum Setup handoff excluded"
+  ]
+}
