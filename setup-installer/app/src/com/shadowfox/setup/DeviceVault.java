@@ -34,5 +34,5 @@ final class DeviceVault {
         java.util.Set<String> saved=prefs.getStringSet("approved",null);
         return saved==null?null:new AssignedBatch(new java.util.ArrayList<>(saved));
     }
-    void clear(){prefs.edit().clear().apply();}
+    boolean clear(){return prefs.edit().clear().commit();}
 }

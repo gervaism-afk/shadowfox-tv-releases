@@ -22,9 +22,9 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
-    private static final int INSTALL=42, ALLOW=43;
-    private static final int INSTALLER_CODE=10;
-    private static final String SETUP_VERSION="1.2.4";
+    private static final int INSTALL=42, ALLOW=43, HANDOFF=44;
+    private static final int INSTALLER_CODE=11;
+    private static final String SETUP_VERSION="1.2.5";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -37,7 +37,7 @@ public final class MainActivity extends Activity {
     private final ArrayList<Button> appButtons=new ArrayList<>();
     private TextView status,device,catalogueStatus,setupStatus;
     private ProgressBar progress;
-    private Button primary,cancel,mode,checkApps,checkSetup,updateSetup;
+    private Button primary,cancel,mode,checkApps,checkSetup,updateSetup,clientLogin;
     private JSONObject availableSetup;
     private boolean checkingSetup,updatingSetup;
     private boolean externalPaused;
@@ -155,7 +155,8 @@ public final class MainActivity extends Activity {
     }
     private void drawCards(){
         String focused=null;for(Button b:appButtons)if(b.hasFocus())focused=(String)b.getTag();
-        cards.removeAllViews();states.clear();appButtons.clear();
+        if(clientLogin!=null && clientLogin.hasFocus())focused="client-login";
+        clientLogin=null;cards.removeAllViews();states.clear();appButtons.clear();
         for(int i=0;i<apps.size();i++) {
             final int n=i;JSONObject a=apps.get(i);LinearLayout card=row();card.setPadding(dp(15),dp(8),dp(12),dp(8));card.setBackground(panel(0xff1c2b40,0xff101b2b,0xff2e415a));
             int iconId=getResources().getIdentifier("collection_"+a.optString("id").replace('-','_'),"drawable",getPackageName());
@@ -164,8 +165,15 @@ public final class MainActivity extends Activity {
             LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(a.optString("name"),tv?17:16,WHITE);name.setTypeface(Typeface.DEFAULT,Typeface.BOLD);labels.addView(name);
             TextView detail=text("",12,MUTED);labels.addView(detail);states.add(detail);card.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
             Button install=button("Install",()->begin(n,false));install.setTag(a.optString("packageName"));appButtons.add(install);card.addView(install,new LinearLayout.LayoutParams(dp(tv?122:95),dp(46)));
+            if ("movies".equals(a.optString("id"))) {
+                Button refreshLogin=button("Refresh client login",()->openClientHandoff(a));clientLogin=refreshLogin;
+                refreshLogin.setContentDescription("Refresh Movies & Series client login");
+                LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(dp(tv?164:134),dp(46));
+                rp.leftMargin=dp(8);card.addView(refreshLogin,rp);
+            }
             cards.addView(card,new LinearLayout.LayoutParams(-1,-2));space(cards,7);
             if(a.optString("packageName").equals(focused))install.requestFocus();
+            else if("client-login".equals(focused) && "movies".equals(a.optString("id")))clientLogin.requestFocus();
         }
     }
     private void refreshCatalogue(boolean manual){
@@ -269,6 +277,7 @@ public final class MainActivity extends Activity {
         }
         primary.setText(complete==eligible?(eligible==apps.size()?"All apps ready":"Compatible apps ready"):"Install remaining ("+(eligible-complete)+")");primary.setEnabled(!locked && complete<eligible);mode.setEnabled(!locked);checkApps.setEnabled(!locked && !checkingCatalogue);
         checkSetup.setEnabled(!locked && !checkingSetup);updateSetup.setEnabled(!locked && !checkingSetup);
+        if(clientLogin!=null)clientLogin.setEnabled(!locked);
     }
     private final AutoClient autoClient=ProvisionProvider.client;
     private boolean signedIn;
@@ -291,7 +300,8 @@ public final class MainActivity extends Activity {
         TextView msg=text("Sign in with your Setup account. Review assigned apps before installing. A new Movies & Series installation can sign in automatically.",15,MUTED);
         fields.addView(msg);
         AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Automatic setup").setView(fields)
-            .setNegativeButton("Close",null).setPositiveButton(signedIn?"Refresh plan":"Sign in",null).create();
+            .setNegativeButton("Close",null).setPositiveButton(signedIn?"Refresh plan":"Sign in",null)
+            .setNeutralButton(signedIn?"Switch client profile":null,(d,which)->confirmClientSwitch()).create();
         dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         dialog.show();
         Button submit=dialog.getButton(-1);
@@ -299,6 +309,7 @@ public final class MainActivity extends Activity {
             String name=user.getText().toString().trim(),secret=pass.getText().toString();
             if(!signedIn&&(name.isEmpty()||secret.isEmpty())){msg.setText("Enter both fields.");return;}
             pass.setText("");submit.setEnabled(false);dialog.setCancelable(false);dialog.getButton(-2).setEnabled(false);
+            if(dialog.getButton(-3)!=null)dialog.getButton(-3).setEnabled(false);
             msg.setText("Checking your setup…");
             final Map<String,String> titles=new HashMap<>();
             for(JSONObject app:apps)titles.put(app.optString("id"),app.optString("name"));
@@ -337,10 +348,29 @@ public final class MainActivity extends Activity {
                     msg.setText(message);
                     user.setVisibility(ok?View.GONE:View.VISIBLE);pass.setVisibility(ok?View.GONE:View.VISIBLE);
                     submit.setText(ok?"Refresh plan":"Sign in");submit.setEnabled(true);
+                    if(dialog.getButton(-3)!=null){dialog.getButton(-3).setEnabled(ok);dialog.getButton(-3).setVisibility(ok?View.VISIBLE:View.GONE);}
                     dialog.setCancelable(true);dialog.getButton(-2).setEnabled(true);dialog.getButton(-2).requestFocus();
                 });
             }).start();
         });
+    }
+    private void confirmClientSwitch(){
+        if(busy||beginQueued||destroyed||!signedIn)return;
+        AlertDialog confirmation=new AlertDialog.Builder(this).setTitle("Switch client profile?")
+            .setMessage("This signs out of Platinum Setup on this TV. It does not remove or replace logins in Movies & Series, Platinum Player or VPN. The previous profile may still list this TV until you revoke it in the portal.")
+            .setNegativeButton("Keep current profile",null)
+            .setPositiveButton("Switch Setup profile",(d,which)->{
+                if(busy||beginQueued||destroyed||!signedIn)return;
+                ProvisionProvider.enable(null);
+                autoClient.restore(null);
+                signedIn=false;
+                if(!new DeviceVault(this).clear()){
+                    status.setText("Could not remove the saved Setup sign-in. Restart Setup and retry.");
+                    return;
+                }
+                showAuto();
+            }).show();
+        confirmation.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
     }
     private void begin(int start,boolean sequence){
         if(busy||beginQueued)return;
@@ -467,6 +497,13 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==HANDOFF){
+            status.setText(result==RESULT_OK?"Client login refreshed and VOD library reloaded."
+                :result==RESULT_FIRST_USER?"Client login saved, but the VOD library refresh failed."
+                :result==RESULT_FIRST_USER+1?"Could not verify the assigned VOD login. The saved login was not changed."
+                :"Client login refresh cancelled.");
+            return;
+        }
         if(request==ALLOW && permissionPending){permissionPending=false;busy=false;if(Build.VERSION.SDK_INT<26 || getPackageManager().canRequestPackageInstalls()){if(updatingSetup)requestSetupUpdate();else next();}else finishWork("Installation permission was not enabled. Retry when ready.");}
         if(request==INSTALL && waiting){waiting=false;prefs.edit().remove("pendingPackage").apply();
             revokeUriPermission(APK,Intent.FLAG_GRANT_READ_URI_PERMISSION);current.delete();
@@ -477,6 +514,28 @@ public final class MainActivity extends Activity {
     }
     private String safeMessage(Exception e){String m=e.getMessage();return m==null?"Check your connection and retry.":m.replaceAll("https?://\\S+","download server");}
     private void finishWork(String message){assigned=null;boolean wasSetup=updatingSetup;busy=false;waiting=false;permissionPending=false;all=false;updatingSetup=false;index=-1;progress.setVisibility(View.GONE);cancel.setVisibility(View.GONE);status.setText(message);if(deferredCatalogue!=null){applyCatalogue(deferredCatalogue);deferredCatalogue=null;catalogueStatus.setText(catalogueMessage);}refresh();if(wasSetup && updateSetup.getVisibility()==View.VISIBLE)updateSetup.requestFocus();else primary.requestFocus();}
+    private void openClientHandoff(JSONObject app) {
+        if (busy || beginQueued || destroyed) return;
+        AssignedBatch approved = new DeviceVault(this).approved();
+        if (!signedIn || approved == null || !approved.includes("movies")) {
+            status.setText("Approve Movies & Series under Automatic setup first.");
+            showAuto();
+            return;
+        }
+        final String packageName = app.optString("packageName");
+        try {
+            PackageInfo local = installed(app);
+            if (local == null || !app.optString("certificateSha256").equals(signer(local))) {
+                status.setText("Install the verified Movies & Series app before refreshing its login.");
+                return;
+            }
+            Intent request = new Intent().setClassName(packageName,
+                "nl.vanvrouwerff.iptv.ui.settings.ClientHandoffActivity");
+            startActivityForResult(request,HANDOFF);
+        } catch(Exception e) {
+            status.setText("This Movies & Series version does not support refreshing a client login.");
+        }
+    }
     private void launch(JSONObject a){Intent i=getPackageManager().getLeanbackLaunchIntentForPackage(a.optString("packageName"));if(i==null)i=getPackageManager().getLaunchIntentForPackage(a.optString("packageName"));if(i==null){status.setText("Install "+a.optString("name")+" first.");return;}try{startActivity(i);}catch(Exception e){status.setText("Could not open this app. Try opening it from your device's Apps screen.");}}
     private void openCollection(){String[] names=new String[apps.size()];for(int i=0;i<names.length;i++)names[i]=apps.get(i).optString("name");new AlertDialog.Builder(this).setTitle("Finish app setup").setItems(names,(d,w)->launch(apps.get(w))).setNegativeButton("Close",null).show();}
     private void openSettings(Intent i){try{startActivity(i);}catch(Exception e){try{startActivity(new Intent(Settings.ACTION_SETTINGS));}catch(Exception ignored){status.setText("Open device Settings to choose your home app.");}}}

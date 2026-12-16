@@ -22,7 +22,9 @@ class ReleaseSelection(unittest.TestCase):
  def test_all_entries_have_sources(self):
   sync.ensure_coverage(sync.APP_IDS)
   with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS|{'unknown-app'})
-  with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS-{'shadowfox-mail'})
+  with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS-{'movies'})
+ def test_mail_stays_out_of_the_installer(self):
+  self.assertNotIn('shadowfox-mail',sync.APP_IDS)
  def test_file_manager_selects_only_tv_apk(self):
   releases=[dict(draft=False,prerelease=False,tag_name='v2.3.1',assets=[dict(name='tv-foss-release.apk'),dict(name='ufm-windows-portable.exe')]),dict(draft=False,prerelease=True,tag_name='v3.0.0',assets=[dict(name='tv-foss-release.apk')])]
   selected=sync.tagged(releases,'tv-foss-release.apk');self.assertEqual(selected[0],(2,3,1));self.assertEqual(selected[1]['name'],'tv-foss-release.apk')

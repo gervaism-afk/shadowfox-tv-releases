@@ -1,0 +1,20 @@
+{
+  "version": "1.2.5",
+  "versionCode": 11,
+  "packageName": "com.shadowfox.setup",
+  "sha256": "c93b6940e9bd1c7b5c6824faebea6454d17d88c5022089f58c6dad19520b4eed",
+  "size": 1543976,
+  "certificateSha256": "8e07a86501b08c7539a575377162184cb54b63db38c108c2ab74943f4e624859",
+  "moviesVersion": "0.3.55",
+  "moviesSha256": "4198a90e93ff5a41cb23bcb0a209c04ed88ee82f8f5e3b00aa4bd1748a270f0b",
+  "catalogueVersion": 34,
+  "jvmPolicyAssertions": 38,
+  "catalogueMaintenanceTests": 9,
+  "signedHandoffAssertions": 12,
+  "setupSwitchAssertions": 10,
+  "physicalDeviceTested": false,
+  "buyerDeviceTouched": false,
+  "liveCustomerCredentialsUsed": false,
+  "sourceArchiveSha256": "39d534434afc0120b6a96998f58e2cc05f71224c02afbe6efb56f63de2684868",
+  "sourceArchive": "ShadowFox-TV-Platinum-Setup-1.2.5-source.zip"
+}

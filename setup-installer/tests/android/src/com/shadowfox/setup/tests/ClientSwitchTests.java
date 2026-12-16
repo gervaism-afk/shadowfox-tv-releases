@@ -1,0 +1,25 @@
+package com.shadowfox.setup.tests;
+import android.app.*;import android.content.*;import android.graphics.Rect;import android.os.*;import android.view.*;import android.view.accessibility.AccessibilityNodeInfo;import java.lang.reflect.*;import java.util.*;import com.shadowfox.setup.MainActivity;
+public final class ClientSwitchTests extends Instrumentation {
+ MainActivity screen;Object vault,auto,batch;Class<?> vaultType,provider;int count;Throwable error;
+ void check(boolean yes,String why){if(!yes)throw new AssertionError(why);count++;}
+ Object invoke(Object target,String name,Class<?>[] types,Object...args)throws Exception{Method m=target.getClass().getDeclaredMethod(name,types);m.setAccessible(true);return m.invoke(target,args);}
+ Object field(Class<?> type,Object target,String name)throws Exception{Field f=type.getDeclaredField(name);f.setAccessible(true);return f.get(target);}
+ void main(Runnable work)throws Exception{error=null;runOnMainSync(()->{try{work.run();}catch(Throwable e){error=e;}});if(error!=null)throw new Exception(error);}
+ void confirm()throws Exception{main(()->{try{invoke(screen,"showAuto",new Class<?>[]{});}catch(Exception e){throw new RuntimeException(e);}});Thread.sleep(300);node("Switch client profile").performAction(AccessibilityNodeInfo.ACTION_CLICK);Thread.sleep(500);waitForIdleSync();}
+ AccessibilityNodeInfo node(String text)throws Exception{for(int i=0;i<10;i++){AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();if(root!=null){List<AccessibilityNodeInfo> found=root.findAccessibilityNodeInfosByText(text);for(AccessibilityNodeInfo n:found)if(text.equalsIgnoreCase(String.valueOf(n.getText())))return n;}Thread.sleep(200);}throw new AssertionError("Missing control: "+text);}
+ public void onCreate(Bundle args){super.onCreate(args);start();}
+ public void onStart(){Bundle result=new Bundle();try{
+ screen=(MainActivity)startActivitySync(new Intent().setClassName("com.shadowfox.setup","com.shadowfox.setup.MainActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+ vaultType=Class.forName("com.shadowfox.setup.DeviceVault");Constructor<?> ctor=vaultType.getDeclaredConstructor(Context.class);ctor.setAccessible(true);vault=ctor.newInstance(screen);
+ Class<?> batchType=Class.forName("com.shadowfox.setup.AssignedBatch");Constructor<?> bc=batchType.getDeclaredConstructor(List.class);bc.setAccessible(true);batch=bc.newInstance(Arrays.asList("movies"));provider=Class.forName("com.shadowfox.setup.ProvisionProvider");auto=field(provider,null,"client");
+ invoke(vault,"save",new Class<?>[]{String.class},"fixture-switch-only");invoke(vault,"approve",new Class<?>[]{batchType},batch);invoke(auto,"restore",new Class<?>[]{String.class},"fixture-switch-only");Method enable=provider.getDeclaredMethod("enable",batchType);enable.setAccessible(true);enable.invoke(null,batch);
+ Field signed=MainActivity.class.getDeclaredField("signedIn");signed.setAccessible(true);main(()->{try{signed.set(screen,true);screen.getSharedPreferences("setup",0).edit().putString("fixture_switch_sentinel","keep").commit();}catch(Exception e){throw new RuntimeException(e);}});
+ confirm();check(node("Keep current profile").isFocused(),"Keep profile must be safe remote focus");sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_CENTER);Thread.sleep(300);waitForIdleSync();
+ check("fixture-switch-only".equals(invoke(vault,"read",new Class<?>[]{})),"Cancel preserves Setup token");check(invoke(vault,"approved",new Class<?>[]{})!=null,"Cancel preserves approvals");check("fixture-switch-only".equals(invoke(auto,"session",new Class<?>[]{})),"Cancel preserves current session");
+ confirm();AccessibilityNodeInfo keep=node("Keep current profile"),change=node("Switch Setup profile");Rect a=new Rect(),b=new Rect();keep.getBoundsInScreen(a);change.getBoundsInScreen(b);sendKeyDownUpSync(b.centerX()<a.centerX()?KeyEvent.KEYCODE_DPAD_LEFT:KeyEvent.KEYCODE_DPAD_RIGHT);check(node("Switch Setup profile").isFocused(),"Remote can select explicit switch");sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_CENTER);Thread.sleep(500);waitForIdleSync();
+ check(!(Boolean)signed.get(screen),"Switch signs out Setup");check(invoke(vault,"read",new Class<?>[]{})==null && invoke(vault,"approved",new Class<?>[]{})==null,"Switch removes only saved Setup association and approvals");check(invoke(auto,"session",new Class<?>[]{})==null && field(provider,null,"enabled")==null,"Switch closes old provisioning session");check("keep".equals(screen.getSharedPreferences("setup",0).getString("fixture_switch_sentinel","")),"Other Setup settings are preserved");check(node("Automatic setup")!=null,"Fresh sign-in is offered");
+ screen.getSharedPreferences("setup",0).edit().remove("fixture_switch_sentinel").apply();sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
+ result.putString("stream",count+" Setup-only customer switch, cancellation, focus and preservation assertions passed\n");finish(Activity.RESULT_OK,result);
+ }catch(Throwable e){result.putString("stream","FAIL: "+e);finish(Activity.RESULT_CANCELED,result);}}
+}

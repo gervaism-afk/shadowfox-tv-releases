@@ -1,3 +1,15 @@
+# ShadowFox TV Platinum Setup 1.2.5
+
+Automatic setup uses the customer’s separate Setup account from the private panel. Review the assigned apps, then confirm Android’s installation prompts. A fresh Movies & Series setup verifies and imports its assigned VOD login. On an existing installation, choose **Refresh client login** on the Movies card and confirm **Verify and replace**. A failed account check keeps the saved login. The result distinguishes a saved login with failed library refresh from a complete successful refresh.
+
+**Automatic setup > Switch client profile** offers an explicit confirmation before removing this device’s local Setup association. It preserves installed app accounts and other Setup preferences. Sign into the next customer, review their assigned plan, and use the Movies login-refresh control to confirm an existing-account replacement. The old server-side device association is not revoked automatically; manage that in the panel. Player and VPN sign-in remain manual.
+
+The approved app list has eight apps and excludes ShadowFox Mail. Signed catalogue refresh and maintenance preserve this removal. Batch installation, compatible-app counting, cancellation/retry, original artwork, original signing identity and permission/installer return recovery are retained.
+
+Verified with synthetic accounts on a disposable TV emulator; no physical Tanix or live customer account was used. Exact release checks and limitations are in VERIFICATION.md and verification-1.2.5.json. Android still requires installation confirmation.
+
+## Previous releases
+
 # ShadowFox Platinum Setup 1.2.4
 
 Install remaining, download status and Cancel now appear above the app cards. The batch button shows how many compatible apps remain. Manual batches skip apps requiring a newer Android version; explicit assigned plans reject unsupported apps before installing anything. Returning from Android installation or permission screens now recovers when the device omits its normal callback, using installed-package verification to distinguish completion from cancellation. Existing accounts, settings and installed compatible apps are preserved.

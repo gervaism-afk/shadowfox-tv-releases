@@ -9,4 +9,7 @@
   <instrumentation android:name="com.shadowfox.setup.tests.UpgradePrefs" android:targetPackage="com.shadowfox.setup"/>
   <instrumentation android:name="com.shadowfox.setup.tests.CatalogueFlowTests" android:targetPackage="com.shadowfox.setup"/>
   <instrumentation android:name="com.shadowfox.setup.tests.OpenInstalledAppTests" android:targetPackage="com.shadowfox.setup"/>
+  <instrumentation android:name="com.shadowfox.setup.tests.SelfUpdateOfferTests" android:targetPackage="com.shadowfox.setup"/>
+  <instrumentation android:name="com.shadowfox.setup.tests.ClientHandoffProbe" android:targetPackage="com.shadowfox.setup"/>
+  <instrumentation android:name="com.shadowfox.setup.tests.ClientSwitchTests" android:targetPackage="com.shadowfox.setup"/>
 </manifest>
