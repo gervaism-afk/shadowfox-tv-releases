@@ -1,0 +1,658 @@
+{
+  "versionName": "0.3.55",
+  "versionCode": 67,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.55.apk",
+  "sha256": "4198a90e93ff5a41cb23bcb0a209c04ed88ee82f8f5e3b00aa4bd1748a270f0b",
+  "sizeBytes": 14416238,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.55-source.zip",
+  "sourceArchiveSha256": "807535ba81f2c8923fc166278b04bdf3f5a95a25ff511cc1034a2402db92012a",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": [
+    {
+      "name": "nl.vanvrouwerff.iptv.BrowsingOrientationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.AdultContentTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.AdultVisibilityStoreTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.CatchupTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.db.ClearContinueWatchingTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.DisplayNamesTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.epg.XmltvParserTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.m3u.M3uParserTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.remote.HttpClientTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.settings.AccountSwitchTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.settings.AutoSetupStorageTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.settings.AutoSetupTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.settings.HandoffProvidersTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.settings.SearchHistoryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.settings.SourceSetupTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.xtream.CategoryFilterTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.xtream.StreamingCatalogueTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.xtream.XtreamEpisodeInfoTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.data.xtream.XtreamUrlsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.downloads.DownloadsActivityTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.downloads.DownloadsScreenTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.downloads.DownloadsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.downloads.VideoDownloadServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.downloads.VideoTransferTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.ExclusiveControlsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.FrameRateMatcherTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.FrameRateProbeTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.PlayerControlsFormatTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.StreamFormatRecoveryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.StreamInfoControlTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.TimelineInteractionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.TrackPresentationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.player.VolumeLevelEngineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.channels.NormalizeForSearchTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.detail.DetailNavigationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeDiscoveryRepositoryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeDiscoveryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeNavigationFocusTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomePhoneNavigationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomePresentationTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeProgressTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeQueriesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeReturnNavigationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeRichSpotlightTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeScreenTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeShelfNavigationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeSpotlightTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.home.HomeSpreadTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.input.TouchControlsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.AdultVisibilityFlowTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.AdultVisibilityQueriesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.BrowsePolishTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.CachedAdultVisibilityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.ContinuousLibraryNavigationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.ContinuousLibraryQueriesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.DiscoveryQueryTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.DiscoveryUiTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.GenreQueriesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.LibraryGenresTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.LibraryGridEntryFocusTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.LibraryLoadingPresentationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.LibraryMetadataTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.LibraryPresentationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.LibrarySearchTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.PhonePosterColumnsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.SearchInputRegressionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.SearchRemoteControlsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.library.SearchTypeScopeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.seriesdetail.ComputeNextUpTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.seriesdetail.EpisodeDownloadFocusTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.seriesdetail.RecentEpisodesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.seriesdetail.SeriesNextUpSelectionTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.seriesdetail.SeriesPlayActionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.AboutSettingsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.AdultCategorySettingTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.AppearanceSettingsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.ClearContinueWatchingControlTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.ClientHandoffActivityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.SettingsCategoriesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.SettingsExperienceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.SettingsNavigationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.SettingsRemotePathsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.SettingsRemoteRegressionTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.settings.WideAndroidBoxClearContinueWatchingTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.wizard.WelcomeLayoutTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.ui.wizard.WelcomeTouchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.UpdateCertificatesTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.UpdateManifestTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.updates.UpdateCenterTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "nl.vanvrouwerff.iptv.updates.UpdatePromptTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "lintErrors": 0,
+  "changedSourceFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/nl/vanvrouwerff/iptv/data/settings/AutoSetup.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/data/settings/SettingsStore.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/settings/ClientHandoffActivity.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/data/settings/AutoSetupStorageTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/data/settings/HandoffProvidersTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/settings/ClientHandoffActivityTest.kt",
+    "app/src/test/resources/setup-public.cer"
+  ],
+  "sourceAuditPassed": true,
+  "physicalDeviceTested": false,
+  "emulatorTested": true
+}
