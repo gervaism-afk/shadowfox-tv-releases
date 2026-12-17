@@ -1,0 +1,28 @@
+{
+  "versionName": "0.3.56",
+  "versionCode": 68,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.56.apk",
+  "sha256": "75e93e3aef3ecbb38e59003537edc0525cf2912393e53402ec3fac8a6a89e9de",
+  "sizeBytes": 14450157,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.56-source.zip",
+  "sourceArchiveSha256": "e4e812f03a520cf1bb7e12a720863be5548d977b852384e721bf74de519cd06b",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": {
+    "tests": 381,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintErrors": 0,
+  "changedSourceFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/data/db/ChannelDao.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/data/repo/PlaylistRefreshUseCase.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryDiscovery.kt",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/library/LibraryScreen.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/data/settings/AccountSwitchTest.kt",
+    "app/src/test/java/nl/vanvrouwerff/iptv/ui/library/LibraryLoadingPresentationTest.kt"
+  ],
+  "sourceAuditPassed": true
+}

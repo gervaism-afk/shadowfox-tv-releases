@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 67,
-  "versionName": "0.3.55",
-  "sha256": "4198a90e93ff5a41cb23bcb0a209c04ed88ee82f8f5e3b00aa4bd1748a270f0b",
-  "sizeBytes": 14416238,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.55.apk",
-  "notes": "Adds an explicit verified primary-provider login refresh from Platinum Setup. Retains the combined-provider library and TV/wide-box remote improvements from 0.3.54. Only the primary provider login is replaced after confirmation and successful account verification. Additional providers remain available. Downloads, watchlist and profiles remain available."
+  "versionCode": 68,
+  "versionName": "0.3.56",
+  "sha256": "75e93e3aef3ecbb38e59003537edc0525cf2912393e53402ec3fac8a6a89e9de",
+  "sizeBytes": 14450157,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.56.apk",
+  "notes": "Combines the saved providers in one movie and series library. Refreshes each provider independently, keeping saved titles when one is unavailable and allowing the other providers to update. Reduces peak import memory by saving one provider at a time. Prevents stale movie rows from appearing under Series during refresh. Preserves provider-owned IDs, filters, profiles, downloads, favourites, progress and verified Setup handoff."
 }
