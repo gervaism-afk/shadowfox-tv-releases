@@ -21,24 +21,24 @@
       "id": "player",
       "name": "Platinum Player",
       "packageName": "com.shadowfoxtv",
-      "versionCode": 244,
-      "version": "1.2.142",
+      "versionCode": 247,
+      "version": "1.2.145",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.142/ShadowFox-Platinum-Player-1.2.142.apk",
-      "sha256": "048344fd6515e0d087db427bd215896b81c1bb9fa7879fc33ca200f3a0d74ac7",
-      "size": 89211882,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.145/ShadowFox-Platinum-Player-1.2.145.apk",
+      "sha256": "fe5d0a1b28fc01eaf42af0738ee5db942301b21e2590e72ab599f1b1b3f531bc",
+      "size": 88847338,
       "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
     },
     {
       "id": "movies",
       "name": "Movies & Series",
       "packageName": "ca.shadowfoxtv.movieseries",
-      "versionCode": 67,
-      "version": "0.3.55",
+      "versionCode": 68,
+      "version": "0.3.56",
       "minSdk": 25,
-      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.55.apk",
-      "sha256": "4198a90e93ff5a41cb23bcb0a209c04ed88ee82f8f5e3b00aa4bd1748a270f0b",
-      "size": 14416238,
+      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.56.apk",
+      "sha256": "75e93e3aef3ecbb38e59003537edc0525cf2912393e53402ec3fac8a6a89e9de",
+      "size": 14450157,
       "certificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90"
     },
     {
@@ -57,12 +57,12 @@
       "id": "vpn",
       "name": "ShadowFoxTV Ultimate VPN",
       "packageName": "app.vpnportal.client",
-      "versionCode": 33,
-      "version": "1.2.15",
+      "versionCode": 34,
+      "version": "1.2.16",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/vpn-v1.2.15/ShadowFoxTV-Ultimate-VPN-1.2.15.apk",
-      "sha256": "72f9e69bae49babb206c5a99fd66cc620a7babce09c0991798a7ea5ff18e9177",
-      "size": 41879663,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/vpn-v1.2.16/ShadowFoxTV-Ultimate-VPN-1.2.16.apk",
+      "sha256": "72cafda40be9fd83938a890bbcc948c733a943567eed590e32be4b7d7f5ed922",
+      "size": 45094995,
       "certificateSha256": "363c888eba90a1bea0765298b3fd97bea27e91fe4e7943e4d71b2b08b64de2a6"
     },
     {
@@ -103,6 +103,6 @@
       "certificateSha256": "6344d0c81081067b11bc64a37a0df56f0c8055645be279547f0484e50e57383f"
     }
   ],
-  "catalogueVersion": 34,
+  "catalogueVersion": 35,
   "minInstallerCode": 3
 }

@@ -1,8 +1,22 @@
+# Platinum Setup 1.2.6
+
+Adds verified client login handoffs for Platinum Player and Ultimate VPN alongside Movies & Series. Each app has its own remote-focusable Refresh client login control, and completed automatic installation offers all assigned client sign-ins.
+
+Player verifies the assigned live TV account before saving it. A fresh empty library can import its approved account; existing local providers and viewing data remain saved. Refresh requires confirmation and updates only the Setup-managed account. Failed or expired account verification preserves saved accounts.
+
+VPN requires confirmation before filling an empty sign-in form and submitting the app's normal Sign in action. Existing sessions and nonempty forms are preserved. Setup reports submitted separately from successful authentication. Android's VPN connection permission remains explicit.
+
+The signed eight-app catalogue includes Player1.2.145, Movies & Series0.3.56 and Ultimate VPN1.2.16; Mail remains excluded. Original app signing identities and installed data are retained.
+
+Signed TV handoff checks use synthetic accounts on an owned emulator. Player's valid, expired and cancelled flows, fresh import and same-data upgrade were checked. VPN's cancellation, synthetic form submission without Internet permission, and nonempty-form preservation were checked; successful live VPN authentication and tunnel connection were not verified. The VPN authentication binaries, Flutter assets and native libraries are unchanged.
+
+Build and previous implementation notes follow.
+
 # ShadowFox TV Platinum Setup 1.2.5
 
-Automatic setup uses the customer’s separate Setup account from the private panel. Review the assigned apps, then confirm Android’s installation prompts. A fresh Movies & Series setup verifies and imports its assigned VOD login. On an existing installation, choose **Refresh client login** on the Movies card and confirm **Verify and replace**. A failed account check keeps the saved login. The result distinguishes a saved login with failed library refresh from a complete successful refresh.
+Automatic setup uses the customerâ€™s separate Setup account from the private panel. Review the assigned apps, then confirm Androidâ€™s installation prompts. A fresh Movies & Series setup verifies and imports its assigned VOD login. On an existing installation, choose **Refresh client login** on the Movies card and confirm **Verify and replace**. A failed account check keeps the saved login. The result distinguishes a saved login with failed library refresh from a complete successful refresh.
 
-**Automatic setup > Switch client profile** offers an explicit confirmation before removing this device’s local Setup association. It preserves installed app accounts and other Setup preferences. Sign into the next customer, review their assigned plan, and use the Movies login-refresh control to confirm an existing-account replacement. The old server-side device association is not revoked automatically; manage that in the panel. Player and VPN sign-in remain manual.
+**Automatic setup > Switch client profile** offers an explicit confirmation before removing this deviceâ€™s local Setup association. It preserves installed app accounts and other Setup preferences. Sign into the next customer, review their assigned plan, and use the Movies login-refresh control to confirm an existing-account replacement. The old server-side device association is not revoked automatically; manage that in the panel. Player and VPN sign-in remain manual.
 
 The approved app list has eight apps and excludes ShadowFox Mail. Signed catalogue refresh and maintenance preserve this removal. Batch installation, compatible-app counting, cancellation/retry, original artwork, original signing identity and permission/installer return recovery are retained.
 

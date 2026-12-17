@@ -1,0 +1,17 @@
+{
+  "version": "1.2.6",
+  "versionCode": 12,
+  "sha256": "109663882d4bf10afb18e308f31a9ed8ed353a2319a958ba52f66cccb3a1423b",
+  "size": 1543976,
+  "certificateSha256": "8e07a86501b08c7539a575377162184cb54b63db38c108c2ab74943f4e624859",
+  "catalogueVersion": 35,
+  "installerPolicyAssertions": 38,
+  "catalogueTests": 9,
+  "playerSignedHandoffCases": 3,
+  "vpnSignedHandoffCases": 3,
+  "playerDataPreservation": true,
+  "playerUpgradeFrom144PreservedData": true,
+  "playerFreshImport": true,
+  "liveVpnAuthenticationVerified": false,
+  "physicalDeviceUsed": false
+}

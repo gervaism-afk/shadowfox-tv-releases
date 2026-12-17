@@ -36,7 +36,7 @@ public final class ProvisionProvider extends ContentProvider {
                 if(names[0].equals(app.getString("packageName"))&&signer.equals(app.getString("certificateSha256"))&&enabled.includes(app.getString("id")))role=app.getString("id");
             }
         }catch(Exception e){throw new SecurityException();}
-        if(!"movies".equals(role))throw new SecurityException();
+        if(!"movies".equals(role) && !"player".equals(role) && !"vpn".equals(role))throw new SecurityException();
         long identity=Binder.clearCallingIdentity();
         try{
             Bundle result=new Bundle();

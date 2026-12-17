@@ -12,4 +12,5 @@
   <instrumentation android:name="com.shadowfox.setup.tests.SelfUpdateOfferTests" android:targetPackage="com.shadowfox.setup"/>
   <instrumentation android:name="com.shadowfox.setup.tests.ClientHandoffProbe" android:targetPackage="com.shadowfox.setup"/>
   <instrumentation android:name="com.shadowfox.setup.tests.ClientSwitchTests" android:targetPackage="com.shadowfox.setup"/>
+  <instrumentation android:name="com.shadowfox.setup.tests.RoleHandoffProbe" android:targetPackage="com.shadowfox.setup"/>
 </manifest>
