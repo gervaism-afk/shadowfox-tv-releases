@@ -27,6 +27,7 @@ final class AutoClient {
         } finally {c.disconnect();}
     }
     private volatile String token;
+    JSONObject identity()throws Exception{return post("identity",new JSONObject().put("token",token));}
     String session(){return token;}
     void restore(String saved){token=saved;}
     JSONObject config(String role)throws Exception{

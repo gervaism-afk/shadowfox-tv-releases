@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43, HANDOFF=44;
-    private static final int INSTALLER_CODE=12;
-    private static final String SETUP_VERSION="1.2.6";
+    private static final int INSTALLER_CODE=13;
+    private static final String SETUP_VERSION="1.2.7";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -107,23 +107,31 @@ public final class MainActivity extends Activity {
     private int dp(float n){return (int)(getResources().getDisplayMetrics().density*n+.5f);}
     private GradientDrawable panel(int a,int b,int border){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{a,b});d.setCornerRadius(dp(15));d.setStroke(dp(1),border);return d;}
     private TextView text(String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextColor(color);t.setTextSize(size);t.setFontFeatureSettings("kern");return t;}
+    private GradientDrawable control(boolean focus){
+        GradientDrawable d=new GradientDrawable();d.setColor(focus?0xffd7b47b:0xff17202c);
+        d.setCornerRadius(dp(6));return d;
+    }
     private Button button(String s,Runnable action) {
-        Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextColor(WHITE);b.setTextSize(tv?15:14);b.setPadding(dp(18),dp(5),dp(18),dp(5));b.setMinHeight(dp(46));
-        b.setBackground(panel(0xff203249,0xff121f32,0xff3d536e));
-        b.setOnFocusChangeListener((v,focus)->{b.setTextColor(focus?0xff061421:WHITE);b.setBackground(panel(focus?CYAN:0xff203249,focus?0xffa6ecff:0xff121f32,focus?0xffd0f7ff:0xff3d536e));});
+        Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextColor(WHITE);
+        b.setTextSize(14);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
+        b.setPadding(dp(14),dp(6),dp(14),dp(6));b.setMinHeight(dp(44));b.setMinimumWidth(0);
+        b.setElevation(0);b.setStateListAnimator(null);b.setBackground(control(false));
+        b.setOnFocusChangeListener((v,focus)->{
+            b.setTextColor(focus?0xff11151b:WHITE);b.setBackground(control(focus));
+        });
         b.setOnClickListener(v->action.run());return b;
     }
     private LinearLayout row(){LinearLayout r=new LinearLayout(this);r.setGravity(Gravity.CENTER_VERTICAL);r.setOrientation(LinearLayout.HORIZONTAL);return r;}
     private void space(LinearLayout parent,int h){View v=new View(this);parent.addView(v,new LinearLayout.LayoutParams(1,dp(h)));}
     private void draw() {
-        ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackground(panel(0xff121e30,0xff050910,0xff121e30));
+        ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(0xff0e141d);
         content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(tv?44:22),dp(tv?24:30),dp(tv?44:22),dp(28));scroll.addView(content);
-        LinearLayout header=row();ImageView brand=new ImageView(this);brand.setImageResource(R.drawable.brand);brand.setContentDescription("ShadowFox");header.addView(brand,new LinearLayout.LayoutParams(dp(78),dp(78)));
+        LinearLayout header=row();ImageView brand=new ImageView(this);brand.setImageResource(R.drawable.brand);brand.setContentDescription("ShadowFox");header.addView(brand,new LinearLayout.LayoutParams(dp(56),dp(56)));
         LinearLayout titles=new LinearLayout(this);titles.setOrientation(1);titles.setPadding(dp(16),0,0,0);header.addView(titles,new LinearLayout.LayoutParams(0,-2,1));
         TextView eyebrow=text("S H A D O W F O X   T V",12,CYAN);titles.addView(eyebrow);
-        TextView title=text("Platinum Setup",tv?30:27,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
-        titles.addView(text("Your ShadowFox collection. One place.",tv?15:13,MUTED));content.addView(header);space(content,16);
-        Button automatic=button("Automatic setup",this::showAuto);content.addView(automatic);space(content,12);device=text("",13,CYAN);content.addView(device);space(content,12);
+        TextView title=text("Platinum Setup",tv?27:26,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
+        titles.addView(text("Your ShadowFox collection. One place.",14,MUTED));content.addView(header);space(content,16);
+        Button automatic=button("Automatic setup",this::showAuto);content.addView(automatic,new LinearLayout.LayoutParams(dp(tv?250:240),dp(46)));space(content,12);device=text("",13,CYAN);content.addView(device);space(content,12);
         content.addView(text("Manual setup",tv?20:21,WHITE));space(content,5);
         content.addView(text("Android confirms each install. Existing accounts and settings stay in place.",tv?14:13,MUTED));space(content,14);
         space(content,6);progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(CYAN));content.addView(progress,new LinearLayout.LayoutParams(-1,dp(5)));progress.setVisibility(View.GONE);
@@ -160,17 +168,17 @@ public final class MainActivity extends Activity {
         for(Map.Entry<String,Button> entry:clientLogins.entrySet())if(entry.getValue().hasFocus())focused="client-login:"+entry.getKey();
         clientLogins.clear();cards.removeAllViews();states.clear();appButtons.clear();
         for(int i=0;i<apps.size();i++) {
-            final int n=i;JSONObject a=apps.get(i);LinearLayout card=row();card.setPadding(dp(15),dp(8),dp(12),dp(8));card.setBackground(panel(0xff1c2b40,0xff101b2b,0xff2e415a));
+            final int n=i;JSONObject a=apps.get(i);LinearLayout card=row();card.setPadding(dp(15),dp(8),dp(12),dp(8));card.setBackgroundColor(Color.TRANSPARENT);
             int iconId=getResources().getIdentifier("collection_"+a.optString("id").replace('-','_'),"drawable",getPackageName());
             if(iconId!=0){ImageView icon=new ImageView(this);icon.setImageResource(iconId);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);icon.setTag("app-icon:"+a.optString("id"));icon.setContentDescription(a.optString("name"));LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(46),dp(46));ip.rightMargin=dp(13);card.addView(icon,ip);}
             else {TextView number=text(String.format(Locale.ROOT,"%02d",i+1),22,CYAN);number.setTypeface(Typeface.DEFAULT,Typeface.BOLD);card.addView(number,new LinearLayout.LayoutParams(dp(44),-2));}
             LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(a.optString("name"),tv?17:16,WHITE);name.setTypeface(Typeface.DEFAULT,Typeface.BOLD);labels.addView(name);
             TextView detail=text("",12,MUTED);labels.addView(detail);states.add(detail);card.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
-            Button install=button("Install",()->begin(n,false));install.setTag(a.optString("packageName"));appButtons.add(install);card.addView(install,new LinearLayout.LayoutParams(dp(tv?122:95),dp(46)));
+            Button install=button("Install",()->begin(n,false));install.setTag(a.optString("packageName"));appButtons.add(install);card.addView(install,new LinearLayout.LayoutParams(dp(tv?96:84),dp(46)));
             if ("movies".equals(a.optString("id")) || "player".equals(a.optString("id")) || "vpn".equals(a.optString("id"))) {
-                Button refreshLogin=button("Refresh client login",()->openClientHandoff(a));clientLogins.put(a.optString("id"),refreshLogin);
+                Button refreshLogin=button("Sync login",()->openClientHandoff(a));clientLogins.put(a.optString("id"),refreshLogin);
                 refreshLogin.setContentDescription("Refresh "+a.optString("name")+" client login");
-                LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(dp(tv?164:134),dp(46));
+                LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(dp(tv?146:124),dp(46));
                 rp.leftMargin=dp(8);card.addView(refreshLogin,rp);
             }
             cards.addView(card,new LinearLayout.LayoutParams(-1,-2));space(cards,7);
@@ -549,8 +557,18 @@ public final class MainActivity extends Activity {
         if(waiting || permissionPending)externalPaused=true;
         super.onPause();
     }
+    private void showActivation(){
+        if(!signedIn)return;
+        new Thread(()->{
+            try{
+                JSONObject who=autoClient.identity();
+                String label="Account: "+who.getString("user")+"  |  Activation: "+who.getString("id");
+                runOnUiThread(()->{if(!destroyed){device.setText(label);device.setContentDescription(label);}});
+            }catch(Exception ignored){}
+        }).start();
+    }
     @Override protected void onResume(){
-        super.onResume();
+        super.onResume();showActivation();
         if(primary!=null && !busy)refresh();
         if(externalPaused){
             externalPaused=false;
