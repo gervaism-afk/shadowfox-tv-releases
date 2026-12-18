@@ -44,6 +44,10 @@ def tagged(releases,asset_name):
    if asset['name']==asset_name:found.append((v,asset,None))
  return max(found,key=lambda x:x[0]) if found else None
 
+def cleaner_beta_pinned(item):
+ if item['packageName']!='ca.shadowfoxtv.taskkiller.beta':return False
+ if not re.fullmatch(r'8\.0\.0-beta\.\d+',item['version']):raise RuntimeError('Unrecognized Cleaner beta version')
+ return True
 def ensure_coverage(ids):
  if set(ids)!=APP_IDS:raise RuntimeError('Catalogue entries changed; every app needs an explicit latest-release source')
 
@@ -89,6 +93,9 @@ def main():
    continue
   candidates[ident]=(f['versionName'],f['apkUrl'],f['sha256'],int(f['versionCode']))
  for ident,rs,pattern in [('player',releases,r'ShadowFox-Platinum-Player-(\d+\.\d+\.\d+)\.apk'),('vpn',releases,r'ShadowFoxTV-Ultimate-VPN-(\d+\.\d+\.\d+)\.apk'),('cleaner',cleaner,r'ShadowFox-TV-Cache-Cleaner-v(\d+\.\d+\.\d+)\.apk')]:
+  if ident=='cleaner' and cleaner_beta_pinned(items[ident]):
+   print('Cleaner beta is explicitly pinned; stable releases cannot replace its distinct package')
+   continue
   candidate=stable(rs,pattern)
   if candidate and candidate[0]>version(items[ident]['version']):candidates[ident]=(candidate[2],candidate[1]['browser_download_url'],None,None)
  for ident,(repo,pattern) in EXTERNAL_RELEASES.items():

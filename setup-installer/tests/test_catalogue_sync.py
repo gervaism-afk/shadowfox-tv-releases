@@ -23,6 +23,10 @@ class ReleaseSelection(unittest.TestCase):
   sync.ensure_coverage(sync.APP_IDS)
   with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS|{'unknown-app'})
   with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS-{'movies'})
+ def test_cleaner_beta_is_pinned(self):
+  self.assertTrue(sync.cleaner_beta_pinned(dict(packageName='ca.shadowfoxtv.taskkiller.beta',version='8.0.0-beta.2')))
+  self.assertFalse(sync.cleaner_beta_pinned(dict(packageName='ca.shadowfoxtv.taskkiller',version='7.2.9')))
+  with self.assertRaises(RuntimeError):sync.cleaner_beta_pinned(dict(packageName='ca.shadowfoxtv.taskkiller.beta',version='8.0.0'))
  def test_mail_stays_out_of_the_installer(self):
   self.assertNotIn('shadowfox-mail',sync.APP_IDS)
  def test_file_manager_selects_only_tv_apk(self):
