@@ -38,11 +38,13 @@ def main():
     os.environ['SETUP_SIGNING_DIR']=str(signing)
     run('git','pull','--ff-only','origin','setup-installer')
     data=json.loads((ROOT/'catalogue.json').read_text(encoding='utf-8'))
-    cleaner=next(a for a in data['apps'] if a['id']=='cleaner')
-    if cleaner['packageName']==PACKAGE and cleaner['versionCode']==CODE and cleaner['sha256']==DIGEST and cleaner['url']==URL:
+    original_apps=json.loads(json.dumps(data['apps']))
+    cleaner=next((a for a in data['apps'] if a['id']=='cleaner-beta'),None)
+    if cleaner and cleaner['packageName']==PACKAGE and cleaner['versionCode']==CODE and cleaner['sha256']==DIGEST and cleaner['url']==URL:
         print('Beta 2 already in the signed catalogue. Refresh app list on the device.'); return
-    if cleaner['packageName']!='ca.shadowfoxtv.taskkiller' or cleaner['certificateSha256']!=CERT:
-        raise RuntimeError('Existing Cleaner identity differs; refusing to replace a different app')
+    if cleaner:
+        raise RuntimeError('A different Cleaner beta already exists; inspect before publishing')
+    cleaner=dict(id='cleaner-beta')
     old_public=(REPO/CERT_PATH).read_bytes()
     if (REPO/REL).exists(): raise RuntimeError('Beta destination already exists; inspect before publishing')
     sync=runpy.run_path(str(ROOT/'sync-catalogue.py'))
@@ -59,6 +61,8 @@ def main():
             raise RuntimeError('APK metadata differs from verified Beta 2')
         cleaner.update(name='Ultra Cleaner 8 Beta',packageName=PACKAGE,versionCode=CODE,version=VERSION,
                        minSdk=23,url=URL,sha256=DIGEST,size=SIZE,certificateSha256=CERT)
+        data['apps'].append(cleaner)
+        assert data['apps'][:-1]==original_apps, 'Existing apps must remain unchanged'
         data['catalogueVersion']+=1
         dest=REPO/REL
         try:
