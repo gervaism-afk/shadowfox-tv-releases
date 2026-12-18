@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 89,
-  "versionName": "3.1.16",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.16/ShadowFoxTV-Launcher-Pro-3.1.16.apk",
-  "sha256": "fc5234e4835bfc78823f35f3532bd14248ec2c38262e52ffef8d84a6c7b36da5",
-  "notes": "Fit the original holiday graphic entirely inside the existing navigation row. Home, Apps and Settings retain their original position; artwork bytes are unchanged. The holiday wordmark has no fox symbol. Existing header, app rows and saved settings are retained."
+  "versionCode": 90,
+  "versionName": "3.1.17",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.17/ShadowFoxTV-Launcher-Pro-3.1.17.apk",
+  "sha256": "22e940e05f2e3536de5f9505ed28366bd29b9f3fbcd1b3b991739ff457ae59ec",
+  "notes": "Enlarge the original holiday greeting using the empty space below the unchanged navigation row. Home, Apps and Settings retain their original position; artwork bytes are unchanged. The holiday wordmark has no fox symbol. Existing header, app rows and saved settings are retained."
 }
