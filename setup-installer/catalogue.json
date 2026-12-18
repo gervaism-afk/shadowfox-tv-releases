@@ -106,15 +106,15 @@
       "id": "cleaner-beta",
       "name": "Ultra Cleaner 8 Beta",
       "packageName": "ca.shadowfoxtv.taskkiller.beta",
-      "versionCode": 80002,
-      "version": "8.0.0-beta.2",
+      "versionCode": 80003,
+      "version": "8.0.0-beta.3",
       "minSdk": 23,
-      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/beta/ShadowFox-Ultra-Cleaner-8.0.0-beta.2.apk",
-      "sha256": "be4dba0627f62f5ac4fe80097fb31f8cdef1b4402e8104dc403f2c26e0066ad4",
-      "size": 10750257,
+      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/beta/ShadowFox-Ultra-Cleaner-8.0.0-beta.3.apk",
+      "sha256": "1c25d3de33f2f9c39d768336cda65bb9110b90e4618b7458f96b1fcbdb404371",
+      "size": 10766648,
       "certificateSha256": "dbeaa730922e43d84ac91a7ae2c9f22ee317884b36527ca2a05c8972a6e6d84a"
     }
   ],
-  "catalogueVersion": 40,
+  "catalogueVersion": 41,
   "minInstallerCode": 3
 }
