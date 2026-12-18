@@ -1,0 +1,23 @@
+{
+  "versionName": "0.3.57",
+  "versionCode": 69,
+  "packageName": "ca.shadowfoxtv.movieseries",
+  "apk": "ShadowFoxTV-Movies-Series-0.3.57.apk",
+  "sha256": "7c26c0177dc4b54995bdc85503d2e027c816e691942a0409b987e802515f85e6",
+  "sizeBytes": 14450157,
+  "sourceArchive": "ShadowFoxTV-Movies-Series-0.3.57-source.zip",
+  "sourceArchiveSha256": "17b069d09de65924c7852a7aa60bd6eb8c9f09ea6591950a47a3fe887e84a4e2",
+  "signingCertificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90",
+  "tests": {
+    "tests": 381,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintErrors": 0,
+  "changedSourceFiles": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/vanvrouwerff/iptv/ui/theme/CinemaComponents.kt"
+  ],
+  "sourceAuditPassed": true
+}

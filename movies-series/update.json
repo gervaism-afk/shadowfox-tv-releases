@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionCode": 68,
-  "versionName": "0.3.56",
-  "sha256": "75e93e3aef3ecbb38e59003537edc0525cf2912393e53402ec3fac8a6a89e9de",
+  "versionCode": 69,
+  "versionName": "0.3.57",
+  "sha256": "7c26c0177dc4b54995bdc85503d2e027c816e691942a0409b987e802515f85e6",
   "sizeBytes": 14450157,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.56.apk",
-  "notes": "Combines the saved providers in one movie and series library. Refreshes each provider independently, keeping saved titles when one is unavailable and allowing the other providers to update. Reduces peak import memory by saving one provider at a time. Prevents stale movie rows from appearing under Series during refresh. Preserves provider-owned IDs, filters, profiles, downloads, favourites, progress and verified Setup handoff."
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.57.apk",
+  "notes": "Removes the Scentsy advertisement from the Movies & Series navigation header. Existing navigation, themes, fonts, libraries, profiles, accounts, downloads, favourites, progress and Setup handoff are unchanged."
 }
