@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 87,
-  "versionName": "3.1.14",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.14/ShadowFoxTV-Launcher-Pro-3.1.14.apk",
-  "sha256": "10b389e1cc39c7a395bb2cac9b425d1946ab45841f2682fff56c94636c89b35b",
-  "notes": "Restore the original Home, Apps and Settings navigation position. Holiday greeting fits within the original row height and follows the selected font. The holiday wordmark has no fox symbol. Existing header, app rows and saved settings are retained."
+  "versionCode": 88,
+  "versionName": "3.1.15",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.15/ShadowFoxTV-Launcher-Pro-3.1.15.apk",
+  "sha256": "d76b58949ee17878505209f52635615899ec1bd3c92be150833e5577b351b890",
+  "notes": "Restore the original 3.1.11 holiday-banner design at the user\u2019s request. The holiday wordmark has no fox symbol. Existing header, app rows and saved settings are retained."
 }
