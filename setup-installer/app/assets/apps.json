@@ -21,23 +21,23 @@
       "id": "player",
       "name": "Platinum Player",
       "packageName": "com.shadowfoxtv",
-      "versionCode": 249,
-      "version": "1.2.147",
+      "versionCode": 250,
+      "version": "1.2.148",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.147/ShadowFox-Platinum-Player-1.2.147.apk",
-      "sha256": "5867da6bd00edd59ecd17b6752bde909dafbcd971f73974f4553bf364e1213a9",
-      "size": 89265130,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.148/ShadowFox-Platinum-Player-1.2.148.apk",
+      "sha256": "391e80600facf4849d004e91741f83f4ca81b42d4126f81663de205524916815",
+      "size": 89261034,
       "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
     },
     {
       "id": "movies",
       "name": "Movies & Series",
       "packageName": "ca.shadowfoxtv.movieseries",
-      "versionCode": 68,
-      "version": "0.3.56",
+      "versionCode": 69,
+      "version": "0.3.57",
       "minSdk": 25,
-      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.56.apk",
-      "sha256": "75e93e3aef3ecbb38e59003537edc0525cf2912393e53402ec3fac8a6a89e9de",
+      "url": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFoxTV-Movies-Series-0.3.57.apk",
+      "sha256": "7c26c0177dc4b54995bdc85503d2e027c816e691942a0409b987e802515f85e6",
       "size": 14450157,
       "certificateSha256": "c018a048630b67d1b82a80308bb5e5c725fbbd7487eca6c0c461464884984e90"
     },
@@ -103,6 +103,6 @@
       "certificateSha256": "6344d0c81081067b11bc64a37a0df56f0c8055645be279547f0484e50e57383f"
     }
   ],
-  "catalogueVersion": 38,
+  "catalogueVersion": 39,
   "minInstallerCode": 3
 }
