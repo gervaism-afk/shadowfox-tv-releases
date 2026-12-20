@@ -27,7 +27,20 @@ final class AutoClient {
         } finally {c.disconnect();}
     }
     private volatile String token;
-    JSONObject identity()throws Exception{return post("identity",new JSONObject().put("token",token));}
+    private String installation,model;
+    void configure(android.content.Context c){
+        android.content.SharedPreferences p=c.getSharedPreferences("installation",0);
+        installation=p.getString("secret",null);
+        if(installation==null){
+            byte[] bytes=new byte[32];new java.security.SecureRandom().nextBytes(bytes);
+            StringBuilder out=new StringBuilder();
+            for(byte b:bytes)out.append(String.format(java.util.Locale.ROOT,"%02x",b&255));
+            installation=out.toString();
+            if(!p.edit().putString("secret",installation).commit())throw new IllegalStateException("Cannot save device identity");
+        }
+        model=android.os.Build.MANUFACTURER+" "+android.os.Build.MODEL;
+    }
+    JSONObject identity()throws Exception{return post("identity",new JSONObject().put("token",token).put("installation",installation).put("model",model));}
     String session(){return token;}
     void restore(String saved){token=saved;}
     JSONObject config(String role)throws Exception{
@@ -36,7 +49,7 @@ final class AutoClient {
         return post("config",new JSONObject().put("token",current).put("app",role));
     }
     void login(String name,String password)throws Exception{
-        token=post("enroll",new JSONObject().put("user",name).put("pw",password)).getString("token");
+        token=post("enroll",new JSONObject().put("user",name).put("pw",password).put("installation",installation).put("model",model).put("previous",token==null?"":token)).getString("token");
     }
     List<String> plan()throws Exception{
         JSONArray ids=post("plan",new JSONObject().put("token",token)).getJSONArray("apps");

@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43, HANDOFF=44;
-    private static final int INSTALLER_CODE=13;
-    private static final String SETUP_VERSION="1.2.7";
+    private static final int INSTALLER_CODE=14;
+    private static final String SETUP_VERSION="1.2.8";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -64,6 +64,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs=getSharedPreferences("setup",MODE_PRIVATE);
+        autoClient.configure(this);
         try{autoClient.restore(new DeviceVault(this).read());signedIn=autoClient.session()!=null;}catch(Exception ignored){signedIn=false;}
         tv=getPackageManager().hasSystemFeature("android.software.leanback") || ((UiModeManager)getSystemService(UI_MODE_SERVICE)).getCurrentModeType()==4;
         fire=InstallPolicy.fireTv(Build.MANUFACTURER,Build.MODEL,getPackageManager().hasSystemFeature("amazon.hardware.fire_tv"));
