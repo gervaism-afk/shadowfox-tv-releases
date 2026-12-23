@@ -23,10 +23,13 @@ class ReleaseSelection(unittest.TestCase):
   sync.ensure_coverage(sync.APP_IDS)
   with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS|{'unknown-app'})
   with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS-{'movies'})
- def test_cleaner_beta_is_pinned(self):
-  self.assertTrue(sync.cleaner_beta_pinned(dict(packageName='ca.shadowfoxtv.taskkiller.beta',version='8.0.0-beta.2')))
-  self.assertFalse(sync.cleaner_beta_pinned(dict(packageName='ca.shadowfoxtv.taskkiller',version='7.2.9')))
-  with self.assertRaises(RuntimeError):sync.cleaner_beta_pinned(dict(packageName='ca.shadowfoxtv.taskkiller.beta',version='8.0.0'))
+ def test_only_stable_cleaner_is_listed(self):
+  import json
+  entries=json.loads((sync.ROOT/'catalogue.json').read_bytes())['apps']
+  sync.ensure_coverage(a['id'] for a in entries)
+  self.assertEqual([a['packageName'] for a in entries if a['id']=='cleaner'],['ca.shadowfoxtv.taskkiller'])
+  self.assertNotIn('ca.shadowfoxtv.taskkiller.beta',[a['packageName'] for a in entries])
+  with self.assertRaises(RuntimeError):sync.ensure_coverage(sync.APP_IDS|{'cleaner-beta'})
  def test_mail_stays_out_of_the_installer(self):
   self.assertNotIn('shadowfox-mail',sync.APP_IDS)
  def test_file_manager_selects_only_tv_apk(self):
