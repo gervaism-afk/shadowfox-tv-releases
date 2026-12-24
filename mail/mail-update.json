@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.mail",
-  "versionCode": 39054,
-  "versionName": "26.0-shadowfox-beta.7",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta7/ShadowFox-Mail-Android-26.0-beta7.apk",
-  "sha256": "074e6e93a8b3b142d4b73ebbd56bd3dfe576c869a726885cf2e94dd21615944c",
+  "versionCode": 39053,
+  "versionName": "26.0-shadowfox-beta.6",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta6/ShadowFox-Mail-Android-26.0-beta6.apk",
+  "sha256": "6357d21d923873e992c9ea55816615b1447c75785e23d9aa8e6b8e5e27bdc5da",
   "sizeBytes": 37294828,
-  "notes": "Hides [Mailbird] and its subfolders from the sidebar. Your messages, folder sync settings, and the familiar Beta 6 design stay the same."
+  "notes": "Makes Software update more reliable by checking a backup GitHub address if the usual one returns not found or is temporarily unavailable. Mail settings and logos are unchanged from Beta 5."
 }
