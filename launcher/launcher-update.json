@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 92,
-  "versionName": "3.1.19",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.19/ShadowFoxTV-Launcher-Pro-3.1.19.apk",
-  "sha256": "753857f84b9b3c121d476d3e29442f51f39645ff3223638962c3f16ec77f3f9d",
-  "notes": "Add Northern Hobbies aurora sponsor artwork with www.northernhobbies.ca to the existing Home banner slot, rotating every 15 seconds with the original holiday greeting. Preserve Home, Apps and Settings placement, header, app rows and saved settings."
+  "versionCode": 93,
+  "versionName": "3.1.20",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.20/ShadowFoxTV-Launcher-Pro-3.1.20.apk",
+  "sha256": "715642de59019b911ace3fc6e48d63916399558d01014a082c495afbd398cc33",
+  "notes": "Make Northern Hobbies smaller and position it beneath Apps on the left. Restore the original full-size holiday greeting in its previous slot, always visible. Preserve navigation button positions and artwork."
 }
