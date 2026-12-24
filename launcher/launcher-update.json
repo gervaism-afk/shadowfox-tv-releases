@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 91,
-  "versionName": "3.1.18",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.18/ShadowFoxTV-Launcher-Pro-3.1.18.apk",
-  "sha256": "e6a171ab06e08eb0377a86245a114e06567fc9566152f8c692714260493f0678",
-  "notes": "Enlarge the original holiday greeting using the empty space below the unchanged navigation row. Home, Apps and Settings retain their original position; artwork bytes are unchanged. The holiday wordmark has no fox symbol. Existing header, app rows and saved settings are retained."
+  "versionCode": 92,
+  "versionName": "3.1.19",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.19/ShadowFoxTV-Launcher-Pro-3.1.19.apk",
+  "sha256": "753857f84b9b3c121d476d3e29442f51f39645ff3223638962c3f16ec77f3f9d",
+  "notes": "Add Northern Hobbies aurora sponsor artwork with www.northernhobbies.ca to the existing Home banner slot, rotating every 15 seconds with the original holiday greeting. Preserve Home, Apps and Settings placement, header, app rows and saved settings."
 }
