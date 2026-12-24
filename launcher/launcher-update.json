@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 93,
-  "versionName": "3.1.20",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.20/ShadowFoxTV-Launcher-Pro-3.1.20.apk",
-  "sha256": "715642de59019b911ace3fc6e48d63916399558d01014a082c495afbd398cc33",
-  "notes": "Make Northern Hobbies smaller and position it beneath Apps on the left. Restore the original full-size holiday greeting in its previous slot, always visible. Preserve navigation button positions and artwork."
+  "versionCode": 94,
+  "versionName": "3.1.21",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.21/ShadowFoxTV-Launcher-Pro-3.1.21.apk",
+  "sha256": "20fab618e9cf4b9abe9369ee1a318f0dea00659bd709ffb90b8a2954c7033ade",
+  "notes": "Move the Northern Hobbies aurora ad 16dp lower beneath Apps and enlarge it by 20 percent. Retain the original holiday greeting, navigation button positions, artwork and saved settings."
 }
