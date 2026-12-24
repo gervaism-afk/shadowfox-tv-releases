@@ -6,27 +6,27 @@
       "id": "launcher",
       "name": "ShadowFox Launcher Pro",
       "packageName": "com.shadowfox.tvlauncher.review",
-      "versionCode": 91,
-      "version": "3.1.18",
+      "versionCode": 94,
+      "version": "3.1.21",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.18/ShadowFoxTV-Launcher-Pro-3.1.18.apk",
-      "sha256": "e6a171ab06e08eb0377a86245a114e06567fc9566152f8c692714260493f0678",
-      "size": 49182390,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.21/ShadowFoxTV-Launcher-Pro-3.1.21.apk",
+      "sha256": "20fab618e9cf4b9abe9369ee1a318f0dea00659bd709ffb90b8a2954c7033ade",
+      "size": 51238659,
       "certificateSha256": "a754e56cca79c2cd5831628a02e15328c83b8c58c9f807fcfb6e84d152c43dbe",
-      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.18/ShadowFoxTV-Launcher-Pro-3.1.18-FireTV.apk",
-      "fireTvSha256": "9accda225c006e03fe979fdaefbfdd48a58f90cabf5d873d1729f3c6791d0204",
-      "fireTvSize": 49182390
+      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.21/ShadowFoxTV-Launcher-Pro-3.1.21-FireTV.apk",
+      "fireTvSha256": "d3e16064abb63aa0f3fd4a38173790aaa8a91fcaed98504bdb56bebb85aeefcb",
+      "fireTvSize": 51238659
     },
     {
       "id": "player",
       "name": "Platinum Player",
       "packageName": "com.shadowfoxtv",
-      "versionCode": 255,
-      "version": "1.2.153",
+      "versionCode": 256,
+      "version": "1.2.154",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.153/ShadowFox-Platinum-Player-1.2.153.apk",
-      "sha256": "6a200e7e247833b899ae7d2517472dab1073ca9263039b217fcdc73c9a19971c",
-      "size": 89289706,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.154/ShadowFox-Platinum-Player-1.2.154.apk",
+      "sha256": "7c858ddaab55674301fde1bfd365dba1869da40457d13af30a4feadf7e5940fc",
+      "size": 89588611,
       "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
     },
     {
@@ -69,12 +69,12 @@
       "id": "armoury",
       "name": "Rainman's App Armoury",
       "packageName": "ca.rainman.store",
-      "versionCode": 24,
-      "version": "2.0.4",
+      "versionCode": 26,
+      "version": "2.0.6",
       "minSdk": 21,
       "url": "https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk",
-      "sha256": "e513fae4f4c61a2f509b104185a3619d814b452d6919ae77db575a0e08baddcb",
-      "size": 3373878,
+      "sha256": "f96d7a1732a6bdda15c18fc48f68a5a193ea66f49d555abb81512f455da3d8f6",
+      "size": 3505325,
       "certificateSha256": "9b4cd13b3426ffb7003358994e01db2cffa15d224800893c9d14ee2ce7122df7",
       "downloaderCode": "4133425"
     },
@@ -82,12 +82,12 @@
       "id": "ultimate-file-manager",
       "name": "Ultimate File Manager Pro",
       "packageName": "za.kilowatch.ultimatefilemanager.foss",
-      "versionCode": 331,
-      "version": "2.3.4-FOSS",
+      "versionCode": 337,
+      "version": "2.3.7-FOSS",
       "minSdk": 26,
-      "url": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.4/tv-foss-release.apk",
-      "sha256": "7173df100223d9e34143a504f54efc06671af824bb3d6c80bfcc77c1506ff9d0",
-      "size": 359308294,
+      "url": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.7/tv-foss-release.apk",
+      "sha256": "53654d46d842bccd549aaa14b5e0b95067ab0563f60dc73ce10cebf834089240",
+      "size": 359962924,
       "certificateSha256": "5d3b2554cafe814592f39196dd36e7e36313e6fa0f54019c89ac401665f4e53f"
     },
     {
@@ -103,6 +103,6 @@
       "certificateSha256": "6344d0c81081067b11bc64a37a0df56f0c8055645be279547f0484e50e57383f"
     }
   ],
-  "catalogueVersion": 58,
+  "catalogueVersion": 59,
   "minInstallerCode": 3
 }
