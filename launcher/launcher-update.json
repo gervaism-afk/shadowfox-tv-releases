@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionCode": 94,
-  "versionName": "3.1.21",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.21/ShadowFoxTV-Launcher-Pro-3.1.21.apk",
-  "sha256": "20fab618e9cf4b9abe9369ee1a318f0dea00659bd709ffb90b8a2954c7033ade",
-  "notes": "Move the Northern Hobbies aurora ad 16dp lower beneath Apps and enlarge it by 20 percent. Retain the original holiday greeting, navigation button positions, artwork and saved settings."
+  "versionName": "3.1.22",
+  "versionCode": 95,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.22/ShadowFox-TV-Launcher-3.1.22.apk",
+  "sha256": "f443f396413e6372d25c1860ed2f91a869e5aca5320c1ed55cf750b88437a29a",
+  "notes": "ShadowFox TV Launcher now uses the same name across the app and Android TV. Your settings are kept when updating."
 }
