@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43, HANDOFF=44;
-    private static final int INSTALLER_CODE=14;
-    private static final String SETUP_VERSION="1.2.8";
+    private static final int INSTALLER_CODE=15;
+    private static final String SETUP_VERSION="1.2.9";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -101,7 +101,7 @@ public final class MainActivity extends Activity {
         if(expectedSetup>0){
             prefs.edit().remove("setupExpectedCode").apply();
             try{status.setText(code(AppSigners.installed(getPackageManager(),getPackageName()))>=expectedSetup
-                    ?"Platinum Setup updated successfully.":"Setup update did not finish. Check for Setup updates to retry.");}catch(Exception ignored){}
+                    ?"ShadowFox TV Setup updated successfully.":"Setup update did not finish. Check for Setup updates to retry.");}catch(Exception ignored){}
         }
         refreshSetup(false);
     }
@@ -129,9 +129,9 @@ public final class MainActivity extends Activity {
         content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(tv?44:22),dp(tv?24:30),dp(tv?44:22),dp(28));scroll.addView(content);
         LinearLayout header=row();ImageView brand=new ImageView(this);brand.setImageResource(R.drawable.brand);brand.setContentDescription("ShadowFox");header.addView(brand,new LinearLayout.LayoutParams(dp(56),dp(56)));
         LinearLayout titles=new LinearLayout(this);titles.setOrientation(1);titles.setPadding(dp(16),0,0,0);header.addView(titles,new LinearLayout.LayoutParams(0,-2,1));
-        TextView eyebrow=text("S H A D O W F O X   T V",12,CYAN);titles.addView(eyebrow);
-        TextView title=text("Platinum Setup",tv?27:26,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
-        titles.addView(text("Your ShadowFox collection. One place.",14,MUTED));content.addView(header);space(content,16);
+
+        TextView title=text("ShadowFox TV Setup",tv?27:26,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
+        titles.addView(text("Your ShadowFox TV collection. One place.",14,MUTED));content.addView(header);space(content,16);
         Button automatic=button("Automatic setup",this::showAuto);content.addView(automatic,new LinearLayout.LayoutParams(dp(tv?250:240),dp(46)));space(content,12);device=text("",13,CYAN);content.addView(device);space(content,12);
         content.addView(text("Manual setup",tv?20:21,WHITE));space(content,5);
         content.addView(text("Android confirms each install. Existing accounts and settings stay in place.",tv?14:13,MUTED));space(content,14);
@@ -144,19 +144,19 @@ public final class MainActivity extends Activity {
         catalogueStatus=text(catalogueMessage,12,MUTED);content.addView(catalogueStatus);space(content,7);
         checkApps=button("Refresh app list",()->refreshCatalogue(true));content.addView(checkApps);space(content,16);
         content.addView(text("Setup updates",20,WHITE));space(content,5);
-        content.addView(text("Keep Platinum Setup itself up to date. Your app list refreshes separately.",13,MUTED));space(content,7);
-        setupStatus=text("Platinum Setup "+SETUP_VERSION,13,MUTED);setupStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(setupStatus);space(content,7);
+        content.addView(text("Keep ShadowFox TV Setup itself up to date. Your app list refreshes separately.",13,MUTED));space(content,7);
+        setupStatus=text("ShadowFox TV Setup "+SETUP_VERSION,13,MUTED);setupStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(setupStatus);space(content,7);
         checkSetup=button("Check for Setup updates",()->refreshSetup(true));content.addView(checkSetup);space(content,7);
-        updateSetup=button("Update Platinum Setup",this::beginSetupUpdate);updateSetup.setVisibility(View.GONE);content.addView(updateSetup);space(content,16);
+        updateSetup=button("Update ShadowFox TV Setup",this::beginSetupUpdate);updateSetup.setVisibility(View.GONE);content.addView(updateSetup);space(content,16);
         TextView setup=text("Make it yours",20,WHITE);content.addView(setup);space(content,5);
         content.addView(text("Fresh installs use each app's built-in defaults. Open an app to finish setup or sign in. Saved settings are never reset.",13,MUTED));space(content,10);
         LinearLayout shortcuts=row();shortcuts.addView(button("Open collection",this::openCollection),new LinearLayout.LayoutParams(0,dp(48),1));
         Button home=button(fire?"Fire TV home options":"Choose home app",()->{
-            if(fire)new AlertDialog.Builder(this).setTitle("Fire TV home").setMessage("Fire TV may keep Amazon Home as the default. Open ShadowFox Launcher from Apps. Home-button remapping requires separate device setup.").setPositiveButton("Open launcher",(d,w)->{for(JSONObject a:apps)if("launcher".equals(a.optString("id")))launch(a);}).setNegativeButton("Close",null).show();
+            if(fire)new AlertDialog.Builder(this).setTitle("Fire TV home").setMessage("Fire TV may keep Amazon Home as the default. Open ShadowFox TV Launcher from Apps. Home-button remapping requires separate device setup.").setPositiveButton("Open launcher",(d,w)->{for(JSONObject a:apps)if("launcher".equals(a.optString("id")))launch(a);}).setNegativeButton("Close",null).show();
             else openSettings(new Intent(Settings.ACTION_HOME_SETTINGS));
         });LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(0,dp(48),1);hp.leftMargin=dp(8);shortcuts.addView(home,hp);content.addView(shortcuts);space(content,8);
         mode=button("Device options",()->new AlertDialog.Builder(this).setTitle("Launcher edition").setSingleChoiceItems(new String[]{"Android / Google TV / phone / tablet","Amazon Fire TV"},fire?1:0,(d,w)->{fire=w==1;prefs.edit().putBoolean("fire",fire).apply();d.dismiss();refresh();}).setNegativeButton("Close",null).show());content.addView(mode);space(content,12);
-        content.addView(text("PLATINUM SETUP  "+SETUP_VERSION+"   ·   Verified ShadowFox releases",11,MUTED));
+        content.addView(text("SHADOWFOX TV SETUP  "+SETUP_VERSION+"   ·   Verified ShadowFox releases",11,MUTED));
         scroll.setOnApplyWindowInsetsListener((v,insets)->{
             int top=insets.getSystemWindowInsetTop(),bottom=insets.getSystemWindowInsetBottom();
             content.setPadding(dp(tv?44:22),dp(tv?24:30)+top,dp(tv?44:22),dp(28)+bottom);
@@ -240,22 +240,22 @@ public final class MainActivity extends Activity {
                     if(destroyed)return;
                     checkingSetup=false;availableSetup=newer?release:null;
                     boolean supported=Build.VERSION.SDK_INT>=release.optInt("minSdk");
-                    setupStatus.setText(!newer?"Platinum Setup "+SETUP_VERSION+" is up to date."
+                    setupStatus.setText(!newer?"ShadowFox TV Setup "+SETUP_VERSION+" is up to date."
                             :!supported?"A newer Setup version requires a newer Android version."
-                            :"Platinum Setup "+release.optString("version")+" is available.");
+                            :"ShadowFox TV Setup "+release.optString("version")+" is available.");
                     updateSetup.setText("Update Setup to "+release.optString("version"));
                     updateSetup.setVisibility(newer && supported?View.VISIBLE:View.GONE);refresh();
                 });
             }catch(Exception e){handler.post(()->{
                 if(destroyed)return;
                 checkingSetup=false;availableSetup=null;updateSetup.setVisibility(View.GONE);
-                setupStatus.setText("Platinum Setup "+SETUP_VERSION+" · Update check unavailable. Try again later.");refresh();
+                setupStatus.setText("ShadowFox TV Setup "+SETUP_VERSION+" · Update check unavailable. Try again later.");refresh();
             });}
         });
     }
     private void beginSetupUpdate(){
         if(busy || checkingSetup || availableSetup==null)return;
-        new AlertDialog.Builder(this).setTitle("Update Platinum Setup?")
+        new AlertDialog.Builder(this).setTitle("Update ShadowFox TV Setup?")
                 .setMessage("Install version "+availableSetup.optString("version")+". Android will ask you to confirm the update. Your installed apps and saved setup options stay in place.")
                 .setPositiveButton("Download update",(d,w)->{if(!busy && availableSetup!=null){updatingSetup=true;all=false;index=-1;cancelled=false;requestSetupUpdate();}})
                 .setNegativeButton("Not now",null).show();
@@ -263,9 +263,9 @@ public final class MainActivity extends Activity {
     private void requestSetupUpdate(){
         if(availableSetup==null){finishWork("Check for Setup updates again.");return;}
         if(Build.VERSION.SDK_INT>=26 && !getPackageManager().canRequestPackageInstalls()){
-            busy=true;permissionPending=true;refresh();status.setText("Allow Platinum Setup to install updates, then return here.");
+            busy=true;permissionPending=true;refresh();status.setText("Allow ShadowFox TV Setup to install updates, then return here.");
             try{startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())),ALLOW);}
-            catch(Exception e){finishWork("Allow Platinum Setup under Install unknown apps, then retry the update.");}
+            catch(Exception e){finishWork("Allow ShadowFox TV Setup under Install unknown apps, then retry the update.");}
             return;
         }
         download(availableSetup);
@@ -368,7 +368,7 @@ public final class MainActivity extends Activity {
     private void confirmClientSwitch(){
         if(busy||beginQueued||destroyed||!signedIn)return;
         AlertDialog confirmation=new AlertDialog.Builder(this).setTitle("Switch client profile?")
-            .setMessage("This signs out of Platinum Setup on this TV. It does not remove or replace logins in Movies & Series, Platinum Player or VPN. The previous profile may still list this TV until you revoke it in the portal.")
+            .setMessage("This signs out of ShadowFox TV Setup on this TV. It does not remove or replace logins in Movies & Series, ShadowFox TV Player or VPN. The previous profile may still list this TV until you revoke it in the portal.")
             .setNegativeButton("Keep current profile",null)
             .setPositiveButton("Switch Setup profile",(d,which)->{
                 if(busy||beginQueued||destroyed||!signedIn)return;
@@ -447,8 +447,8 @@ public final class MainActivity extends Activity {
         catch(Exception e){finishWork(a.optString("name")+": "+e.getMessage());return;}
         if(Build.VERSION.SDK_INT>=26 && !getPackageManager().canRequestPackageInstalls()){
             busy=true;permissionPending=true;refresh();
-            status.setText("Allow Platinum Setup to install apps, then return here.");
-            try{startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())),ALLOW);}catch(Exception e){permissionPending=false;finishWork("Open Settings > Install unknown apps and allow Platinum Setup, then retry.");}
+            status.setText("Allow ShadowFox TV Setup to install apps, then return here.");
+            try{startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())),ALLOW);}catch(Exception e){permissionPending=false;finishWork("Open Settings > Install unknown apps and allow ShadowFox TV Setup, then retry.");}
             return;
         }
         download(a);
@@ -509,7 +509,7 @@ public final class MainActivity extends Activity {
         super.onActivityResult(request,result,data);
         if(request==HANDOFF){
             if("vpn".equals(handoffRole)){
-                status.setText(result==3?"Client VPN login submitted. Check the sign-in result in Ultimate VPN.":result==4?"VPN kept its current session or login form. Open VPN to check it.":result==2?"VPN login handoff unavailable. Your current VPN session is unchanged.":"VPN login handoff cancelled.");
+                status.setText(result==3?"Client VPN login submitted. Check the sign-in result in ShadowFox TV VPN.":result==4?"VPN kept its current session or login form. Open VPN to check it.":result==2?"VPN login handoff unavailable. Your current VPN session is unchanged.":"VPN login handoff cancelled.");
                 return;
             }
             status.setText(result==RESULT_OK?("movies".equals(handoffRole)?"Client login refreshed and VOD library reloaded.":"Player client login saved. Open Player to watch live TV.")

@@ -28,7 +28,7 @@ if not key.exists():
     password.write_text(secrets.token_urlsafe(36),encoding='utf-8')
     run(JAVA/('keytool'+EXE),'-genkeypair','-keystore',key,'-storetype','PKCS12','-storepass:file',password,'-alias','platinum-setup','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=ShadowFox Platinum Setup, O=ShadowFox TV, C=CA')
 appVersion=ET.parse(APP/'AndroidManifest.xml').getroot().get('{http://schemas.android.com/apk/res/android}versionName')
-APK=ROOT/f'ShadowFox-TV-Platinum-Setup-{appVersion}.apk'
+APK=ROOT/f'ShadowFox-TV-Setup-{appVersion}.apk'
 run(JAVA/('java'+EXE),'-jar',TOOLS/'lib/apksigner.jar','sign','--ks',key,'--ks-pass','file:'+str(password),'--out',APK,BUILD/'aligned.apk')
 run(JAVA/('java'+EXE),'-jar',TOOLS/'lib/apksigner.jar','verify','--verbose','--print-certs',APK)
 with zipfile.ZipFile(APK) as z:

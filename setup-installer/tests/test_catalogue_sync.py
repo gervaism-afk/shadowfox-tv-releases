@@ -4,6 +4,11 @@ spec=importlib.util.spec_from_file_location("sync_catalogue",Path(__file__).reso
 class ReleaseSelection(unittest.TestCase):
  def release(self,version,draft=False,preview=False,name=None):
   return dict(draft=draft,prerelease=preview,assets=[dict(name=name or "ShadowFox-Platinum-Player-"+version+".apk",browser_download_url="https://github.com/gervaism-afk/approved.apk")])
+ def test_public_names(self):
+  import json
+  names={a['id']:a['name'] for a in json.loads((sync.ROOT/'catalogue.json').read_bytes())['apps']}
+  for key,label in [('launcher','Launcher'),('player','Player'),('movies','Movies & Series'),('cleaner','Cleaner'),('vpn','VPN')]:
+   self.assertEqual(names[key],'ShadowFox TV '+label)
  def test_numeric_latest(self):
   result=sync.stable([self.release("1.2.9"),self.release("1.2.131"),self.release("1.2.99")],r"ShadowFox-Platinum-Player-(\d+\.\d+\.\d+)\.apk")
   self.assertEqual(result[2],"1.2.131")

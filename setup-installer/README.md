@@ -1,4 +1,12 @@
-# Platinum Setup 1.2.6
+# ShadowFox TV Setup 1.2.9
+
+[Download ShadowFox TV Setup](https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/setup-v1.2.9/ShadowFox-TV-Setup-1.2.9.apk)
+
+The signed catalogue includes ShadowFox TV Player, Movies & Series, Launcher, Cleaner and VPN alongside the existing third-party apps. ShadowFox TV Mail uses its own beta update channel. Install over your existing Setup app to retain its settings.
+
+## Previous releases
+
+### Platinum Setup 1.2.6
 
 Adds verified client login handoffs for Platinum Player and Ultimate VPN alongside Movies & Series. Each app has its own remote-focusable Refresh client login control, and completed automatic installation offers all assigned client sign-ins.
 

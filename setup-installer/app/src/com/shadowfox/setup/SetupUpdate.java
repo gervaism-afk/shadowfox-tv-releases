@@ -25,7 +25,7 @@ public final class SetupUpdate {
         if (!release.getString("sha256").matches("[a-f0-9]{64}") || release.getLong("size") < 1
                 || release.getLong("size") > 134217728L)
             throw new SecurityException("Invalid Setup integrity data");
-        release.put("name", "Platinum Setup");
+        release.put("name", "ShadowFox TV Setup");
         return release;
     }
     public static boolean newer(long releaseCode, long installedCode) {

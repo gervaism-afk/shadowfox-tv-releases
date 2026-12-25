@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent
 manifest=ET.parse(ROOT/'app/AndroidManifest.xml').getroot()
 ns='{http://schemas.android.com/apk/res/android}'
 version=manifest.get(ns+'versionName')
-apk=ROOT/f'ShadowFox-TV-Platinum-Setup-{version}.apk'
+apk=ROOT/f'ShadowFox-TV-Setup-{version}.apk'
 receipt=json.loads((ROOT/'build-verification.json').read_text())
 digest=hashlib.sha256(apk.read_bytes()).hexdigest()
 assert receipt['sha256']==digest and receipt['size']==apk.stat().st_size

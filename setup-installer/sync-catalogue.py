@@ -12,7 +12,7 @@ EXE='.exe' if os.name=='nt' else '';TOOLS=SDK/'build-tools/35.0.0'
 ARMOURY_URL='https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk'
 APP_IDS={'launcher','player','movies','cleaner','vpn','armoury','projectivy-icons','ultimate-file-manager'}
 EXTERNAL_RELEASES={'projectivy-icons':('SicMundus86/ProjectivyIconPack',r'Projectivy_Icon_Pack_(\d+\.\d+\.\d+)\.apk'),'ultimate-file-manager':('Kilowatch/ultimate-file-manager-pro','tv-foss-release.apk')}
-TRACKED=['catalogue.json','catalogue.sig','app/assets/apps.json']
+TRACKED=['apps.json','catalogue.json','catalogue.sig','app/assets/apps.json']
 def run(args,cwd=ROOT):
  p=subprocess.run(list(map(str,args)),cwd=cwd,text=True,encoding='utf-8',capture_output=True)
  if p.returncode:raise RuntimeError(p.stderr or p.stdout)
@@ -89,7 +89,7 @@ def main():
    if f['sha256']!=a['sha256']:raise RuntimeError('Same version has different APK hash')
    continue
   candidates[ident]=(f['versionName'],f['apkUrl'],f['sha256'],int(f['versionCode']))
- for ident,rs,pattern in [('player',releases,r'ShadowFox-Platinum-Player-(\d+\.\d+\.\d+)\.apk'),('vpn',releases,r'ShadowFoxTV-Ultimate-VPN-(\d+\.\d+\.\d+)\.apk'),('cleaner',cleaner,r'ShadowFox-TV-Cache-Cleaner-v(\d+\.\d+\.\d+)\.apk')]:
+ for ident,rs,pattern in [('player',releases,r'ShadowFox-(?:TV-Player|Platinum-Player)-(\d+\.\d+\.\d+)\.apk'),('vpn',releases,r'(?:ShadowFox-TV-VPN|ShadowFoxTV-Ultimate-VPN)-(\d+\.\d+\.\d+)\.apk'),('cleaner',cleaner,r'ShadowFox-TV-Cache-Cleaner-v(\d+\.\d+\.\d+)\.apk')]:
   candidate=stable(rs,pattern)
   if candidate and candidate[0]>version(items[ident]['version']):candidates[ident]=(candidate[2],candidate[1]['browser_download_url'],None,None)
  for ident,(repo,pattern) in EXTERNAL_RELEASES.items():
@@ -116,7 +116,7 @@ def main():
    a.update(versionCode=code,version=actual,minSdk=minimum,url=url,sha256=sha,size=size)
    if ident=='launcher':
     tag=url.split('/releases/download/')[1].split('/')[0];release=api('repos/'+REPO+'/releases/tags/'+tag)
-    fire=next(x for x in release['assets'] if x['name']=='ShadowFoxTV-Launcher-Pro-'+actual+'-FireTV.apk');firePath=Path(temp)/'fire.apk';fh,fs=download(fire['browser_download_url'],firePath);fc,fv,fm=verify(firePath,a)
+    fire=next(x for x in release['assets'] if x['name'] in ('ShadowFox-TV-Launcher-'+actual+'-FireTV.apk','ShadowFoxTV-Launcher-Pro-'+actual+'-FireTV.apk'));firePath=Path(temp)/'fire.apk';fh,fs=download(fire['browser_download_url'],firePath);fc,fv,fm=verify(firePath,a)
     if (fc,fv,fm)!=(code,actual,minimum):raise RuntimeError('Fire TV variant identity does not match')
     a.update(fireTvUrl=fire['browser_download_url'],fireTvSha256=fh,fireTvSize=fs)
    changes.append(ident+': '+next(x['version'] for x in before['apps'] if x['id']==ident)+' -> '+actual)

@@ -25,6 +25,14 @@ public final class Catalog {
             variant(a,"url","sha256","size");
             if(!a.getString("certificateSha256").matches("[a-f0-9]{64}"))throw new SecurityException("Invalid signer pin");
             if(a.has("fireTvUrl"))variant(a,"fireTvUrl","fireTvSha256","fireTvSize");
+            switch(pkg) {
+                case "com.shadowfoxtv": a.put("name","ShadowFox TV Player"); break;
+                case "com.shadowfox.tvlauncher.review": a.put("name","ShadowFox TV Launcher"); break;
+                case "ca.shadowfoxtv.movieseries": a.put("name","ShadowFox TV Movies & Series"); break;
+                case "ca.shadowfoxtv.taskkiller": a.put("name","ShadowFox TV Cleaner"); break;
+                case "app.vpnportal.client": a.put("name","ShadowFox TV VPN"); break;
+                case "ca.shadowfoxtv.mail.next": a.put("name","ShadowFox TV Mail"); break;
+            }
             apps.add(a);
         }
     }
