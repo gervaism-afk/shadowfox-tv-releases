@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionName": "3.1.23",
-  "versionCode": 96,
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.23/ShadowFox-TV-Launcher-3.1.23.apk",
-  "sha256": "818394f35879c7a464a9ae0d9e6fa480dea70ceaba30b78675bc67ba2ca73ddb",
-  "notes": "The fox beside ShadowFox TV in the upper-left corner of the home screen is twice as wide. The wallpaper and app rows stay in place."
+  "versionName": "3.1.24",
+  "versionCode": 97,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.24/ShadowFoxTV-Launcher-Pro-3.1.24.apk",
+  "sha256": "5e315a50cbf1da082830a8696d7641a90a91ed43694e16b83d35518911471795",
+  "notes": "Fix access to wallpaper and other settings on phones: make the section list swipe-scrollable, keep Back accessible, and tighten spacing on short landscape screens, and keep the wallpaper gallery Apply button visible. Preserve TV remote navigation and the latest Home logo, ads and app rows."
 }
