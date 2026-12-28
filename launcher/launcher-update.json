@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionName": "3.1.25",
-  "versionCode": 98,
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.25/ShadowFoxTV-Launcher-Pro-3.1.25.apk",
-  "sha256": "57c36b069ebf5c787a9cd08fafa088ec1ef9e3700b8290af6fed8ea7de1eaa22",
-  "notes": "Remove the holiday greeting and Northern Hobbies advertisement from Home. Preserve navigation button positions, header, wallpaper, app rows and the phone wallpaper/settings fixes."
+  "versionName": "3.1.26",
+  "versionCode": 99,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.26/ShadowFoxTV-Launcher-Pro-3.1.26.apk",
+  "sha256": "06ed89f5a12747eed7ceb3f838d1a28a2c40e076ffa348024de82d86d1d32b17",
+  "notes": "Add Amazon Appstore access from Apps when installed. Prefer the direct store screen on newer Fire OS, fall back to older TV and standard launch entries, and include the store in app discovery so it can be added to Home rows. Preserve the ad-free Home and phone settings fixes."
 }
