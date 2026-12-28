@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionName": "3.1.24",
-  "versionCode": 97,
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.24/ShadowFoxTV-Launcher-Pro-3.1.24.apk",
-  "sha256": "5e315a50cbf1da082830a8696d7641a90a91ed43694e16b83d35518911471795",
-  "notes": "Fix access to wallpaper and other settings on phones: make the section list swipe-scrollable, keep Back accessible, and tighten spacing on short landscape screens, and keep the wallpaper gallery Apply button visible. Preserve TV remote navigation and the latest Home logo, ads and app rows."
+  "versionName": "3.1.25",
+  "versionCode": 98,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.25/ShadowFoxTV-Launcher-Pro-3.1.25.apk",
+  "sha256": "57c36b069ebf5c787a9cd08fafa088ec1ef9e3700b8290af6fed8ea7de1eaa22",
+  "notes": "Remove the holiday greeting and Northern Hobbies advertisement from Home. Preserve navigation button positions, header, wallpaper, app rows and the phone wallpaper/settings fixes."
 }
