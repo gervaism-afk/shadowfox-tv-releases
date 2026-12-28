@@ -6,27 +6,27 @@
       "id": "launcher",
       "name": "ShadowFox TV Launcher",
       "packageName": "com.shadowfox.tvlauncher.review",
-      "versionCode": 97,
-      "version": "3.1.24",
+      "versionCode": 98,
+      "version": "3.1.25",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.24/ShadowFoxTV-Launcher-Pro-3.1.24.apk",
-      "sha256": "5e315a50cbf1da082830a8696d7641a90a91ed43694e16b83d35518911471795",
-      "size": 51033859,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.25/ShadowFoxTV-Launcher-Pro-3.1.25.apk",
+      "sha256": "57c36b069ebf5c787a9cd08fafa088ec1ef9e3700b8290af6fed8ea7de1eaa22",
+      "size": 47916653,
       "certificateSha256": "a754e56cca79c2cd5831628a02e15328c83b8c58c9f807fcfb6e84d152c43dbe",
-      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.24/ShadowFoxTV-Launcher-Pro-3.1.24-FireTV.apk",
-      "fireTvSha256": "36900d6159b9d696a18e0abf122ad347b95f52c139e8c9b7fd7355996ecddc42",
-      "fireTvSize": 51033859
+      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.25/ShadowFoxTV-Launcher-Pro-3.1.25-FireTV.apk",
+      "fireTvSha256": "5eb6b9a33596f7a01e3facc8afa4c1c22ae5ea10e20ab31bbcaaa93e4f849ec7",
+      "fireTvSize": 47916653
     },
     {
       "id": "player",
       "name": "ShadowFox TV Player",
       "packageName": "com.shadowfoxtv",
-      "versionCode": 257,
-      "version": "1.2.155",
+      "versionCode": 284,
+      "version": "1.2.182",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.155/ShadowFox-TV-Player-1.2.155.apk",
-      "sha256": "255366e6a710e31c93de3269945a1717bf0f56ae416c9bc476497a77aa931a00",
-      "size": 90555267,
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.182/ShadowFox-TV-Player-1.2.182.apk",
+      "sha256": "bebda1e390f89cf5c906d33261309fcfa9d3718f10130b03b965647a2a1281dd",
+      "size": 89785220,
       "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
     },
     {
@@ -115,6 +115,6 @@
       "certificateSha256": "ed50072a63376ba7c7f6ffc6dc566c569044d9982d5b3fa97fe534cd96610d4f"
     }
   ],
-  "catalogueVersion": 63,
+  "catalogueVersion": 64,
   "minInstallerCode": 3
 }
