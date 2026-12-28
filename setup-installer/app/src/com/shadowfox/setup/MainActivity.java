@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43, HANDOFF=44;
-    private static final int INSTALLER_CODE=15;
-    private static final String SETUP_VERSION="1.2.9";
+    private static final int INSTALLER_CODE=16;
+    private static final String SETUP_VERSION="1.2.10";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
