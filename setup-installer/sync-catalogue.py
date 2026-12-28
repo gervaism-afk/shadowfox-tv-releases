@@ -10,8 +10,8 @@ SDK=Path(os.environ.get('ANDROID_HOME',str(Path(os.environ.get('LOCALAPPDATA',''
 JAVA=Path(os.environ.get('JAVA_HOME','C:/Program Files/Android/Android Studio/jbr'))/'bin'
 EXE='.exe' if os.name=='nt' else '';TOOLS=SDK/'build-tools/35.0.0'
 ARMOURY_URL='https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk'
-APP_IDS={'launcher','player','movies','cleaner','vpn','armoury','projectivy-icons','ultimate-file-manager'}
-EXTERNAL_RELEASES={'projectivy-icons':('SicMundus86/ProjectivyIconPack',r'Projectivy_Icon_Pack_(\d+\.\d+\.\d+)\.apk'),'ultimate-file-manager':('Kilowatch/ultimate-file-manager-pro','tv-foss-release.apk')}
+APP_IDS={'launcher','player','movies','cleaner','vpn','armoury','projectivy-icons','ultimate-file-manager','home-on-fire'}
+EXTERNAL_RELEASES={'home-on-fire':('toolicious/home-on-fire','home-on-fire.apk'),'projectivy-icons':('SicMundus86/ProjectivyIconPack',r'Projectivy_Icon_Pack_(\d+\.\d+\.\d+)\.apk'),'ultimate-file-manager':('Kilowatch/ultimate-file-manager-pro','tv-foss-release.apk')}
 TRACKED=['apps.json','catalogue.json','catalogue.sig','app/assets/apps.json']
 def run(args,cwd=ROOT):
  p=subprocess.run(list(map(str,args)),cwd=cwd,text=True,encoding='utf-8',capture_output=True)
@@ -94,7 +94,7 @@ def main():
   if candidate and candidate[0]>version(items[ident]['version']):candidates[ident]=(candidate[2],candidate[1]['browser_download_url'],None,None)
  for ident,(repo,pattern) in EXTERNAL_RELEASES.items():
   rs=api('repos/'+repo+'/releases?per_page=100')
-  candidate=tagged(rs,pattern) if ident=='ultimate-file-manager' else stable(rs,pattern)
+  candidate=tagged(rs,pattern) if ident in ('ultimate-file-manager','home-on-fire') else stable(rs,pattern)
   if candidate is None:raise RuntimeError('No official stable APK found for '+ident)
   if candidate[0]==version(items[ident]['version'].split('-')[0]):
    digest=candidate[1].get('digest') or ''
