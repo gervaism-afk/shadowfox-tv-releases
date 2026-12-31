@@ -45,12 +45,12 @@
       "id": "cleaner",
       "name": "ShadowFox TV Cleaner",
       "packageName": "ca.shadowfoxtv.taskkiller",
-      "versionCode": 201,
-      "version": "8.0.2",
+      "versionCode": 202,
+      "version": "8.0.3",
       "minSdk": 23,
-      "url": "https://github.com/gervaism-afk/ShadowFox-TV---Fast-Task-Killer/releases/download/v8.0.2/ShadowFox-TV-Cache-Cleaner-v8.0.2.apk",
-      "sha256": "a528ac0f4e88bf0243566cdbff3e0f1e7b0dbbd02fd7220e8b0f18115acf9247",
-      "size": 11170157,
+      "url": "https://github.com/gervaism-afk/ShadowFox-TV---Fast-Task-Killer/releases/download/v8.0.3/ShadowFox-TV-Cache-Cleaner-v8.0.3.apk",
+      "sha256": "bfa4b97c040dfb0e39dbfc8a5a5f123504c99741ffe04c163f05ec4818937f5c",
+      "size": 11170187,
       "certificateSha256": "dbeaa730922e43d84ac91a7ae2c9f22ee317884b36527ca2a05c8972a6e6d84a"
     },
     {
@@ -115,6 +115,6 @@
       "certificateSha256": "ed50072a63376ba7c7f6ffc6dc566c569044d9982d5b3fa97fe534cd96610d4f"
     }
   ],
-  "catalogueVersion": 66,
+  "catalogueVersion": 67,
   "minInstallerCode": 3
 }
