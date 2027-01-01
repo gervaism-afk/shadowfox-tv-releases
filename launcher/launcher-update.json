@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionName": "3.1.27",
-  "versionCode": 100,
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.27/ShadowFoxTV-Launcher-Pro-3.1.27.apk",
-  "sha256": "02d92d7cff1d68c02da69a7e3b12188125977847144a7bb38453af2b1a042184",
-  "notes": "Restore a compact sponsor space under the clock, level with Home, Apps and Settings. Rotate ShineDawg Detailing, Scentsy and Northern Hobbies every 15 seconds. Fit artwork without cropping or stretching, pause when hidden, and keep the holiday message removed. Preserve Amazon Appstore access and phone settings fixes."
+  "versionName": "3.1.28",
+  "versionCode": 101,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.28/ShadowFoxTV-Launcher-Pro-3.1.28.apk",
+  "sha256": "caf3fec58c94110e616f114e7b30563ad9d91ebeec5a1fd05825c8fe5fa4816f",
+  "notes": "Reduce ShineDawg and Northern Hobbies to a quieter size matching the Scentsy ad, align them farther right beneath the clock, and remove the solid black background from ShineDawg. Rotate all three ads every 10 seconds. Preserve Scentsy sizing, navigation, app rows, Appstore access and phone settings."
 }
