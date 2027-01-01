@@ -21,11 +21,11 @@
       "id": "player",
       "name": "ShadowFox TV Player",
       "packageName": "com.shadowfoxtv",
-      "versionCode": 343,
-      "version": "1.2.241",
+      "versionCode": 344,
+      "version": "1.2.242",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.241/ShadowFox-TV-Player-1.2.241.apk",
-      "sha256": "f999c8c76fe30029cf3cf7fc0e80f1c059fcb8db1ac860396441f5b07d87e4d7",
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v1.2.242/ShadowFox-TV-Player-1.2.242.apk",
+      "sha256": "9cafbb416fe3c7c13102714ac4ac228b92e34438a66cb163b1aff811b58d50b3",
       "size": 89883522,
       "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
     },
@@ -115,6 +115,6 @@
       "certificateSha256": "ed50072a63376ba7c7f6ffc6dc566c569044d9982d5b3fa97fe534cd96610d4f"
     }
   ],
-  "catalogueVersion": 75,
+  "catalogueVersion": 76,
   "minInstallerCode": 3
 }
