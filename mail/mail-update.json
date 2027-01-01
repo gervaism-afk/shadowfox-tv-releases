@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.mail",
-  "versionCode": 39054,
-  "versionName": "26.0-shadowfox-beta.7",
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta7/ShadowFox-Mail-Android-26.0-beta7.apk",
-  "sha256": "074e6e93a8b3b142d4b73ebbd56bd3dfe576c869a726885cf2e94dd21615944c",
+  "versionCode": 39055,
+  "versionName": "26.0-shadowfox-beta.8",
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/shadowfox-mail-android-26.0-beta8/ShadowFox-Mail-Android-26.0-beta8.apk",
+  "sha256": "1a6a088f435c0b8b6114c5238baaa8709c7c85934f6931fc11f0884dc8084e0d",
   "sizeBytes": 37294828,
-  "notes": "Hides [Mailbird] and its subfolders from the sidebar. Your messages, folder sync settings, and the familiar Beta 6 design stay the same."
+  "notes": "Adds opt-in, encrypted ShadowFox Sync v1 for Android and Windows. Preserves existing accounts, the familiar Beta 6 design, and hidden Mailbird folders. Contacts and global preferences remain separately opt-in."
 }
