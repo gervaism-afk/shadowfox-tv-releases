@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionName": "0.3.58",
-  "versionCode": 70,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFox-TV-Movies-Series-0.3.58.apk",
-  "sha256": "7929c9f56a626130e062aef2a07a7586315ef773d58854687b24441fb6038591",
-  "notes": "ShadowFox TV Movies & Series now uses the same name across the app and Android TV. Your settings are kept when updating.",
-  "sizeBytes": 14458349
+  "versionName": "0.3.60",
+  "versionCode": 72,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFox-TV-Movies-Series-0.3.60.apk",
+  "sha256": "d3e72629cc77bb456829cd28811f2ef14cd48706b817e2ad7e976eeac529a32b",
+  "notes": "Downloads has been removed. On first launch, this update permanently deletes in-app offline videos, partial downloads and download queues across all profiles. Exported copies outside the app are preserved. Also improves browsing, search and Continue Watching.",
+  "sizeBytes": 14228973
 }
