@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionName": "0.3.60",
-  "versionCode": 72,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFox-TV-Movies-Series-0.3.60.apk",
-  "sha256": "d3e72629cc77bb456829cd28811f2ef14cd48706b817e2ad7e976eeac529a32b",
-  "notes": "Downloads has been removed. On first launch, this update permanently deletes in-app offline videos, partial downloads and download queues across all profiles. Exported copies outside the app are preserved. Also improves browsing, search and Continue Watching.",
-  "sizeBytes": 14228973
+  "versionName": "0.3.61",
+  "versionCode": 73,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFox-TV-Movies-Series-0.3.61.apk",
+  "sha256": "134d712798dbcc91f47a1d99096f2d00c4a10f0d52d341f5481cc1dbcb4151ea",
+  "sizeBytes": 14193614,
+  "notes": "Opens your saved library without downloading it again. Use Refresh now or enable scheduled refresh. Scheduled retries only contact failed providers. Settings remembers when each saved login was last verified after a successful test or library refresh. Upgrading from before 0.3.59 permanently removes in-app downloads and queues across profiles. Exported files are unaffected."
 }
