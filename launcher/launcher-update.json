@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionName": "3.1.28",
-  "versionCode": 101,
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.28/ShadowFoxTV-Launcher-Pro-3.1.28.apk",
-  "sha256": "caf3fec58c94110e616f114e7b30563ad9d91ebeec5a1fd05825c8fe5fa4816f",
-  "notes": "Reduce ShineDawg and Northern Hobbies to a quieter size matching the Scentsy ad, align them farther right beneath the clock, and remove the solid black background from ShineDawg. Rotate all three ads every 10 seconds. Preserve Scentsy sizing, navigation, app rows, Appstore access and phone settings."
+  "versionName": "3.1.29",
+  "versionCode": 102,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.29/ShadowFoxTV-Launcher-Pro-3.1.29.apk",
+  "sha256": "c66307a9898ab838eea88016bece799f4cd420fff5ca453baf85b36c00cd62bf",
+  "notes": ""
 }
