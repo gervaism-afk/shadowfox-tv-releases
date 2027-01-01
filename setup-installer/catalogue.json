@@ -69,12 +69,12 @@
       "id": "armoury",
       "name": "Rainman's App Armoury",
       "packageName": "ca.rainman.store",
-      "versionCode": 26,
-      "version": "2.0.6",
+      "versionCode": 28,
+      "version": "2.0.8",
       "minSdk": 21,
       "url": "https://pub-590228bf3ce649d19e161b7df48bf806.r2.dev/RainmanAppArmory.apk",
-      "sha256": "f96d7a1732a6bdda15c18fc48f68a5a193ea66f49d555abb81512f455da3d8f6",
-      "size": 3505325,
+      "sha256": "a4596142b37d9763c0c8b1cf43e35fdb646571aca15d6bbd621fe513bc42d7a3",
+      "size": 3514579,
       "certificateSha256": "9b4cd13b3426ffb7003358994e01db2cffa15d224800893c9d14ee2ce7122df7",
       "downloaderCode": "4133425"
     },
@@ -82,12 +82,12 @@
       "id": "ultimate-file-manager",
       "name": "Ultimate File Manager Pro",
       "packageName": "za.kilowatch.ultimatefilemanager.foss",
-      "versionCode": 337,
-      "version": "2.3.7-FOSS",
+      "versionCode": 339,
+      "version": "2.3.8-FOSS",
       "minSdk": 26,
-      "url": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.7/tv-foss-release.apk",
-      "sha256": "53654d46d842bccd549aaa14b5e0b95067ab0563f60dc73ce10cebf834089240",
-      "size": 359962924,
+      "url": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.8/tv-foss-release.apk",
+      "sha256": "2feaa5cd848227ff5079bb0032c043eb6acbb0cee193336b9e681e7e2ed63b13",
+      "size": 548910384,
       "certificateSha256": "5d3b2554cafe814592f39196dd36e7e36313e6fa0f54019c89ac401665f4e53f"
     },
     {
@@ -115,6 +115,6 @@
       "certificateSha256": "ed50072a63376ba7c7f6ffc6dc566c569044d9982d5b3fa97fe534cd96610d4f"
     }
   ],
-  "catalogueVersion": 68,
+  "catalogueVersion": 69,
   "minInstallerCode": 3
 }
