@@ -1,9 +1,9 @@
 {
   "packageName": "ca.shadowfoxtv.movieseries",
-  "versionName": "0.3.61",
-  "versionCode": 73,
-  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFox-TV-Movies-Series-0.3.61.apk",
-  "sha256": "134d712798dbcc91f47a1d99096f2d00c4a10f0d52d341f5481cc1dbcb4151ea",
+  "versionName": "0.3.62",
+  "versionCode": 74,
+  "apkUrl": "https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/main/movies-series/ShadowFox-TV-Movies-Series-0.3.62.apk",
+  "sha256": "eab7d2dbbca51db5fa372ab2c66883b99aea953ea5c4152ae0c37477bcf70b4a",
   "sizeBytes": 14193614,
-  "notes": "Opens your saved library without downloading it again. Use Refresh now or enable scheduled refresh. Scheduled retries only contact failed providers. Settings remembers when each saved login was last verified after a successful test or library refresh. Upgrading from before 0.3.59 permanently removes in-app downloads and queues across profiles. Exported files are unaffected."
+  "notes": "Home now reads saved titles during startup, shows them before recommendations finish, and reuses your shelves on later launches. Reopening from the launcher keeps the same picks. Upgrading from before 0.3.59 permanently removes in-app downloads and queues across profiles. Exported files are unaffected."
 }
