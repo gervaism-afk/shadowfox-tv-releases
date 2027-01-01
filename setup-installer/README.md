@@ -1,8 +1,10 @@
-# ShadowFox TV Setup 1.2.9
+# ShadowFox TV Setup 1.2.11
 
-[Download ShadowFox TV Setup](https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/setup-v1.2.9/ShadowFox-TV-Setup-1.2.9.apk)
+[Download ShadowFox TV Setup](https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/setup-v1.2.11/ShadowFox-TV-Setup-1.2.11.apk)
 
 The signed catalogue includes ShadowFox TV Player, Movies & Series, Launcher, Cleaner and VPN alongside the existing third-party apps. ShadowFox TV Mail uses its own beta update channel. Install over your existing Setup app to retain its settings.
+
+Adds a Home on Fire setup guide for Fire TV and includes Home on Fire when ShadowFox Launcher is assigned. The one-time permission requires a separate ADB connection and approval on each Fire TV. Install over your current Setup app to keep settings.
 
 ## Previous releases
 

@@ -1,10 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.shadowfox.setup" android:versionCode="16" android:versionName="1.2.10">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.shadowfox.setup" android:versionCode="17" android:versionName="1.2.11">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
   <uses-feature android:name="android.software.leanback" android:required="false"/>
   <queries>
+    <package android:name="io.github.toolicious.homeonfire"/>
     <package android:name="com.shadowfox.tvlauncher.review"/>
     <package android:name="com.shadowfoxtv"/>
     <package android:name="ca.shadowfoxtv.movieseries"/>

@@ -23,8 +23,8 @@ import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
     private static final int INSTALL=42, ALLOW=43, HANDOFF=44;
-    private static final int INSTALLER_CODE=16;
-    private static final String SETUP_VERSION="1.2.10";
+    private static final int INSTALLER_CODE=17;
+    private static final String SETUP_VERSION="1.2.11";
     private static final String UPDATE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/setup-update.json";
     private static final String CATALOGUE_URL="https://raw.githubusercontent.com/gervaism-afk/shadowfox-tv-releases/setup-installer/setup-installer/catalogue.json";
     private static final Uri APK=Uri.parse("content://com.shadowfox.setup.apks/current.apk");
@@ -104,6 +104,8 @@ public final class MainActivity extends Activity {
                     ?"ShadowFox TV Setup updated successfully.":"Setup update did not finish. Check for Setup updates to retry.");}catch(Exception ignored){}
         }
         refreshSetup(false);
+        if(isStick() && getIntent().getBooleanExtra("fireHomeGuide",false) && homeReady())
+            fireHome.post(()->{if(!isFinishing() && !destroyed)showFireHome();});
     }
     private int dp(float n){return (int)(getResources().getDisplayMetrics().density*n+.5f);}
     private GradientDrawable panel(int a,int b,int border){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{a,b});d.setCornerRadius(dp(15));d.setStroke(dp(1),border);return d;}
@@ -133,6 +135,8 @@ public final class MainActivity extends Activity {
         TextView title=text("ShadowFox TV Setup",tv?27:26,WHITE);title.setTypeface(Typeface.DEFAULT,Typeface.BOLD);titles.addView(title);
         titles.addView(text("Your ShadowFox TV collection. One place.",14,MUTED));content.addView(header);space(content,16);
         Button automatic=button("Automatic setup",this::showAuto);content.addView(automatic,new LinearLayout.LayoutParams(dp(tv?250:240),dp(46)));space(content,12);device=text("",13,CYAN);content.addView(device);space(content,12);
+        fireHome=button("Set up Home on Fire",this::showFireHome);
+        content.addView(fireHome);
         content.addView(text("Manual setup",tv?20:21,WHITE));space(content,5);
         content.addView(text("Android confirms each install. Existing accounts and settings stay in place.",tv?14:13,MUTED));space(content,14);
         space(content,6);progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setProgressTintList(android.content.res.ColorStateList.valueOf(CYAN));content.addView(progress,new LinearLayout.LayoutParams(-1,dp(5)));progress.setVisibility(View.GONE);
@@ -152,7 +156,7 @@ public final class MainActivity extends Activity {
         content.addView(text("Fresh installs use each app's built-in defaults. Open an app to finish setup or sign in. Saved settings are never reset.",13,MUTED));space(content,10);
         LinearLayout shortcuts=row();shortcuts.addView(button("Open collection",this::openCollection),new LinearLayout.LayoutParams(0,dp(48),1));
         Button home=button(fire?"Fire TV home options":"Choose home app",()->{
-            if(fire)new AlertDialog.Builder(this).setTitle("Fire TV home").setMessage("Fire TV may keep Amazon Home as the default. Open ShadowFox TV Launcher from Apps. Home-button remapping requires separate device setup.").setPositiveButton("Open launcher",(d,w)->{for(JSONObject a:apps)if("launcher".equals(a.optString("id")))launch(a);}).setNegativeButton("Close",null).show();
+            if(fire)showFireHome();
             else openSettings(new Intent(Settings.ACTION_HOME_SETTINGS));
         });LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(0,dp(48),1);hp.leftMargin=dp(8);shortcuts.addView(home,hp);content.addView(shortcuts);space(content,8);
         mode=button("Device options",()->new AlertDialog.Builder(this).setTitle("Launcher edition").setSingleChoiceItems(new String[]{"Android / Google TV / phone / tablet","Amazon Fire TV"},fire?1:0,(d,w)->{fire=w==1;prefs.edit().putBoolean("fire",fire).apply();d.dismiss();refresh();}).setNegativeButton("Close",null).show());content.addView(mode);space(content,12);
@@ -277,8 +281,62 @@ public final class MainActivity extends Activity {
     private PackageInfo installed(JSONObject a) {try{return AppSigners.installed(getPackageManager(),a.optString("packageName"));}catch(Exception e){return null;}}
     private boolean supported(int i){return InstallPolicy.supported(Build.VERSION.SDK_INT,apps.get(i).optInt("minSdk"));}
     private boolean ready(int i){try{JSONObject a=apps.get(i);PackageInfo p=installed(a);return p!=null && InstallPolicy.satisfied(code(p),a.optLong("versionCode"),a.optString("certificateSha256").equals(signer(p)));}catch(Exception e){return false;}}
+    private static final String HOF="io.github.toolicious.homeonfire", FOX="com.shadowfox.tvlauncher.review";
+    private Button fireHome;
+    private boolean isStick(){
+        return fire && (Build.MODEL.startsWith("AFT") || getPackageManager().hasSystemFeature("amazon.hardware.fire_tv"));
+    }
+    private boolean trustedApp(String name){
+        for(int i=0;i<apps.size();i++)if(name.equals(apps.get(i).optString("packageName")))return ready(i);
+        return false;
+    }
+    private boolean homeReady(){return trustedApp(HOF)&&trustedApp(FOX);}
+    private boolean serviceOn(){
+        try{
+            String list=Settings.Secure.getString(getContentResolver(),Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            if(list!=null)for(String value:list.split(":")){
+                ComponentName c=ComponentName.unflattenFromString(value);
+                if(c!=null&&HOF.equals(c.getPackageName())&&(HOF+".HijackService").equals(c.getClassName()))return true;
+            }
+        }catch(Exception ignored){}
+        return false;
+    }
+    private String stickAddress(){
+        try{
+            for(NetworkInterface n:Collections.list(NetworkInterface.getNetworkInterfaces())){
+                if(!n.isUp()||n.isLoopback()||n.isPointToPoint())continue;
+                for(InetAddress a:Collections.list(n.getInetAddresses()))
+                    if(a instanceof Inet4Address&&a.isSiteLocalAddress())return a.getHostAddress();
+            }
+        }catch(Exception ignored){}
+        return "See My Fire TV > About > Network";
+    }
+    private void showFireHome(){
+        if(!isStick()||busy||beginQueued||destroyed)return;
+        if(!homeReady()){
+            String missing=trustedApp(FOX)?HOF:FOX;
+            for(int i=0;i<apps.size();i++)if(missing.equals(apps.get(i).optString("packageName"))){
+                final int at=i;
+                new AlertDialog.Builder(this).setTitle("Set up Home on Fire")
+                    .setMessage("Install or update ShadowFox Launcher and Home on Fire first. Confirm each Android installation.")
+                    .setPositiveButton("Install "+apps.get(at).optString("name"),(d,w)->begin(at,false))
+                    .setNegativeButton("Later",null).show();return;
+            }
+            status.setText("Refresh the app list to find Home on Fire.");return;
+        }
+        boolean active=serviceOn();
+        String message="Fire TV address  "+stickAddress()+"\n\n"+
+            (active?"Home on Fire is enabled. Check that ShadowFox TV Launcher is the target and Launch on boot is on.":
+            "On your PC, open Fire TV Setup and enter this address. Enable ADB debugging and accept the prompt on this TV. Leave this screen open.")+
+            "\n\nHome on Fire needs system permission to handle Home and startup. Turn off ADB debugging when finished.";
+        new AlertDialog.Builder(this).setTitle("ShadowFox home setup").setMessage(message)
+            .setPositiveButton("Open Home on Fire",(d,w)->{for(JSONObject a:apps)if(HOF.equals(a.optString("packageName")))launch(a);})
+            .setNegativeButton("Close",null).show();
+    }
     private void refresh(){
         device.setText((fire?"FIRE TV EDITION":tv?"ANDROID / GOOGLE TV":"PHONE / TABLET")+"   ·   "+Build.MODEL+"   ·   Android "+Build.VERSION.RELEASE);
+        fireHome.setVisibility(isStick()?View.VISIBLE:View.GONE);
+        fireHome.setEnabled(!busy&&!beginQueued);
         boolean locked=busy||beginQueued;int complete=0,eligible=0;
         for(int i=0;i<apps.size();i++) {
             JSONObject a=apps.get(i);boolean ok=ready(i);if(supported(i)){eligible++;if(ok)complete++;}
@@ -340,6 +398,7 @@ public final class MainActivity extends Activity {
                         if(title==null)throw new SecurityException();
                         summary.append("\n• ").append(title);
                     }
+                    if(isStick() && ids.contains("launcher"))summary.append("\n• Home on Fire (Fire TV launcher support)");
                     result=summary.toString()+"\n\nAndroid will ask before installing. Movies & Series will try your assigned VOD login if no account is saved. Other apps may require manual sign-in."; selection=ids;
                 }catch(Exception e){
                     result=e.getClass()==IOException.class&&e.getMessage()!=null?e.getMessage():"Could not load the app list. Check the internet connection and retry.";
@@ -423,7 +482,7 @@ public final class MainActivity extends Activity {
     private boolean hasUnsupportedApps(){for(int n=0;n<apps.size();n++)if(!supported(n))return true;return false;}
     private void next(){
         if(destroyed)return;
-        if(all)while(index<apps.size() && ((assigned==null&&!supported(index))||(assigned!=null&&!assigned.includes(apps.get(index).optString("id")))||ready(index)))index++;
+        if(all)while(index<apps.size() && ((assigned==null&&!supported(index))||(assigned!=null&&!assigned.includes(apps.get(index).optString("id"))&&!(isStick()&&assigned.includes("launcher")&&HOF.equals(apps.get(index).optString("packageName"))))||ready(index)))index++;
         if(index>=apps.size()){
             final List<JSONObject> signins=new ArrayList<>();
             if(assigned!=null){
@@ -431,13 +490,16 @@ public final class MainActivity extends Activity {
                 new DeviceVault(this).approve(assigned);
                 ProvisionProvider.enable(assigned);
             }
+            boolean offerHome=isStick()&&(assigned==null||assigned.includes("launcher"))&&homeReady()&&!serviceOn();
             finishWork(!signins.isEmpty()?"Assigned apps ready. Finish client sign-in, or use Refresh client login on each app card.":assigned!=null?"Assigned apps are ready.":(hasUnsupportedApps()?"Compatible apps are ready. Apps needing a newer Android version were skipped. Open your collection to finish setup.":"All apps are ready. Open your collection to finish setup."));
             if(!signins.isEmpty() && !isFinishing() && !destroyed){
                 String[] names=new String[signins.size()];for(int n=0;n<names.length;n++)names[n]=signins.get(n).optString("name");
                 new AlertDialog.Builder(this).setTitle("Finish client sign-in")
                     .setItems(names,(d,which)->openClientHandoff(signins.get(which)))
-                    .setNegativeButton("Later",null).show();
-            }
+                    .setNegativeButton("Later",null).setOnDismissListener(d->{
+                        if(offerHome && !destroyed && !isFinishing())fireHome.requestFocus();
+                    }).show();
+            }else if(offerHome)showFireHome();
             return;
         }
         JSONObject a=apps.get(index);
@@ -522,7 +584,11 @@ public final class MainActivity extends Activity {
         if(request==INSTALL && waiting){waiting=false;prefs.edit().remove("pendingPackage").apply();
             revokeUriPermission(APK,Intent.FLAG_GRANT_READ_URI_PERMISSION);current.delete();
             if(updatingSetup){prefs.edit().remove("setupExpectedCode").apply();finishWork("If the Setup update was cancelled, select Update Setup to retry.");return;}
-            if(ready(index)){if(all){index++;next();}else finishWork("Installation verified. "+apps.get(index).optString("name")+" is ready.");}
+            if(ready(index)){if(all){index++;next();}else {
+                String pkg=apps.get(index).optString("packageName");
+                finishWork("Installation verified. "+apps.get(index).optString("name")+" is ready.");
+                if(isStick()&&(HOF.equals(pkg)||FOX.equals(pkg))&&!serviceOn())showFireHome();
+            }}
             else finishWork("Installation was cancelled or did not finish. Your existing apps are unchanged. Select Install remaining to retry.");
         }
     }
