@@ -6,15 +6,15 @@
       "id": "launcher",
       "name": "ShadowFox TV Launcher",
       "packageName": "com.shadowfox.tvlauncher.review",
-      "versionCode": 102,
-      "version": "3.1.29",
+      "versionCode": 103,
+      "version": "3.1.30",
       "minSdk": 24,
-      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.29/ShadowFoxTV-Launcher-Pro-3.1.29.apk",
-      "sha256": "c66307a9898ab838eea88016bece799f4cd420fff5ca453baf85b36c00cd62bf",
+      "url": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.30/ShadowFoxTV-Launcher-Pro-3.1.30.apk",
+      "sha256": "4efedb2d05feba883fac8cd3fc3001e9ec61e5e89f68b010cba8ca4b9a6d680c",
       "size": 54646610,
       "certificateSha256": "a754e56cca79c2cd5831628a02e15328c83b8c58c9f807fcfb6e84d152c43dbe",
-      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.29/ShadowFoxTV-Launcher-Pro-3.1.29-FireTV.apk",
-      "fireTvSha256": "807efad6d345db2fbc3a620993f94c3058a9c985daa189d0b19de6300bc5a5ea",
+      "fireTvUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.30/ShadowFoxTV-Launcher-Pro-3.1.30-FireTV.apk",
+      "fireTvSha256": "0e574ef0d3da8c3e0baac5319ad3240b26ac6f675808e195574388b313ddef94",
       "fireTvSize": 54646610
     },
     {
@@ -115,6 +115,6 @@
       "certificateSha256": "ed50072a63376ba7c7f6ffc6dc566c569044d9982d5b3fa97fe534cd96610d4f"
     }
   ],
-  "catalogueVersion": 77,
+  "catalogueVersion": 78,
   "minInstallerCode": 3
 }
