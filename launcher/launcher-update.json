@@ -1,8 +1,8 @@
 {
   "packageName": "com.shadowfox.tvlauncher.review",
-  "versionName": "3.1.29",
-  "versionCode": 102,
-  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.29/ShadowFoxTV-Launcher-Pro-3.1.29.apk",
-  "sha256": "c66307a9898ab838eea88016bece799f4cd420fff5ca453baf85b36c00cd62bf",
+  "versionName": "3.1.30",
+  "versionCode": 103,
+  "apkUrl": "https://github.com/gervaism-afk/shadowfox-tv-releases/releases/download/v3.1.30/ShadowFoxTV-Launcher-Pro-3.1.30.apk",
+  "sha256": "4efedb2d05feba883fac8cd3fc3001e9ec61e5e89f68b010cba8ca4b9a6d680c",
   "notes": ""
 }
